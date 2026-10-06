@@ -1,0 +1,27 @@
+window.ICM_FALLBACK_CONTENT = {
+  schemaVersion: 1,
+  site: {
+    name: "Islamic Center of Morrisville",
+    shortName: "ICM",
+    tagline: "Serving Morrisville, West Cary, and RTP since Ramadan 2009.",
+    address: "",
+    email: "",
+    newsletterUrl: "",
+    facebook: "",
+    instagram: "",
+    youtube: ""
+  },
+  donation: {
+    title: "Give securely on the ICM website",
+    description: "For donations, receipts, and recurring giving, we’ll send you to the official Islamic Center of Morrisville website.",
+    buttonLabel: "Open Donate Page",
+    url: ""
+  },
+  prayerTimes: {
+    ajaxUrl: "https://www.icmnc.org/wp-admin/admin-ajax.php"
+  },
+  news: [],
+  jummah: {
+    shifts: []
+  }
+};
