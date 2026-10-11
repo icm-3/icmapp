@@ -60,6 +60,7 @@ type NotificationScheduleItem = {
   body: string;
   date: number;
   kind: 'prayer' | 'jummah';
+  sound?: boolean;
 };
 
 type NotificationSyncResult = {
@@ -200,5 +201,9 @@ export default function IcmPrototype({
     return <main style={{ padding: 24, fontFamily: 'system-ui', color: '#121827' }}>{error}</main>;
   }
 
-  return <main style={{ minHeight: '100vh', background: '#fbfdfc' }} />;
+  return <main aria-busy="true" aria-label="Loading ICM" style={{ minHeight: '100vh', background: '#fbfdfc', padding: '36px 20px', boxSizing: 'border-box' }}>
+    <div style={{maxWidth:440,margin:'auto'}}><div style={{height:180,background:'#e5eee8',borderRadius:20,marginBottom:24}} />
+    <div style={{height:48,background:'#e5eee8',borderRadius:12,marginBottom:24}} />
+    {Array.from({length:6},(_,index)=><div key={index} style={{height:50,display:'flex',alignItems:'center',gap:24,borderBottom:'1px solid #e5eee8'}}><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:2}}/><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:1}}/><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:1}}/></div>)}</div>
+  </main>;
 }

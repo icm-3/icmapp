@@ -4417,7 +4417,2485 @@
       .qibla-stage { gap: 18px; }
       .tabbar { left: calc(8px + var(--safe-left)); right: calc(8px + var(--safe-right)); }
     }
-  </style>
+/* Shared ICM roles: green for adhan, gold for iqamah; mint on forest in dark mode. */
+.phone{--adhan-ink:#00543d;--iqamah-ink:#99670c;--prayer-gold:#bc8b2c;--motion-out:cubic-bezier(.23,1,.32,1)}
+.phone[data-theme=dark]{--adhan-ink:#8cdbb5;--iqamah-ink:#edc674;--prayer-gold:#edc674;--text:#e4f2ea;--muted:#a4beb0;--primary:#8cdbb5;--text-2:#c2d6ca;--gold:#edc674}
+.next-card{position:relative}.next-topline{display:flex!important;align-items:center!important;gap:6px!important}.next-topline .caption{margin:0!important;line-height:1!important;color:var(--adhan-ink)!important}.current-prayer-top-icon{width:21px!important;height:21px!important;display:grid;place-items:center;color:var(--adhan-ink)!important}.next-card .schedule-link{position:absolute!important;right:20px;top:24px;display:grid!important;place-items:center;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;margin:0!important;border-radius:50%;border:1px solid var(--border);background:transparent!important;color:var(--adhan-ink)!important;box-shadow:none!important}.schedule-link svg{width:18px!important;height:18px!important}.next-topline{padding-right:42px}.hero-time,.adhan-time,.adhan-column-heading{color:var(--adhan-ink)!important}.iqamah-time,.iqamah-column-heading{color:var(--iqamah-ink)!important}.prayer-glyph,.prayer-row.selected .prayer-glyph{color:var(--prayer-gold)!important;transform:none!important}
+.prayer-list-header,.prayer-row{grid-template-columns:24px minmax(56px,1fr) 32px 72px 72px!important;column-gap:8px!important;padding-left:14px!important;padding-right:14px!important}.prayer-list-header .adhan-column-heading,.prayer-list-header .iqamah-column-heading,.prayer-row .time{text-align:left!important;justify-self:start!important;margin:0!important}.prayer-row.selected{background:color-mix(in srgb,var(--adhan-ink) 12%,transparent)!important;transition:background 240ms var(--motion-out),box-shadow 240ms var(--motion-out)}.prayer-row{transition:background 240ms var(--motion-out)}.prayer-row.selected:before{left:2px!important}.prayer-row .time{white-space:nowrap}.notification-pick[data-alert-mode=off]{color:var(--muted)!important;opacity:.65}.notification-pick[data-alert-mode=notification]{color:var(--adhan-ink)!important}.notification-pick[data-alert-mode=adhan]{color:var(--iqamah-ink)!important;background:color-mix(in srgb,var(--iqamah-ink) 10%,transparent);border-radius:50%}.clock-digit{display:inline-block;transform-origin:50% 70%;font-variant-numeric:tabular-nums}.progress span{transition:width 1s linear!important}.schedule-nav>button{display:grid!important;place-items:center!important;padding:0!important}.schedule-nav>button svg{width:18px!important;height:18px!important;margin:0!important;transform:none!important}.schedule-today-button{display:inline-flex;align-items:center;gap:4px;border:0!important;background:transparent!important;padding:3px 5px!important;color:var(--adhan-ink)!important;font-size:10px!important}.schedule-today-button[hidden]{display:none!important}.schedule-today-button svg{width:12px;height:12px}
+.front-jummah-title{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;background:#00543d;color:#f5e0a5!important;padding:20px!important;border-radius:16px;margin-bottom:16px!important;font-family:Georgia,serif;font-size:24px!important;text-transform:none!important;letter-spacing:0!important}.front-jummah-title:after{content:'';position:absolute;right:-8px;top:-24px;width:110px;height:110px;border:1px solid #dfbf7050;border-radius:28px;transform:rotate(45deg);box-shadow:0 0 0 15px #dfbf7018,0 0 0 30px #dfbf7010;pointer-events:none}.front-jummah-title .site-icon{color:#efd18b!important}.front-jummah-title small{font:10px system-ui;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:5px;color:#cce0cc}
+.minute-row{display:flex!important;justify-content:space-between;align-items:center;gap:16px}.minute-input{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}.minute-input input{width:58px;padding:10px 4px;text-align:center;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;min-height:44px}.native-sound-note{font-size:11px;line-height:1.55;color:var(--muted);padding:0 16px 14px}.settings-preview{width:auto!important;min-width:56px!important;padding:8px 11px!important;border-radius:9px!important;background:transparent!important;color:var(--adhan-ink)!important;font-size:12px!important;font-weight:700}.settings-row{width:100%;text-align:left;background:transparent;color:var(--text);font:inherit}.settings-row>svg{width:18px;height:18px;flex:none}.tabbar{backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);user-select:none}.tab-indicator{background:linear-gradient(135deg,#ffffff75,#ffffff18)!important;border:1px solid #ffffff60!important;box-shadow:inset 0 1px 1px #fff9,0 3px 12px #003c2b12!important;transition:transform 280ms cubic-bezier(.22,1.15,.36,1)!important}.tabbar.is-dragging .tab-indicator{transition:none!important;backdrop-filter:blur(8px)}[data-theme=dark] .tab-indicator{background:linear-gradient(135deg,#8cdbb533,#8cdbb50a)!important;border-color:#8cdbb550!important}
+.news-page-head{padding:20px 0!important;text-align:left!important}.news-page-head .eyebrow{color:var(--iqamah-ink);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.news-page-head h2{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:37px!important;line-height:1.03;color:var(--adhan-ink)!important;letter-spacing:-.03em}.news-card{border-radius:14px!important;text-align:left!important}.news-card-copy{padding:18px!important}.news-card-title,.news-card-summary{margin-left:0!important;padding-left:0!important;text-align:left!important}.news-card-title{color:var(--adhan-ink)!important}.news-card-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}.news-category{display:inline-flex;align-items:center;gap:4px}.news-category svg{width:12px;height:12px}.news-card.is-pinned{border-color:color-mix(in srgb,var(--iqamah-ink) 35%,var(--border))!important}.is-pinned .news-category{color:var(--iqamah-ink)!important}.news-card .date{margin:0!important;font-size:10px!important}.news-card-summary{color:var(--text-2)!important;line-height:1.65!important}.about-overlay{position:absolute;inset:0;z-index:100;background:var(--surface);display:flex;flex-direction:column}.about-overlay header{padding:16px}.about-overlay button{padding:10px 14px;border:1px solid var(--border);border-radius:12px;color:var(--adhan-ink);background:transparent}.about-overlay iframe{flex:1;width:100%;border:0}.loading-layout{padding:12px;border:1px solid var(--border);border-radius:16px}.loading-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;padding:18px 6px;border-bottom:1px solid var(--border)}.loading-row span{height:14px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:5px;animation:loading-breathe 1.4s ease-in-out infinite}.loading-cards .loading-row{height:125px;align-content:center}.image-pending{background:color-mix(in srgb,var(--muted) 15%,transparent)}@keyframes loading-breathe{50%{opacity:.45}}@media(max-width:360px){.prayer-list-header,.prayer-row{grid-template-columns:22px minmax(46px,1fr) 28px 63px 63px!important;column-gap:5px!important;padding-left:9px!important;padding-right:9px!important}.prayer-row .time{font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){.clock-digit,.loading-row span{animation:none!important}.tab-indicator,.progress span,.prayer-row{transition:none!important}}
+
+
+.news-page-head{margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:24px!important}.news-page-head .eyebrow{margin:0 0 12px}.news-page-head h2{font-size:38px!important;margin:0!important;overflow-wrap:anywhere}.news-card{position:relative!important;display:block!important;padding:16px 14px!important;border-radius:8px!important;border-left:3px solid var(--adhan-ink)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--adhan-ink) 3%,var(--surface)),var(--surface))!important}.news-card.is-pinned{padding-top:40px!important;border-color:var(--border)!important;border-left-color:var(--adhan-ink)!important}.news-pin-corner{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:0 0 6px 0;background:#005b46;color:white;font-size:10px}.news-pin-corner svg{width:11px;height:11px}.news-card-poster-wrap{border-radius:4px!important;margin:0!important;background:transparent!important}.news-card-copy{padding:12px 0 0!important}.news-card-title{color:var(--text)!important;font-size:19px!important}.news-card-summary{font-size:13px!important;line-height:1.45!important}.news-card-meta{display:block!important;margin-bottom:6px!important}.news-card .date{color:var(--adhan-ink)!important;font-size:11px!important;letter-spacing:.035em;font-weight:800}.news-card .date svg{display:none}.news-card .news-category{position:absolute;right:12px;top:12px;padding:2px 6px;background:color-mix(in srgb,var(--adhan-ink) 12%,var(--surface));color:var(--adhan-ink)!important;border:0;border-radius:4px;font-size:10px}.news-card.is-pinned .news-category{top:10px}.news-card-footer{display:none!important}.news-card.poster-portrait{display:grid!important;grid-template-columns:90px minmax(0,1fr);gap:14px;padding-top:36px!important}.news-card.poster-portrait .news-card-copy{padding:0!important}.news-card.poster-portrait .news-card-poster{height:145px!important;object-fit:contain!important}.news-card.poster-portrait .news-card-title{font-size:16px!important}.news-card.poster-portrait .news-card-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.news-card:not(.poster-portrait) .news-card-poster{max-height:260px;object-fit:contain!important}
+
+[data-schedule-today]{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;background:transparent!important;color:var(--adhan-ink)!important;border:1px solid var(--border)!important;border-radius:10px!important;box-shadow:none!important;font-size:12px!important;padding:8px 11px!important;min-height:40px!important}[data-schedule-today] svg{width:15px;height:15px}.schedule-table .time-main{color:var(--adhan-ink)!important}.schedule-table .time-iqamah{color:var(--iqamah-ink)!important}
+
+.prayer-list{position:relative!important;isolation:isolate}.prayer-row{position:relative;z-index:1}.prayer-row.selected{background:transparent!important;border-color:transparent!important;box-shadow:none!important}.prayer-row.selected::before{display:none!important}.prayer-highlight{position:absolute;top:0;left:1px;right:1px;z-index:0;pointer-events:none;border-radius:10px;background:linear-gradient(110deg,color-mix(in srgb,var(--adhan-ink) 14%,transparent),color-mix(in srgb,var(--adhan-ink) 7%,transparent));border:1px solid color-mix(in srgb,var(--adhan-ink) 20%,transparent);box-shadow:inset 3px 0 0 var(--prayer-gold);transition:transform 280ms cubic-bezier(.22,1.1,.36,1),height 200ms ease}.prayer-list-header{position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.prayer-highlight{transition:none!important}}
+
+/* Refined hierarchy, neutral borders, and unconstrained settings on narrow phones. */
+.next-card .schedule-link{position:static!important;display:inline-flex!important;align-items:center;gap:7px;width:auto!important;height:auto!important;min-height:32px!important;margin:10px 0 0!important;border:0!important;border-radius:0!important;font-size:12px!important;font-weight:600!important;line-height:1.3!important}.next-card .schedule-link span{display:inline!important}.next-topline{padding-right:0!important}.date-return{display:flex;justify-content:flex-end;min-height:0;padding:0 4px}.date-return:has(button:not([hidden])){padding:6px 4px 0}.date-return .schedule-today-button{font-size:12px!important;padding:6px 8px!important;min-height:32px;border-radius:8px!important;background:color-mix(in srgb,var(--adhan-ink) 5%,transparent)!important}.prayer-highlight{display:none!important}.prayer-row.selected{background:transparent!important;border-color:var(--border)!important;box-shadow:none!important}.prayer-row.selected:before,.prayer-row.selected:after{display:none!important}.prayer-row .iqamah-time.unavailable{color:var(--text)!important;justify-self:stretch!important;text-align:center!important;width:100%}.news-card::before{display:none!important}.news-card .news-card-meta{display:flex!important;flex-direction:row-reverse;align-items:center!important;justify-content:space-between!important;gap:8px!important}.news-card .news-category{position:static!important;max-width:none!important;min-height:0!important;height:auto!important;padding:2px 5px!important;font-size:9px!important;line-height:12px!important;letter-spacing:0!important;white-space:nowrap}.news-card .date{font-size:10px!important;flex:1}.news-card:not(.poster-portrait){padding-top:16px!important}.news-card.is-pinned{padding-top:34px!important}.news-card,.news-detail-card,.schedule-table-card,.full-schedule-panel,.settings-card,.next-card,.front-shift-card{border-color:var(--border)!important}.news-card{border-left-color:var(--adhan-ink)!important}.news-detail-copy .news-lede{border-left:0!important;padding-left:0!important}.schedule-table-card,.schedule-table-wrap{border:0!important;box-shadow:none!important}.schedule-table .group-start{border-left-color:var(--border)!important}.qibla-manual-card{display:none!important}.front-jummah [data-jummah-notification],.shift-card [data-jummah-notification]{color:var(--adhan-ink)!important}.settings-control-row{grid-template-columns:minmax(0,1fr) auto!important;padding:18px!important;gap:14px!important;min-width:0}.settings-control-copy{min-width:0;flex:1}.settings-control-copy small{line-height:1.55!important;margin-top:6px!important}.settings-section{margin-bottom:26px!important}.adhan-choice-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}.settings-control-actions{display:flex!important;width:100%;gap:10px!important}.settings-control-actions select{min-width:0!important;max-width:none!important;width:auto!important;flex:1;min-height:44px!important;font-size:14px!important}.settings-preview{flex:none;min-height:44px!important}.minute-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center}.minute-input{flex-shrink:0}.settings-theme-heading{gap:12px!important}.settings-notification-options{opacity:1!important}.settings-card{overflow:hidden}.settings-row{padding:18px!important}.native-sound-note{margin:0;padding:2px 18px 18px;line-height:1.6}.settings-theme-card{padding:16px!important}.theme-slider{width:100%!important;margin-top:16px!important}.confirmation-banner{pointer-events:none}button:focus-visible,a:focus-visible{outline-color:var(--adhan-ink)!important}
+
+
+/* Layout and motion corrections shared by the Expo and browser surfaces. */
+.current-prayer-top-icon{color:var(--prayer-gold)!important}
+.date-return{min-height:40px!important;padding:4px 0!important}
+.date-return .schedule-today-button{background:#00543d!important;color:#fff!important;padding:7px 12px!important;border-radius:999px!important}
+.date-return .schedule-today-button[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}
+.prayer-row .iqamah-time.unavailable{width:48px!important;justify-self:start!important;text-align:center!important}
+.schedule-link svg{width:14px!important;height:14px!important;stroke-width:1.7}
+.settings-row{grid-template-columns:minmax(0,1fr) 20px!important;gap:16px!important;min-height:92px!important;padding:20px!important}
+.settings-copy{gap:8px!important}.settings-copy strong{line-height:1.4!important}.settings-copy small{font-size:12px!important;line-height:1.5!important}
+[data-theme=dark] .news-card,[data-theme=dark] .news-detail-card{background:#1c2024!important;color:#f1f2f3!important;border-color:#343b40!important;border-left-color:#7bcbb0!important}
+[data-theme=dark] .news-card h3,[data-theme=dark] .news-detail-card h2{color:#f1f2f3!important}
+[data-theme=dark] .news-card p,[data-theme=dark] .news-detail-card p{color:#bac3c8!important}
+[data-theme=dark] .news-category{background:#303b36!important;color:#a9d8bf!important}
+.schedule-table tbody tr.friday-row td:first-child{box-shadow:inset 5px 0 0 #00543d!important}
+.schedule-table tbody tr.today-row td{background:#f7ecd9!important;color:#242b30!important}
+.schedule-table tbody tr.today-row{outline:2px solid #a5640557;outline-offset:-2px}
+[data-theme=dark] .full-schedule-panel,[data-theme=dark] .schedule-table-card,[data-theme=dark] .schedule-table-wrap{background:#1c2024!important;color:#eff2f3!important}
+[data-theme=dark] .schedule-table th{background:#292f34!important;color:#dce4e7!important;border-color:#41494f!important}
+[data-theme=dark] .schedule-table td{background:#1c2024!important;color:#e0e6e9!important;border-color:#343b40!important}
+[data-theme=dark] .schedule-table tr:nth-child(even) td{background:#24292e!important}
+[data-theme=dark] .schedule-table .time-main{color:#98d7bc!important}
+[data-theme=dark] .schedule-table .time-iqamah{color:#e4bf79!important}
+[data-theme=dark] .schedule-table tbody tr.today-row td{background:#493c26!important;color:#ffe2aa!important}
+[data-theme=dark] .schedule-table tbody tr.friday-row td:first-child{box-shadow:inset 5px 0 0 #81d3b0!important}
+[data-theme=dark] .full-schedule-panel h2{color:#f0f3f4!important}
+.website-prayer-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  table-layout: fixed;
+}
+
+.website-prayer-table .date-col {
+  width: 22%;
+}
+
+.website-prayer-table .prayer-col {
+  width: 13.8%;
+}
+
+.website-prayer-table .sunrise-col {
+  width: 9%;
+}
+
+.website-prayer-table th:first-child,
+.website-prayer-table td:first-child {
+  width: 22%;
+}
+
+.website-prayer-table th:nth-child(2),
+.website-prayer-table td:nth-child(2),
+.website-prayer-table th:nth-child(n + 4),
+.website-prayer-table td:nth-child(n + 4) {
+  width: 13.8%;
+}
+
+.website-prayer-table th:nth-child(3),
+.website-prayer-table td:nth-child(3) {
+  width: 9%;
+}
+
+.website-prayer-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 12px 6px;
+  background: var(--green);
+  border-radius: 0;
+  color: white;
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.website-prayer-table th:first-child {
+  padding-left: 14px;
+  text-align: left;
+}
+
+.website-prayer-table th:last-child {
+  border-right: 0;
+}
+
+.website-prayer-table td {
+  padding: 11px 6px;
+  color: var(--text);
+  border-right: 1px solid rgba(165, 100, 5, 0.16);
+  border-bottom: 1px solid rgba(165, 100, 5, 0.2);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.website-prayer-table .date-cell {
+  color: var(--text);
+  font-weight: 800;
+  padding-left: 11px;
+  padding-right: 7px;
+  text-align: left;
+  box-shadow: inset 3px 0 0 rgba(0, 91, 64, 0.12);
+}
+
+.website-prayer-table .date-cell span,
+.website-prayer-table .date-cell em {
+  display: block;
+}
+
+.website-prayer-table .date-cell span {
+  font-size: clamp(11.4px, 0.88vw, 14px);
+  line-height: 1.2;
+  overflow-wrap: normal;
+  text-wrap: auto;
+  white-space: nowrap;
+}
+
+.website-prayer-table .date-cell em {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.website-prayer-table .prayer-time-cell {
+  padding-inline: 4px;
+}
+
+.website-prayer-table .prayer-time-cell span {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px 3px;
+}
+
+.website-prayer-table .prayer-time-cell span + span {
+  margin-top: 5px;
+}
+
+.website-prayer-table .prayer-time-cell b {
+  display: block;
+  width: 42px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0;
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.website-prayer-table .prayer-time-cell strong {
+  min-width: 0;
+  color: var(--text);
+  font-size: clamp(14px, 0.98vw, 15.6px);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  justify-self: stretch;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.website-prayer-table .single-time strong {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: clamp(14.5px, 1.02vw, 15.8px);
+  text-align: center;
+}
+
+.website-prayer-table .iqamah-line strong {
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.website-prayer-table .iqamah-line {
+  border-radius: 7px;
+  background: rgba(165, 100, 5, 0.06);
+}
+
+.website-prayer-table tbody tr:nth-child(even) {
+  background: #fbfdfc;
+}
+
+.website-prayer-table tbody tr.is-friday {
+  box-shadow: inset 5px 0 0 var(--green);
+}
+
+.website-prayer-table tbody tr.is-today {
+  background: linear-gradient(90deg, rgba(165, 100, 5, 0.14), rgba(255, 255, 255, 0.96));
+  box-shadow: inset 0 0 0 2px rgba(165, 100, 5, 0.34), 0 8px 18px rgba(18, 24, 39, 0.05);
+  position: relative;
+}
+
+.website-prayer-table tbody tr.is-selected-day {
+  background: linear-gradient(90deg, rgba(0, 84, 61, 0.09), rgba(255, 255, 255, 0.98));
+  box-shadow: inset 0 0 0 2px rgba(0, 84, 61, 0.24), 0 8px 18px rgba(18, 24, 39, 0.045);
+  position: relative;
+}
+
+.website-prayer-table tbody tr.is-friday.is-selected-day {
+  box-shadow:
+    inset 5px 0 0 var(--green),
+    inset 0 0 0 2px rgba(0, 84, 61, 0.24),
+    0 8px 18px rgba(18, 24, 39, 0.045);
+}
+
+.website-prayer-table tbody tr.is-today.is-selected-day {
+  background: linear-gradient(90deg, rgba(165, 100, 5, 0.16), rgba(0, 84, 61, 0.06), rgba(255, 255, 255, 0.98));
+  box-shadow: inset 0 0 0 2px rgba(165, 100, 5, 0.38), 0 8px 18px rgba(18, 24, 39, 0.055);
+}
+
+.website-prayer-table tbody tr.is-friday.is-today.is-selected-day {
+  box-shadow:
+    inset 5px 0 0 var(--green),
+    inset 0 0 0 2px rgba(165, 100, 5, 0.38),
+    0 8px 18px rgba(18, 24, 39, 0.055);
+}
+
+
+.website-prayer-table{--green:#00543d;--gold:#a56405;min-width:1000px;width:100%;border-collapse:collapse;border:0}
+[data-theme=dark] .website-prayer-table{--green:#89d6b5;--gold:#e3bd76;--text:#e8ecef;--muted:#b1bdc5;background:#1c2024}
+[data-theme=dark] .website-prayer-table th{background:#30373c;color:#eef3f4}
+[data-theme=dark] .website-prayer-table td{border-color:#3b444b}
+[data-theme=dark] .website-prayer-table tbody tr:nth-child(even){background:#252c31}
+[data-theme=dark] .website-prayer-table tbody tr.is-today{background:#493d29;box-shadow:inset 0 0 0 2px #aa884a}
+[data-theme=dark] .website-prayer-table tbody tr.is-selected-day{background:#2d4940;box-shadow:inset 0 0 0 2px #89d6b5}
+[data-theme=dark] .website-prayer-table tbody tr.is-friday{box-shadow:inset 5px 0 0 #89d6b5}
+[data-theme=dark] .website-prayer-table .iqamah-line{background:#ffffff06}
+
+.schedule-controls,.day-control-row{min-width:0;max-width:100%}.day-control-row{grid-template-columns:minmax(0,1fr) 76px}.schedule-controls select{min-width:0;width:100%;box-sizing:border-box}
+[data-theme=dark] .screen:has([data-page="News"].active),[data-theme=dark] .screen:has([data-page="Full Schedule"].active),[data-theme=dark] .screen:has([data-page="News Detail"].active){background:#13181c}
+[data-theme=dark] .about-overlay{background:#171c20}
+[data-theme=dark] .news-card-copy,[data-theme=dark] .news-detail-copy{background:#1c2024!important}
+
+.date-return{min-height:0!important;padding:0!important;margin:0!important}.date-return:has(button[hidden]){display:none!important}.date-return .schedule-today-button[hidden]{display:none!important}.date-return:has(button:not([hidden])){padding:6px 0!important}
+.date-return .schedule-today-button{background:#eaf3ef!important;color:#00543d!important}.date-return .schedule-today-button svg{width:14px;height:14px;stroke-width:1.7}
+[data-theme=dark] .date-return .schedule-today-button{background:#177055!important;color:#effff6!important}
+.prayer-row .iqamah-time.unavailable{width:54px!important}.next-card .schedule-link{gap:3px!important}.next-card .schedule-link svg{display:block;align-self:center;transform:translateY(0)!important}
+.prayer-row.selected{background:color-mix(in srgb,var(--adhan-ink) 9%,var(--surface))!important;box-shadow:inset 3px 0 0 var(--adhan-ink)!important}
+.front-jummah-title{background:var(--primary)!important;color:var(--prayer-gold)!important}.front-jummah-title .site-icon{color:var(--prayer-gold)!important}
+.front-shift-actions{display:flex!important;align-items:center;gap:10px;flex-shrink:0}.front-shift-actions .notification-pick{display:grid!important;visibility:visible!important;opacity:1!important;color:var(--prayer-gold)!important;width:32px;min-width:32px}.front-shift-actions .notification-pick[aria-pressed=true]{color:#99e3bc!important;background:#ffffff18!important}
+.settings-preview{width:44px!important;min-width:44px!important;padding:0!important;display:grid;place-items:center}.settings-preview svg{width:19px;height:19px;fill:none;stroke-width:1.7}.settings-socials{display:flex;justify-content:center;gap:18px;margin:12px 0 20px}.settings-socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;color:var(--adhan-ink)}.settings-socials svg{width:20px;height:20px}
+.settings-section{animation:none!important}.notification-status{min-height:48px;box-sizing:border-box}.settings-card:empty{display:none}
+.subpage-back,.about-overlay button{font:inherit!important;font-size:14px!important;padding:10px 14px!important;background:var(--surface)!important;color:var(--adhan-ink)!important;border:1px solid var(--border)!important;border-radius:10px!important}.subpage-back{margin:12px 0 16px}.about-overlay header{padding:calc(20px + var(--safe-top)) 20px 14px!important}
+.tabbar{background:color-mix(in srgb,var(--surface) 48%,transparent)!important;backdrop-filter:blur(28px) saturate(150%)!important;-webkit-backdrop-filter:blur(28px) saturate(150%)!important;border:1px solid #ffffff38!important;box-shadow:inset 0 1px 0 #ffffff60,0 8px 28px #001b2418!important}.tab-indicator{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-radius:999px!important}.tabbar.is-dragging .tab-indicator{box-shadow:inset 0 1px 2px #ffffffb0,0 2px 10px #002b3020!important}.tab{transition:color 180ms ease,transform 220ms cubic-bezier(.22,1,.36,1)}.tab:active{transform:scale(.94)}
+@media (max-width: 760px) {
+  .prayer-table-shell {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .prayer-table-scroll {
+    overflow: visible;
+  }
+
+  .prayer-table-skeleton {
+    display: grid;
+    gap: 14px;
+    background: transparent;
+  }
+
+  .prayer-skeleton-header {
+    display: none;
+  }
+
+  .prayer-skeleton-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    min-height: 146px;
+    padding: 16px;
+    background: white;
+    border: 1px solid rgba(165, 100, 5, 0.28);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(18, 24, 39, 0.045);
+  }
+
+  .prayer-skeleton-row span {
+    width: 68%;
+    height: 12px;
+    justify-self: stretch;
+  }
+
+  .prayer-skeleton-row span:first-child {
+    grid-column: 1 / -1;
+    width: 46%;
+    height: 18px;
+  }
+
+  .website-prayer-table,
+  .website-prayer-table thead,
+  .website-prayer-table tbody,
+  .website-prayer-table tr,
+  .website-prayer-table th,
+  .website-prayer-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .website-prayer-table thead {
+    display: none;
+  }
+
+  .website-prayer-table {
+    display: grid;
+    gap: 14px;
+    background: transparent;
+    font-size: 15px;
+  }
+
+  .website-prayer-table tr {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 15px 14px 16px;
+    background: white;
+    border: 1px solid rgba(165, 100, 5, 0.28);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(18, 24, 39, 0.045);
+  }
+
+  .website-prayer-table td {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    width: 100% !important;
+    box-sizing: border-box;
+    gap: 5px;
+    padding: 4px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .website-prayer-table td::before {
+    content: attr(data-label);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 850;
+    text-transform: uppercase;
+  }
+
+  .website-prayer-table .date-cell {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgba(0, 91, 64, 0.12);
+    box-shadow: none;
+  }
+
+  .website-prayer-table .date-cell::before {
+    display: none;
+  }
+
+  .website-prayer-table .date-cell span {
+    font-size: clamp(14px, 3.7vw, 16px);
+    white-space: normal;
+  }
+
+  .website-prayer-table .date-cell em {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .website-prayer-table .prayer-time-cell::before {
+    align-self: start;
+    padding-top: 0;
+  }
+
+  .website-prayer-table .prayer-time-cell {
+    align-items: start;
+  }
+
+  .website-prayer-table .prayer-time-cell span {
+    display: grid;
+    width: 100%;
+    max-width: 278px;
+    box-sizing: border-box;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 5px;
+    justify-items: stretch;
+  }
+
+  .website-prayer-table .prayer-time-cell span + span {
+    margin-top: 6px;
+  }
+
+  .website-prayer-table .prayer-time-cell b {
+    min-width: 0;
+    font-size: 12px;
+    justify-self: start;
+  }
+
+  .website-prayer-table .prayer-time-cell strong {
+    font-size: clamp(15.5px, 4.1vw, 17px);
+    justify-self: stretch;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .website-prayer-table .single-time strong {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 1px;
+    font-size: 18px;
+  }
+
+  .website-prayer-table .iqamah-line {
+    width: 100%;
+    padding: 3px 3px;
+  }
+}
+
+@media (max-width: 430px) {
+  .website-prayer-table tr {
+    padding-inline: 10px;
+  }
+
+  .website-prayer-table td {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+
+@media(max-width:760px){.website-prayer-table{min-width:0!important}.website-prayer-table tbody{display:grid;gap:14px}.schedule-table-wrap{overflow:visible!important}.schedule-table-card{background:transparent!important}.table-hint{display:none!important}.website-prayer-table tr{box-sizing:border-box;border-color:var(--border)}.website-prayer-table tr.is-today{background:#f7ecd9!important;box-shadow:inset 0 0 0 2px #a5640557!important}.website-prayer-table tr.is-selected-day{background:#e8f2ed!important;box-shadow:inset 0 0 0 2px #00543d66!important}.website-prayer-table tr.is-friday{border-left:4px solid #00543d!important}[data-theme=dark] .website-prayer-table tr{background:#22292e!important}[data-theme=dark] .website-prayer-table tr.is-today{background:#493d29!important}[data-theme=dark] .website-prayer-table tr.is-selected-day{background:#2d4940!important}[data-theme=dark] .website-prayer-table tr.is-friday{border-left-color:#89d6b5!important}}
+/* WEBSITE_NEWS_START */
+
+
+.w-news-feature p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.w-news-feature {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(18, 24, 39, 0.035);
+}
+
+.w-news-feature h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.w-news-detail-back {
+  grid-column: 1 / -1;
+  order: 0;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 42px;
+  padding: 0 16px;
+  color: white;
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  box-shadow: 0 10px 22px rgba(0, 84, 61, 0.12);
+  font-size: 15px;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    background var(--motion-popover) ease,
+    box-shadow var(--motion-popover) ease,
+    transform var(--motion-popover) var(--ease-out);
+}
+
+.w-news-detail-back::before {
+  content: "←";
+  display: inline-flex;
+  align-items: center;
+  height: 1em;
+  font-size: 17px;
+  line-height: 1;
+  transform: translateY(-0.11em);
+}
+
+.w-news-detail-back:hover,.w-news-detail-back:focus-visible {
+  color: white;
+  background: var(--green-dark);
+  box-shadow: 0 14px 28px rgba(0, 84, 61, 0.18);
+  transform: translateY(-1px);
+}
+
+.w-news-feature-list {
+  display: grid;
+  gap: 14px;
+}
+
+.w-news-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  color: inherit;
+  background:
+    linear-gradient(90deg, rgba(0, 84, 61, 0.045), rgba(255, 255, 255, 0) 28%),
+    #ffffff;
+  border: 1px solid rgba(0, 84, 61, 0.22);
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  transition:
+    transform var(--motion-popover) var(--ease-out),
+    border-color var(--motion-popover) ease,
+    box-shadow var(--motion-popover) ease;
+}
+
+.w-news-feature > div {
+  position: relative;
+  min-width: 0;
+  padding-right: 96px;
+}
+
+.w-news-feature-category {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 9px;
+  color: var(--green);
+  background: var(--green-pale);
+  border: 1px solid rgba(0, 84, 61, 0.18);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.w-news-feature--compact .w-news-feature-category {
+  top: 14px;
+}
+
+.w-news-feature:hover,.w-news-feature:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 12px 26px rgba(0, 84, 61, 0.08);
+  outline: 0;
+}
+
+.w-news-feature img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.w-news-feature time {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.w-news-feature h2 {
+  margin-top: 6px;
+  color: #1f2937;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.w-news-feature p {
+  margin: 8px 0 0;
+  max-width: none;
+  line-height: 1.55;
+}
+
+.w-news-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  overflow: hidden;
+  padding: 24px 28px 28px;
+  background: linear-gradient(180deg, #ffffff, #fbfdfc);
+  border: 1px solid rgba(0, 84, 61, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(18, 24, 39, 0.06);
+}
+
+.w-news-detail-poster {
+  order: 2;
+  margin: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 84, 61, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(18, 24, 39, 0.045);
+}
+
+.w-news-detail-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  background: #fbfaf6;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.w-news-detail-body {
+  position: relative;
+  order: 1;
+  max-width: none;
+  padding: 20px 22px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 84, 61, 0.16);
+  border-left: 4px solid var(--green);
+  border-radius: 9px;
+}
+
+.w-news-detail-body .w-news-feature-category {
+  top: 20px;
+  right: 22px;
+}
+
+.w-news-detail-body time,.w-news-detail-body h2,.w-news-detail-summary {
+  padding-right: 112px;
+}
+
+.w-news-detail-body:empty {
+  display: none;
+}
+
+.w-news-detail-body time {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.w-news-detail-body h2 {
+  max-width: none;
+  margin: 8px 0 0;
+  color: #1f2937;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 750;
+  line-height: 1.04;
+}
+
+.w-news-detail-summary {
+  margin: 14px 0 0 -15px;
+}
+
+.w-news-detail-summary p {
+  margin: 0;
+  padding: 13px 15px;
+  color: var(--muted);
+  background: #fbfcfa;
+  border: 1px solid rgba(0, 84, 61, 0.1);
+  border-radius: 11px;
+  box-shadow: 0 7px 18px rgba(18, 24, 39, 0.035);
+}
+
+.w-news-detail-body > p {
+  max-width: none;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@media (max-width: 820px) {
+
+  .w-news-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .w-news-detail-poster img {
+    max-height: none;
+  }
+
+  .w-news-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .w-news-feature img {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .w-news-detail {
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  .w-news-detail-body,.w-news-detail-poster {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  .w-news-detail-body .w-news-feature-category {
+    position: static;
+    width: fit-content;
+    margin-bottom: 10px;
+  }
+
+  .w-news-detail-body time,.w-news-detail-body h2,.w-news-detail-summary {
+    padding-right: 0;
+  }
+
+  .w-news-detail-poster {
+    overflow: hidden;
+  }
+
+  .w-news-detail-poster img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .w-news-detail-body time {
+    font-size: 12px;
+  }
+
+  .w-news-detail-body h2 {
+    font-size: clamp(25px, 8vw, 32px);
+    line-height: 1.05;
+  }
+
+  .w-news-detail-body > p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .w-news-feature {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .w-news-feature img {
+    max-height: 185px;
+  }
+
+  .w-news-feature > div {
+    padding-right: 0;
+  }
+
+  .w-news-feature-category {
+    top: 12px;
+    right: 12px;
+  }
+
+  .w-news-feature time {
+    display: inline-block;
+    padding-right: 92px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 769px) {
+
+  .w-news-detail-body time {
+    padding-right: 118px;
+  }
+
+  .w-news-detail-body h2,.w-news-detail-summary {
+    padding-right: 0;
+  }
+
+  .w-news-feature > div {
+    padding-right: 0;
+  }
+
+  .w-news-feature time {
+    display: block;
+    padding-right: 112px;
+  }
+
+  .w-news-feature h2,.w-news-feature p {
+    max-width: none;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  body:has(.w-news-feature-list) .page-hero h1 {
+    max-width: none;
+    font-size: clamp(36px, 10.5vw, 52px);
+    line-height: 1;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .w-news-detail-back::before {
+    transform: translateY(-0.08em) scaleX(0.78) !important;
+    transform-origin: center;
+  }
+
+  .w-news-feature {
+    grid-template-columns: 82px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    padding: 12px !important;
+  }
+
+  .w-news-feature img {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 82px !important;
+    max-height: 76px !important;
+    align-self: center !important;
+  }
+
+  .w-news-feature > div {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .w-news-feature-category {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    max-width: 92px !important;
+    min-height: 17px !important;
+    padding: 2px 7px !important;
+    font-size: 7px !important;
+  }
+
+  .w-news-feature time {
+    display: block !important;
+    min-height: 17px !important;
+    padding-right: 98px !important;
+    line-height: 17px !important;
+  }
+
+  .w-news-feature h2,.w-news-feature p {
+    max-width: none !important;
+    padding-right: 0 !important;
+  }
+
+  .w-news-feature h2 {
+    display: -webkit-box !important;
+    margin-top: 4px !important;
+    overflow: hidden !important;
+    font-size: 17px !important;
+    line-height: 1.14 !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+  }
+
+  .w-news-feature p {
+    display: -webkit-box !important;
+    margin-top: 5px !important;
+    overflow: hidden !important;
+    font-size: 13px !important;
+    line-height: 1.34 !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+  }
+
+  .w-news-detail-body h2 {
+    font-size: clamp(26px, 7vw, 30px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .w-news-detail {
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  .w-news-detail-back {
+    min-height: 36px !important;
+    padding-inline: 12px !important;
+  }
+
+  .w-news-detail-body {
+    padding: 14px !important;
+  }
+
+  .w-news-detail-body .w-news-feature-category {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .w-news-detail-body time {
+    display: block !important;
+    min-height: 18px !important;
+    padding-right: 102px !important;
+    line-height: 18px !important;
+  }
+
+  .w-news-detail-body h2,.w-news-detail-summary {
+    padding-right: 0 !important;
+  }
+
+  .w-news-detail-summary {
+    margin: 12px 0 0 !important;
+  }
+
+  .w-news-detail-summary p {
+    padding: 12px !important;
+  }
+}
+
+.w-news-feature-category {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  color: var(--green);
+  background: var(--green-pale);
+  border: 1px solid rgba(0, 84, 61, 0.18);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+
+  .w-news-feature-category {
+    min-height: 20px !important;
+    padding: 0 8px !important;
+    font-size: 9px !important;
+    border-radius: 999px !important;
+  }
+
+  .w-news-feature {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+
+  .w-news-feature img {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-height: 180px !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+    background: #fbfaf6 !important;
+  }
+
+  .w-news-feature > div {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    padding-right: 0 !important;
+  }
+
+  .w-news-feature .w-news-feature-category {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  .w-news-feature time {
+    padding-right: 0 !important;
+  }
+
+  .w-news-detail-body {
+    border-left-width: 3px !important;
+  }
+
+  .w-news-detail-summary {
+    margin-left: 0 !important;
+  }
+
+  .w-news-detail-summary p {
+    padding-inline: 12px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .w-news-feature img {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #fbfaf6;
+  }
+
+  .w-news-feature.w-news-feature--portrait {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .w-news-feature.w-news-feature--portrait img {
+    aspect-ratio: 3 / 4;
+    max-height: 250px;
+  }
+
+  .w-news-feature.w-news-feature--wide img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+body:has(.w-news-feature-list) .page-hero h1 {
+  max-width: none;
+}
+
+.w-news-feature-category {
+  min-height: 22px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 9px !important;
+  color: var(--green) !important;
+  background: var(--green-pale) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 520px) {
+
+  .w-news-feature {
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .w-news-feature.w-news-feature--wide {
+    grid-template-columns: 1fr !important;
+  }
+
+  .w-news-feature img {
+    width: 100% !important;
+    max-height: 172px !important;
+    aspect-ratio: 3 / 4 !important;
+    object-fit: contain !important;
+  }
+
+  .w-news-feature.w-news-feature--wide img {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .w-news-feature.w-news-feature--portrait img {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    max-height: 154px !important;
+  }
+
+  .w-news-feature.w-news-feature--portrait > div {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .w-news-feature.w-news-feature--portrait .w-news-feature-category {
+    top: 10px !important;
+    right: 10px !important;
+  }
+
+  .w-news-feature-category {
+    min-height: 20px !important;
+    padding: 0 8px !important;
+    font-size: 9px !important;
+  }
+
+  .w-news-detail-back::before {
+    transform: translateY(0.02em) scaleX(0.78) !important;
+  }
+
+  .w-news-detail-summary p {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+.w-news-feature-category {
+  min-height: 17px !important;
+  height: auto !important;
+  padding: 2px 7px !important;
+  color: var(--green) !important;
+  background: #dfeee7 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+@media (min-width: 769px) {
+  .w-news-feature-category {
+    min-height: 17px !important;
+    padding: 2px 7px !important;
+    border-radius: 5px !important;
+    font-size: 9px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .w-news-feature-category,.w-news-detail-body .w-news-feature-category {
+    min-height: 17px !important;
+    height: auto !important;
+    padding: 2px 7px !important;
+    background: #dfeee7 !important;
+    border-radius: 5px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+  }
+
+  .w-news-feature .w-news-feature-category,.w-news-detail-body .w-news-feature-category {
+    top: 9px !important;
+  }
+
+  .w-news-detail-summary {
+    margin: 12px 0 0 -12px !important;
+  }
+
+  .w-news-detail-summary p {
+    padding: 12px 12px 12px 12px !important;
+    background: #fbfcfa !important;
+    border: 1px solid rgba(0, 84, 61, 0.1) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 7px 18px rgba(18, 24, 39, 0.035) !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .w-news-feature .w-news-feature-category,.w-news-detail-body .w-news-feature-category {
+    min-height: 19px !important;
+    padding: 2px 7px !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+  }
+
+  .w-news-detail-body .w-news-feature-category {
+    top: 20px !important;
+  }
+
+  .w-news-detail-body time {
+    min-height: 19px;
+    line-height: 19px;
+  }
+}
+
+@media (max-width: 520px) {
+  body:has(.w-news-feature-list) .page-hero h1 {
+    white-space: nowrap;
+    font-size: clamp(30px, 8.2vw, 35px);
+    line-height: 1;
+  }
+
+  .w-news-detail-body .w-news-feature-category {
+    top: 14px !important;
+    min-height: 18px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+
+  .w-news-detail-body time {
+    min-height: 18px !important;
+    line-height: 18px !important;
+    font-size: 12px !important;
+  }
+
+  .w-news-detail-summary {
+    margin-left: -6px !important;
+  }
+
+  .w-news-detail-summary p {
+    padding-left: 6px !important;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .w-news-detail-body .w-news-feature-category,.w-news-feature .w-news-feature-category {
+    max-width: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  }
+
+.w-news-detail-body .w-news-feature-category {
+  box-sizing: border-box !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 8px !important;
+  align-items: center !important;
+  font-size: 15px !important;
+  line-height: 20px !important;
+}
+
+.w-news-detail-body time,.w-news-detail-body h2 {
+  text-align: left !important;
+}
+
+.w-news-detail-summary {
+  margin-left: -16px !important;
+}
+
+.w-news-detail-summary p {
+  padding-left: 15px !important;
+  text-align: left !important;
+}
+
+@media (max-width: 520px) {
+
+  .w-news-detail-summary {
+    margin-left: -7px !important;
+  }
+
+  .w-news-detail-summary p {
+    padding-left: 6px !important;
+  }
+}
+
+.w-news-feature img,.w-news-detail-poster img {
+  background: linear-gradient(180deg, #f8fbf7, #eef5ef) !important;
+}
+
+.w-news-feature.w-news-feature--wide img,.w-news-detail-poster img {
+  background: #fbfaf6 !important;
+}
+
+@media (min-width: 769px) {
+  .w-news-feature .w-news-feature-category,.w-news-detail-body .w-news-feature-category {
+    height: 19px !important;
+    min-height: 19px !important;
+    padding: 0 7px !important;
+    font-size: 15px !important;
+    line-height: 19px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .w-news-feature .w-news-feature-category,.w-news-detail-body .w-news-feature-category {
+    height: 18px !important;
+    min-height: 18px !important;
+    padding: 0 7px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+}
+
+.w-news-detail-summary {
+  margin-left: 0 !important;
+}
+
+.w-news-detail-summary p {
+  padding-left: 15px !important;
+}
+
+@media (min-width: 769px) {
+
+  .w-news-detail-summary {
+    max-width: calc(100% - 18px) !important;
+  }
+}
+
+.w-news-detail-body time,.w-news-detail-body h2 {
+  padding-left: 0 !important;
+}
+
+.w-news-detail-summary {
+  max-width: 100% !important;
+  margin-left: -15px !important;
+}
+
+.w-news-detail-summary p {
+  padding: 13px 15px 13px 14px !important;
+}
+
+.w-news-detail-poster img {
+  object-fit: contain !important;
+  background: #f6f4ee !important;
+}
+
+@media (max-width: 520px) {
+
+  .w-news-detail-summary {
+    max-width: 100% !important;
+    margin-left: -8px !important;
+  }
+
+  .w-news-detail-summary p {
+    padding: 12px 12px 12px 7px !important;
+  }
+}
+.w-news-detail-body {
+  --detail-text-inset: 0px;
+  --detail-summary-overhang: 10px;
+}
+
+.w-news-detail-body time,.w-news-detail-body h2 {
+  padding-left: var(--detail-text-inset) !important;
+}
+
+.w-news-detail-summary {
+  margin-left: calc(var(--detail-text-inset) - var(--detail-summary-overhang)) !important;
+}
+
+.w-news-detail-summary p {
+  padding-left: calc(var(--detail-summary-overhang) - 1px) !important;
+}
+
+@media (max-width: 520px) {
+  .w-news-detail-body {
+    --detail-text-inset: 4px;
+    --detail-summary-overhang: 8px;
+  }
+
+  .w-news-detail-summary p {
+    padding-left: calc(var(--detail-summary-overhang) + 1px) !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .w-news-detail-summary p {
+    padding-left: calc(var(--detail-summary-overhang) + 5px) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .w-news-detail-summary p {
+    padding-left: calc(var(--detail-summary-overhang) + 4px) !important;
+  }
+}
+
+.w-news-detail-back:active {
+  transform: scale(0.98);
+}
+.w-news-detail-back:focus-visible,.w-news-feature:focus-visible {
+  transform: none !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .w-news-detail-back:hover,.w-news-feature:hover {
+    transform: none !important;
+  }
+
+  .w-news-detail-back:active {
+    transform: scale(0.98) !important;
+  }
+
+  .w-news-feature:active {
+    transform: scale(0.985) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .w-news-detail-back,.w-news-feature {
+    transform: none !important;
+  }
+
+  .w-news-detail-back:active {
+    transform: none !important;
+  }
+}
+@media (max-width: 340px) {
+  body:has(.w-news-feature-list) .page-hero h1 {
+    white-space: normal !important;
+    font-size: clamp(29px, 10vw, 32px) !important;
+    line-height: 1 !important;
+    text-wrap: balance;
+  }
+}
+
+.w-news-feature-skeleton,.w-news-detail-skeleton {
+  pointer-events: none;
+}
+
+.w-news-feature-skeleton {
+  min-height: 174px;
+}
+
+.w-news-feature-skeleton > .w-news-feature-skeleton-media {
+  width: 100%;
+  min-height: 128px;
+  padding: 0 !important;
+  aspect-ratio: 16 / 9;
+  background: #dfeae4;
+}
+
+.w-news-feature-skeleton > .skeleton-chip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.w-news-feature-skeleton > div:last-child {
+  align-self: center;
+}
+
+.w-news-detail-skeleton .skeleton-back {
+  width: 92px;
+  height: 13px;
+}
+
+.w-news-detail-skeleton .w-news-detail-body {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.w-news-detail-skeleton .skeleton-line {
+  margin-top: 0;
+}
+
+.w-news-detail-skeleton-poster {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #dfeae4;
+}
+
+@media (max-width: 768px) {
+
+  .w-news-feature-skeleton > .w-news-feature-skeleton-media {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 0;
+    max-height: 180px;
+  }
+
+  .w-news-feature-skeleton > div:last-child {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    padding-right: 0 !important;
+  }
+
+  .w-news-feature-skeleton > .skeleton-chip {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+.w-news-pinned { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 4px; background: #e5f0ea; color: #005b46; font-size: 9px; font-weight: 700; line-height: 12px; white-space: nowrap; vertical-align: middle; }
+.w-news-pinned svg { width: 11px; height: 11px; flex-shrink: 0; }
+.w-news-feature:has(> .w-news-pinned) { padding-top: 42px !important; }
+.w-news-feature > .w-news-pinned { position: absolute; top: 0; left: 0; z-index: 2; width: max-content; padding: 5px 9px; border-radius: 0 0 6px 0; background: #005b46; color: #fff; font-size: 10px; box-shadow: none; }
+@media (max-width: 520px) {
+  body:has(.w-news-feature-list) .page-hero h1 { white-space: normal; overflow-wrap: anywhere; line-height: 1.08; }
+}
+/* WEBSITE_NEWS_END */
+
+/* Theme mapping for the website components. */
+[data-page="News"],[data-page="News Detail"]{--green:#00543d;--green-pale:#e5f0ea;--gold:#a56405;--text:#182126;--muted:#66716b}
+.w-news-feature{font:inherit;text-decoration:none;box-sizing:border-box}.w-news-feature img,.w-news-detail-poster img{display:block}.w-news-pinned svg{width:11px;height:11px}.w-news-detail-back{font:inherit;cursor:pointer;background:transparent;border:0}.w-news-detail-poster{margin-inline:0}.w-news-feature>div{background:transparent!important}
+.notification-status{height:64px!important;overflow:auto;display:flex;align-items:center}
+
+.w-news-detail-back{background:var(--green)!important;color:#fff!important}.w-news-meta{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.w-news-feature--wide .w-news-meta .w-news-feature-category{position:static!important;flex:none;transform:none!important}.w-news-feature--wide .w-news-meta time{padding:0!important;margin:0!important}.w-news-feature--portrait{padding-top:34px!important}.w-news-feature--portrait>.w-news-feature-category{width:max-content!important;max-width:calc(100% - 24px);left:12px!important;right:auto!important;top:9px!important}.w-news-feature:has(>.w-news-pinned){overflow:hidden;isolation:isolate}.w-news-pinned{z-index:1!important}.w-news-feature::before{pointer-events:none}
+[data-theme=dark] .front-jummah-title{background:#00543d!important}
+.settings-socials img{width:22px;height:22px;object-fit:contain}[data-theme=dark] .settings-socials img{filter:brightness(0) saturate(100%) invert(84%) sepia(16%) saturate(552%) hue-rotate(94deg)}
+/* WEBSITE_SCHEDULE_START */
+
+
+.mobile-schedule-site .eyebrow {
+  margin: 0 0 16px;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mobile-schedule-site .prayer-month-controls button {
+  touch-action: manipulation;
+}
+
+.mobile-schedule-site .prayer-month-controls button {
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.mobile-schedule-site body.is-news-detail-page .page-band {
+  padding-top: 34px;
+}
+
+.mobile-schedule-site .page-band {
+  width: min(1180px, calc(100% - 60px));
+  margin-inline: auto;
+}
+
+.mobile-schedule-site .section-heading :is(h1, h2) {
+  margin: 0;
+  color: var(--green);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.mobile-schedule-site .page-hero p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.mobile-schedule-site .page-band {
+  padding: 38px 0 44px;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-schedule-site .section-heading :is(h1, h2) {
+  color: var(--text);
+  font-size: clamp(36px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mobile-schedule-site .page-split h2.section-heading-charcoal,.mobile-schedule-site .section-heading :is(h1, h2).section-heading-charcoal {
+  color: #202737;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(29px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.mobile-schedule-site .program-overview .section-heading :is(h1, h2).section-heading-charcoal {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 4.8vw, 58px);
+  font-weight: 700;
+  line-height: 0.96;
+}
+
+.mobile-schedule-site .about-community-copy h2.section-heading-charcoal,.mobile-schedule-site #imam .section-heading :is(h1, h2).section-heading-charcoal,.mobile-schedule-site #contact .section-heading :is(h1, h2).section-heading-charcoal {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 4.8vw, 58px);
+  font-weight: 800;
+  line-height: 0.96;
+}
+
+.mobile-schedule-site .section-heading :is(h1, h2).heading-charcoal {
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.12;
+}
+
+.mobile-schedule-site .section-heading p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.mobile-schedule-site .section-heading p {
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+
+.mobile-schedule-site .section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 22px;
+}
+
+.mobile-schedule-site .section-heading p {
+  max-width: 560px;
+}
+
+.mobile-schedule-site .section-heading .eyebrow {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.mobile-schedule-site .donation-start .section-heading {
+  display: block;
+}
+
+.mobile-schedule-site .donation-start .section-heading :is(h1, h2) {
+  color: var(--green);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.mobile-schedule-site .service-form-page .page-band {
+  border-top-color: rgba(165, 100, 5, 0.22);
+}
+
+.mobile-schedule-site .service-form-panel .form-title-row .eyebrow {
+  display: none;
+}
+
+.mobile-schedule-site .prayer-times-hero {
+  padding-bottom: 36px;
+}
+
+.mobile-schedule-site .prayer-times-band {
+  padding-top: 34px;
+}
+
+.mobile-schedule-site .prayer-table-shell {
+  overflow: visible;
+  background: white;
+  border: 1px solid rgba(165, 100, 5, 0.34);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(18, 24, 39, 0.055);
+}
+
+.mobile-schedule-site .prayer-times-band .section-heading :is(h1, h2) {
+  color: var(--green);
+}
+
+.mobile-schedule-site .prayer-month-controls {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(18, 24, 39, 0.06);
+}
+
+.mobile-schedule-site .prayer-month-controls button,.mobile-schedule-site .prayer-month-controls select,.mobile-schedule-site .prayer-day-select {
+  min-height: 42px;
+  color: var(--text);
+  background: white;
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+}
+
+.mobile-schedule-site .prayer-month-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 0;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.mobile-schedule-site .prayer-month-controls img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-schedule-site .prayer-month-controls select {
+  min-width: 170px;
+  padding: 0 42px 0 14px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300543d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px 14px;
+}
+
+.mobile-schedule-site .prayer-month-controls .prayer-day-select {
+  min-width: 290px;
+  padding: 0 42px 0 14px;
+  appearance: none;
+  border-left: 1px solid rgba(0, 84, 61, 0.22);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300543d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+  box-shadow: inset 1px 0 0 rgba(0, 84, 61, 0.08);
+  text-align: left;
+  text-indent: 0;
+}
+
+.mobile-schedule-site .prayer-month-today {
+  border-left: 1px solid var(--border) !important;
+  padding-inline: 18px !important;
+}
+
+.mobile-schedule-site .prayer-table-status {
+  padding: 22px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.mobile-schedule-site .prayer-table-scroll {
+  overflow: visible;
+  opacity: 1;
+  transition: opacity var(--motion-fast) ease;
+}
+
+.mobile-schedule-site .prayer-table-scroll.is-loading {
+  opacity: 0.55;
+}
+
+.mobile-schedule-site .prayer-table-scroll[data-instant-motion] {
+  transition: none;
+}
+
+.mobile-schedule-site .website-prayer-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  table-layout: fixed;
+}
+
+.mobile-schedule-site .website-prayer-table .date-col {
+  width: 22%;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-col {
+  width: 13.8%;
+}
+
+.mobile-schedule-site .website-prayer-table .sunrise-col {
+  width: 9%;
+}
+
+.mobile-schedule-site .website-prayer-table th:first-child,.mobile-schedule-site .website-prayer-table td:first-child {
+  width: 22%;
+}
+
+.mobile-schedule-site .website-prayer-table th:nth-child(2),.mobile-schedule-site .website-prayer-table td:nth-child(2),.mobile-schedule-site .website-prayer-table th:nth-child(n + 4),.mobile-schedule-site .website-prayer-table td:nth-child(n + 4) {
+  width: 13.8%;
+}
+
+.mobile-schedule-site .website-prayer-table th:nth-child(3),.mobile-schedule-site .website-prayer-table td:nth-child(3) {
+  width: 9%;
+}
+
+.mobile-schedule-site .website-prayer-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 12px 6px;
+  background: var(--green);
+  border-radius: 0;
+  color: white;
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.mobile-schedule-site .website-prayer-table th:first-child {
+  padding-left: 14px;
+  text-align: left;
+}
+
+.mobile-schedule-site .website-prayer-table th:last-child {
+  border-right: 0;
+}
+
+.mobile-schedule-site .website-prayer-table td {
+  padding: 11px 6px;
+  color: var(--text);
+  border-right: 1px solid rgba(165, 100, 5, 0.16);
+  border-bottom: 1px solid rgba(165, 100, 5, 0.2);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.mobile-schedule-site .website-prayer-table .date-cell {
+  color: var(--text);
+  font-weight: 800;
+  padding-left: 11px;
+  padding-right: 7px;
+  text-align: left;
+  box-shadow: inset 3px 0 0 rgba(0, 91, 64, 0.12);
+}
+
+.mobile-schedule-site .website-prayer-table .date-cell span,.mobile-schedule-site .website-prayer-table .date-cell em {
+  display: block;
+}
+
+.mobile-schedule-site .website-prayer-table .date-cell span {
+  font-size: clamp(11.4px, 0.88vw, 14px);
+  line-height: 1.2;
+  overflow-wrap: normal;
+  text-wrap: auto;
+  white-space: nowrap;
+}
+
+.mobile-schedule-site .website-prayer-table .date-cell em {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell {
+  padding-inline: 4px;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell span {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px 3px;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell span + span {
+  margin-top: 5px;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+  display: block;
+  width: 42px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0;
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell strong {
+  min-width: 0;
+  color: var(--text);
+  font-size: clamp(14px, 0.98vw, 15.6px);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  justify-self: stretch;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mobile-schedule-site .website-prayer-table .single-time strong {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: clamp(14.5px, 1.02vw, 15.8px);
+  text-align: center;
+}
+
+.mobile-schedule-site .website-prayer-table .iqamah-line strong {
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.mobile-schedule-site .website-prayer-table .iqamah-line {
+  border-radius: 7px;
+  background: rgba(165, 100, 5, 0.06);
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr:nth-child(even) {
+  background: #fbfdfc;
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-friday {
+  box-shadow: inset 5px 0 0 var(--green);
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-today {
+  background: linear-gradient(90deg, rgba(165, 100, 5, 0.14), rgba(255, 255, 255, 0.96));
+  box-shadow: inset 0 0 0 2px rgba(165, 100, 5, 0.34), 0 8px 18px rgba(18, 24, 39, 0.05);
+  position: relative;
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-selected-day {
+  background: linear-gradient(90deg, rgba(0, 84, 61, 0.09), rgba(255, 255, 255, 0.98));
+  box-shadow: inset 0 0 0 2px rgba(0, 84, 61, 0.24), 0 8px 18px rgba(18, 24, 39, 0.045);
+  position: relative;
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-friday.is-selected-day {
+  box-shadow:
+    inset 5px 0 0 var(--green),
+    inset 0 0 0 2px rgba(0, 84, 61, 0.24),
+    0 8px 18px rgba(18, 24, 39, 0.045);
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-today.is-selected-day {
+  background: linear-gradient(90deg, rgba(165, 100, 5, 0.16), rgba(0, 84, 61, 0.06), rgba(255, 255, 255, 0.98));
+  box-shadow: inset 0 0 0 2px rgba(165, 100, 5, 0.38), 0 8px 18px rgba(18, 24, 39, 0.055);
+}
+
+.mobile-schedule-site .website-prayer-table tbody tr.is-friday.is-today.is-selected-day {
+  box-shadow:
+    inset 5px 0 0 var(--green),
+    inset 0 0 0 2px rgba(165, 100, 5, 0.38),
+    0 8px 18px rgba(18, 24, 39, 0.055);
+}
+
+@media (max-width: 760px) {
+  .mobile-schedule-site .prayer-table-shell {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-schedule-site .prayer-table-scroll {
+    overflow: visible;
+  }
+
+  .mobile-schedule-site .website-prayer-table,.mobile-schedule-site .website-prayer-table thead,.mobile-schedule-site .website-prayer-table tbody,.mobile-schedule-site .website-prayer-table tr,.mobile-schedule-site .website-prayer-table th,.mobile-schedule-site .website-prayer-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .mobile-schedule-site .website-prayer-table thead {
+    display: none;
+  }
+
+  .mobile-schedule-site .website-prayer-table {
+    display: grid;
+    gap: 14px;
+    background: transparent;
+    font-size: 15px;
+  }
+
+  .mobile-schedule-site .website-prayer-table tr {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 15px 14px 16px;
+    background: white;
+    border: 1px solid rgba(165, 100, 5, 0.28);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(18, 24, 39, 0.045);
+  }
+
+  .mobile-schedule-site .website-prayer-table td {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    width: 100% !important;
+    box-sizing: border-box;
+    gap: 5px;
+    padding: 4px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .mobile-schedule-site .website-prayer-table td::before {
+    content: attr(data-label);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 850;
+    text-transform: uppercase;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgba(0, 91, 64, 0.12);
+    box-shadow: none;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell::before {
+    display: none;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell span {
+    font-size: clamp(14px, 3.7vw, 16px);
+    white-space: normal;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell em {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell::before {
+    align-self: start;
+    padding-top: 0;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell {
+    align-items: start;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell span {
+    display: grid;
+    width: 100%;
+    max-width: 278px;
+    box-sizing: border-box;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 5px;
+    justify-items: stretch;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell span + span {
+    margin-top: 6px;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+    min-width: 0;
+    font-size: 12px;
+    justify-self: start;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell strong {
+    font-size: clamp(15.5px, 4.1vw, 17px);
+    justify-self: stretch;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .mobile-schedule-site .website-prayer-table .single-time strong {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 1px;
+    font-size: 18px;
+  }
+
+  .mobile-schedule-site .website-prayer-table .iqamah-line {
+    width: 100%;
+    padding: 3px 3px;
+  }
+}
+
+@media (max-width: 430px) {
+  .mobile-schedule-site .website-prayer-table tr {
+    padding-inline: 10px;
+  }
+
+  .mobile-schedule-site .website-prayer-table td {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 820px) {
+
+  .mobile-schedule-site .page-band {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .mobile-schedule-site .page-hero p:not(.eyebrow) {
+    font-size: 18px;
+  }
+
+  .mobile-schedule-site .section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-schedule-site .section-heading {
+    display: grid;
+    align-items: start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .mobile-schedule-site .eyebrow {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 820px) {
+
+  .mobile-schedule-site .prayer-month-controls {
+    width: min(100%, 390px);
+  }
+
+  .mobile-schedule-site .prayer-date-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 78px;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    gap: 8px;
+  }
+
+  .mobile-schedule-site .prayer-date-controls > * {
+    min-width: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(18, 24, 39, 0.055);
+  }
+
+  .mobile-schedule-site .prayer-month-controls button {
+    min-width: 0;
+  }
+
+  .mobile-schedule-site .prayer-date-controls [data-prayer-month] {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .mobile-schedule-site .prayer-day-select {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0 !important;
+    font-size: clamp(11px, 3vw, 12px);
+    padding: 0 22px 0 14px !important;
+    background-position: right 7px center;
+    text-indent: 0;
+  }
+
+  .mobile-schedule-site .prayer-month-controls .prayer-month-today {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+    width: 100%;
+    min-height: 42px;
+    padding-inline: 8px !important;
+    color: var(--green);
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-schedule-site .prayer-times-hero .eyebrow,.mobile-schedule-site .prayer-times-hero p:not(.eyebrow) {
+    display: none;
+  }
+
+  .mobile-schedule-site .prayer-times-hero {
+    padding-bottom: 18px;
+  }
+
+  .mobile-schedule-site .prayer-times-band {
+    padding-top: 22px;
+  }
+
+  .mobile-schedule-site .prayer-times-band .section-heading {
+    gap: 14px;
+  }
+
+  .mobile-schedule-site .website-prayer-table {
+    gap: 12px;
+  }
+
+  .mobile-schedule-site .website-prayer-table tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 9px;
+    padding: 12px;
+    border-color: rgba(0, 84, 61, 0.16);
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell {
+    grid-column: 1 / -1;
+    padding: 7px 10px 11px 14px;
+    border-bottom-color: rgba(0, 84, 61, 0.16);
+    box-shadow: inset 4px 0 0 rgba(0, 84, 61, 0.16);
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell span {
+    font-size: clamp(14px, 3.7vw, 16px);
+    line-height: 1.24;
+    white-space: nowrap;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell em {
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.22;
+  }
+
+  .mobile-schedule-site .website-prayer-table td {
+    gap: 4px;
+    padding: 8px;
+    background: #fbfcfa;
+    border: 1px solid rgba(0, 84, 61, 0.11);
+    border-radius: 8px;
+  }
+
+  .mobile-schedule-site .website-prayer-table td::before {
+    color: var(--green);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .mobile-schedule-site .website-prayer-table .date-cell,.mobile-schedule-site .website-prayer-table .date-cell + td {
+    background: transparent;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell {
+    align-content: start;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell span {
+    max-width: none;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 6px;
+    padding: 4px 6px;
+    justify-items: stretch;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+    font-size: 12px;
+    justify-self: start;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell strong,.mobile-schedule-site .website-prayer-table .single-time strong {
+    font-size: clamp(16px, 4.4vw, 18px);
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mobile-schedule-site .website-prayer-table .single-time strong {
+    min-height: 46px;
+    justify-content: flex-start;
+  }
+
+  .mobile-schedule-site .website-prayer-table .iqamah-line {
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .mobile-schedule-site .website-prayer-table tr {
+    padding: 10px;
+  }
+
+  .mobile-schedule-site .website-prayer-table td {
+    padding: 7px;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell span {
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px 6px;
+    justify-items: stretch;
+  }
+
+  .mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .mobile-schedule-site .eyebrow {
+    margin-bottom: 14px;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .mobile-schedule-site .eyebrow {
+    font-size: 13px;
+  }
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell span {
+  grid-template-columns: 56px minmax(0, 1fr) !important;
+  justify-items: stretch !important;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+  display: block !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  justify-self: start !important;
+  padding-left: 0 !important;
+  text-align: left !important;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell b {
+  transform: none !important;
+}
+
+.mobile-schedule-site .website-prayer-table .prayer-time-cell span:not(.iqamah-line) b {
+  transform: translateX(-2px) !important;
+}
+
+.mobile-schedule-site .about-community-copy h2.section-heading-charcoal {
+  transform: translateX(-12px);
+}
+
+@media (max-width: 520px) {
+
+  .mobile-schedule-site .about-community-copy h2.section-heading-charcoal {
+    transform: translateX(-8px);
+  }
+}
+
+.mobile-schedule-site .prayer-month-controls button:active {
+  transform: scale(0.98);
+}
+@media (hover: none), (pointer: coarse) {
+
+  .mobile-schedule-site .prayer-month-controls button:active {
+    transform: scale(0.98) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mobile-schedule-site .prayer-month-controls button:active {
+    transform: none !important;
+  }
+}
+.mobile-schedule-site .prayer-table-shell { border-color: #dce6e0; }
+/* WEBSITE_SCHEDULE_END */
+/* One semantic palette for every app page. */
+.phone{--brand:#00543d;--bg:#fbfdfc;--bg-2:#f4faf6;--surface:#fff;--alt:#edf6f3;--text:#121827;--text-2:#334155;--muted:#5e6673;--border:#dce8e1;--adhan-ink:#00543d;--iqamah-ink:#99670c;--prayer-gold:#bc8b2c;--gold:#bc8b2c;--selected:#e2f5e9;--back-fill:#fff;--back-ink:#00543d;--glass-tint:#ffffff24;--glass-edge:#ffffffc9;--glass-shade:#004d3424}
+.phone[data-theme=dark]{--brand:#00543d;--bg:#003f2f;--bg-2:#073728;--surface:#064b38;--alt:#0a533f;--text:#f1f6ee;--text-2:#d0e4d7;--muted:#a4c1af;--border:#2b6c55;--adhan-ink:#8cdbb5;--iqamah-ink:#edc674;--prayer-gold:#edc674;--gold:#edc674;--selected:#14664b;--back-fill:#12644b;--back-ink:#f1f6ee;--glass-tint:#034c38a8;--glass-edge:#d5ffeb8c;--glass-shade:#001b1540}
+.phone [data-page="News"],.phone [data-page="News Detail"],.mobile-schedule-site{--green:var(--adhan-ink);--green-dark:var(--brand);--green-pale:var(--alt);--gold:var(--iqamah-ink);--text:inherit;--muted:inherit}
+.phone[data-theme=dark] .screen,.phone[data-theme=dark] .about-overlay{background:var(--bg)!important}
+.phone .w-news-feature,.phone .w-news-detail,.phone .w-news-detail-body,.phone .w-news-detail-poster,.phone .w-news-detail-summary,.phone .w-news-detail-summary p{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+.phone .w-news-feature h2,.phone .w-news-detail h2{color:var(--text)!important}.phone .w-news-feature p,.phone .w-news-detail p{color:var(--text-2)!important}.phone .w-news-feature time,.phone .w-news-detail time{color:var(--adhan-ink)!important}
+.phone .w-news-feature img,.phone .w-news-detail-poster img{background:transparent!important}
+.phone .w-news-feature{border-left:3px solid var(--brand)!important;background-image:none!important;box-shadow:none!important}.phone .w-news-feature::before,.phone .w-news-feature::after{display:none!important}
+.phone .w-news-pinned{top:0!important;left:0!important;background:var(--brand)!important;color:#fff!important;border:0!important;box-shadow:none!important;background-image:none!important;transform:none!important;isolation:isolate;line-height:12px!important}
+.phone .w-news-pinned::before,.phone .w-news-pinned::after{display:none!important}.phone .w-news-pinned span{background:none!important;box-shadow:none!important}
+.phone .w-news-feature--portrait>.w-news-feature-category{left:auto!important;right:12px!important;width:max-content!important}
+.phone .w-news-feature-category{font-size:8px!important;font-weight:750!important;min-height:15px!important;line-height:11px!important;padding:2px 5px!important;background:var(--alt)!important;color:var(--adhan-ink)!important}
+.phone .w-news-detail-back{display:inline-flex;align-items:center;gap:5px;background:var(--back-fill)!important;color:var(--back-ink)!important;border:1px solid var(--border)!important;box-shadow:none!important;font:600 13px/1.2 Inter,Arial,sans-serif!important;padding:10px 12px!important}.phone .w-news-detail-back::before,.phone .w-news-detail-back::after{display:none!important}.w-news-detail-back svg{width:15px;height:15px;flex:none}
+.next-card .schedule-link{gap:0!important}.next-card .schedule-link svg{margin-left:-1px!important;transform:translateY(1px)!important}.prayer-row .iqamah-time.unavailable{width:64px!important}.phone .prayer-row.selected{background:var(--selected)!important;box-shadow:inset 3px 0 0 var(--adhan-ink)!important}
+.phone .settings-list{gap:16px!important}.phone .settings-section{margin:0!important;gap:8px!important}.phone .settings-section-title{margin:0!important;line-height:1.3!important}.settings-row{min-height:80px!important;padding:16px 18px!important}.settings-socials{gap:14px}.settings-socials a{background:var(--alt);border:1px solid var(--border);box-shadow:inset 0 1px 0 #ffffff22}.settings-socials img{display:block;width:24px;height:24px;opacity:1}
+.mobile-schedule-site .page-band{width:100%;max-width:none;margin-inline:0;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;background:transparent!important}.mobile-schedule-site .section-heading{margin-bottom:22px}.mobile-schedule-site .section-heading h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--adhan-ink)}.mobile-schedule-site .eyebrow{color:var(--iqamah-ink)}.mobile-schedule-site .schedule-table-card{padding:0!important;background:transparent!important}.mobile-schedule-site .website-prayer-table{border-collapse:separate;min-width:0!important}.mobile-schedule-site .prayer-table-shell{border:0!important}.mobile-schedule-site .prayer-date-controls select,.mobile-schedule-site .prayer-date-controls button{background:var(--surface)!important;color:var(--adhan-ink)!important;border-color:var(--border)!important}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tr{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table td{background:var(--bg-2)!important;color:var(--text)!important;border-color:var(--border)!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table .date-cell{background:transparent!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tr.is-today{background:#39572f!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tr.is-selected-day{background:var(--selected)!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tr.is-today td{background:transparent!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tr.is-selected-day td{background:transparent!important}.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table .iqamah-line{background:#edc6740c!important}
+html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
+/* Clearer glass material; the inner lens magnifies the icons during a drag. */
+.phone .tabbar{background:var(--glass-tint)!important;background-image:linear-gradient(160deg,#ffffff25,transparent 38%,#ffffff08)!important;backdrop-filter:blur(14px) saturate(165%)!important;-webkit-backdrop-filter:blur(14px) saturate(165%)!important;border:1px solid var(--glass-edge)!important;box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 1px #ffffff30,0 6px 24px var(--glass-shade)!important;overflow:visible!important}
+.phone .tab-indicator{transition:none!important;overflow:hidden;z-index:2;pointer-events:none;background:linear-gradient(150deg,#ffffff5c 0%,#ffffff10 42%,#ffffff2b 100%)!important;border:1px solid var(--glass-edge)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #ffffff50,1px 3px 10px var(--glass-shade)!important;backdrop-filter:blur(2px) saturate(180%);-webkit-backdrop-filter:blur(2px) saturate(180%);transform-origin:center}
+.phone .tab-indicator::after{content:'';position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(165deg,#ffffff55,transparent 30%,transparent 70%,#ffffff30);box-shadow:inset 1px 0 1px #ffffff70,inset -1px 0 1px #ffffff20}
+.glass-lens-content{position:absolute;top:0;left:0;height:100%;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none;opacity:0;transition:opacity 90ms ease-out;transform-origin:0 50%}.tabbar.is-dragging .glass-lens-content,.tabbar.is-pressed .glass-lens-content{opacity:1}.glass-lens-tab{display:grid;place-items:center;align-content:center;gap:3px;font:700 10px/1.2 Inter,Arial,sans-serif;color:var(--adhan-ink)}.glass-lens-tab svg,.glass-lens-tab .site-icon{width:22px;height:22px;display:block}.glass-lens-tab .site-icon svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.glass-lens-content{transition:none}.tab{transition:none!important}}
+
+  .month-loading-day{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 9px;padding:12px;margin-bottom:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.month-loading-date{grid-column:1/-1;height:66px;padding:7px 10px}.month-loading-prayer{height:98px;border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;gap:12px}.month-loading span{display:block;height:12px;margin-bottom:10px;border-radius:4px;background:var(--alt);animation:month-pulse 1.2s ease-in-out infinite alternate}.month-loading-date span:last-child{width:66%}.month-loading-prayer span:first-child{width:45%}@keyframes month-pulse{to{opacity:.4}}@media(prefers-reduced-motion:reduce){.month-loading span{animation:none}}
+
+/* October 9: separate badge geometry, clear glass, stable semantic accents. */
+.phone .w-news-feature{padding:12px!important;gap:12px!important;min-height:0!important}
+.phone .w-news-feature--wide{display:block!important;grid-template-columns:1fr!important}
+.phone .w-news-feature--wide>img{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0 0 10px!important;object-fit:contain!important}
+.phone .w-news-feature--portrait{display:grid!important;grid-template-columns:100px minmax(0,1fr)!important;padding-top:34px!important}
+.phone .w-news-feature--portrait>img{width:100%!important;height:auto!important;max-height:180px!important;object-fit:contain!important}
+.phone .w-news-feature>div{min-width:0!important}.phone .w-news-feature:has(>.w-news-pinned){padding-top:42px!important}
+.phone .w-news-feature>.w-news-pinned{left:10px!important;top:9px!important;border-radius:4px!important;padding:3px 6px!important;font-size:10px!important}
+.phone .w-news-feature-category{font-size:9px!important;line-height:12px!important;min-height:18px!important;padding:3px 6px!important}
+.phone .w-news-detail-back{gap:0!important}.phone .w-news-detail-back svg{width:12px!important;margin-right:1px}
+.phone .settings-socials img{filter:none!important;opacity:1!important}.phone .settings-socials a{background:#fff!important;color:#00543d!important}
+.phone .tabbar{background:transparent!important;background-image:none!important;backdrop-filter:blur(2px) saturate(115%)!important;-webkit-backdrop-filter:blur(2px) saturate(115%)!important}
+.phone .tab-indicator{background:linear-gradient(150deg,#ffffff20,transparent 45%,#ffffff12)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:0!important}
+.phone .tab-indicator::after{background:linear-gradient(160deg,#ffffff35,transparent 25%,transparent 80%,#ffffff25)!important}.glass-lens-content{display:none!important}
+.phone .tab{z-index:1;position:relative}.phone[data-theme=dark]{--iqamah-ink:#bc8b2c;--prayer-gold:#bc8b2c;--gold:#bc8b2c}
+.phone .mobile-schedule-site .website-prayer-table tr.is-friday{border-left:1px solid var(--border)!important;box-shadow:inset 3px 0 0 var(--adhan-ink)!important}
+.phone .mobile-schedule-site .website-prayer-table tr.is-today,.phone .mobile-schedule-site .website-prayer-table tr.is-selected-day{background:var(--selected)!important;box-shadow:inset 0 0 0 1px var(--adhan-ink)!important}
+.phone .mobile-schedule-site .website-prayer-table tr.is-today td{background:transparent!important}.phone .mobile-schedule-site .website-prayer-table tr.is-today .iqamah-line{background:color-mix(in srgb,var(--iqamah-ink) 7%,transparent)!important}
+#currentPrayerFloat{display:none!important}
+.phone .confirmation-banner{transition:opacity 260ms ease-out,transform 260ms cubic-bezier(.22,1,.36,1)!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.phone .confirmation-banner{transition:none!important}}
+
+.phone .settings-socials a[aria-label="Facebook"]{background:#1877f2!important}.phone .settings-socials a[aria-label="Instagram"]{background:linear-gradient(35deg,#f9ce34,#ee2a7b,#6228d7)!important}.phone .settings-socials a[aria-label="YouTube"]{background:#ff0033!important}
+/* SHARED_MOBILE_START */
+/* Shared mobile News and prayer schedule refinements. */
+.phone[data-theme] .w-news-feature{border-left:3px solid #00543d!important;overflow:hidden;isolation:isolate}
+.phone[data-theme] .w-news-feature>.w-news-pinned{top:0!important;left:0!important;margin:0!important;padding:5px 9px!important;border-radius:0 0 6px 0!important;transform:none!important;box-shadow:none!important;z-index:2!important}
+.phone[data-theme] .w-news-feature>.w-news-pinned::before,.phone[data-theme] .w-news-feature>.w-news-pinned::after{display:none!important}
+.phone[data-theme] .w-news-feature .w-news-feature-category,.phone[data-theme] .w-news-detail-body .w-news-feature-category{font-size:10px!important;line-height:12px!important;min-height:18px!important;padding:3px 6px!important}
+.phone[data-theme] .w-news-feature>.w-news-feature-category{position:absolute!important;top:9px!important;right:12px!important;left:auto!important;transform:none!important;width:max-content!important}
+.phone[data-theme] .w-news-detail-back{gap:3px!important;background:#fff!important;color:#00543d!important;box-shadow:none!important}
+.phone[data-theme] .w-news-detail-back::before{content:'‹'!important;font-size:21px!important;transform:none!important}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table{--day-bg:#fff;--day-today:#e6f4eb;--day-selected:#f8eee0;--cell-bg:#fff;--iqamah-bg:#f4e6cc;--iqamah-color:#99670c;--friday-accent:transparent;--day-outline:transparent;border-collapse:separate;border-spacing:0}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr{--friday-accent:transparent;--day-outline:transparent;background:var(--day-bg)!important;box-shadow:inset 3px 0 0 var(--friday-accent),inset 0 0 0 1px var(--day-outline)!important}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-friday{--friday-accent:#00543d;border-left:1px solid #dce8e1!important}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-today{background:var(--day-today)!important;--day-outline:#00543d}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-selected-day{background:var(--day-selected)!important;--day-outline:#bd8326}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-today.is-selected-day{background:var(--day-today)!important;--day-outline:#bd8326}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table .iqamah-line{background:var(--iqamah-bg)!important;border-radius:6px!important}.phone[data-theme] .mobile-schedule-site .website-prayer-table .iqamah-line strong{color:var(--iqamah-color)!important}
+@media(max-width:760px){
+.phone[data-theme] .mobile-schedule-site .prayer-table-scroll{padding:2px!important;overflow:visible!important}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr,.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr:first-child,.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr:last-child{border-radius:12px!important;overflow:hidden!important;background-clip:padding-box}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell{background:var(--cell-bg)!important;border:1px solid #dce8e1!important;border-radius:8px!important;box-shadow:none!important}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr .date-cell{background:transparent!important;box-shadow:none!important}
+.phone[data-theme] .w-news-feature{padding:32px 12px 12px!important;gap:12px!important;min-height:0!important}
+.phone[data-theme] .w-news-feature:has(>.w-news-pinned){padding-top:38px!important}
+.phone[data-theme] .w-news-feature.w-news-feature--wide{display:block!important;grid-template-columns:1fr!important}
+.phone[data-theme] .w-news-feature.w-news-feature--wide>img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0 0 10px!important}
+.phone[data-theme] .w-news-feature.w-news-feature--portrait{grid-template-columns:100px minmax(0,1fr)!important}
+.phone[data-theme] .w-news-feature.w-news-feature--portrait>img{width:100%!important;height:auto!important;max-height:180px!important;object-fit:contain!important}
+.phone[data-theme] .w-news-feature>div{min-width:0!important}
+}
+
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell .iqamah-line{background:var(--iqamah-bg)!important}
+
+/* SHARED_MOBILE_END */
+.phone[data-theme=dark]{--bg:#072b24;--bg-2:#10372e;--surface:#15443a;--alt:#1b5043;--text:#f6f1e7;--text-2:#e0e6df;--muted:#c5d2ca;--border:#386052;--adhan-ink:#a8d3bb;--iqamah-ink:#e2b65d;--prayer-gold:#e2b65d;--gold:#e2b65d;--selected:#20543e;--back-fill:#15443a;--back-ink:#f6f1e7}
+.phone[data-theme=dark] .news-page-head h2,.phone[data-theme=dark] .mobile-schedule-site .section-heading h2{color:#f6f1e7!important}
+.phone[data-theme=dark] .w-news-feature{background:#15443a!important;border-color:#386052!important;border-left-color:#62ae8e!important}.phone[data-theme=dark] .w-news-feature h2{color:#f6f1e7!important}
+.phone[data-theme=dark] .w-news-detail-back{background:#15443a!important;color:#f6f1e7!important}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table{--day-bg:#15443a;--day-today:#20543e;--day-selected:#51432c;--cell-bg:#10372e;--iqamah-bg:#493e27;--iqamah-color:#e2b65d}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell{background:var(--cell-bg)!important;border-color:#386052!important}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tbody tr.is-friday{--friday-accent:#62ae8e;border-left-color:#386052!important}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tbody tr.is-today{--day-outline:#62ae8e}
+.phone[data-theme=dark] .mobile-schedule-site .website-prayer-table tbody tr .iqamah-line{background:#493e27!important}
+.phone .tabbar{background:rgba(235,246,240,.78)!important;border:1px solid #5a897c80!important;box-shadow:inset 0 1px 0 #ffffffed,inset 0 -1px 0 #004a3426,0 4px 18px #00291d30!important;backdrop-filter:blur(4px) saturate(145%)!important;-webkit-backdrop-filter:blur(4px) saturate(145%)!important}
+.phone[data-theme=dark] .tabbar{background:rgba(79,104,94,.72)!important;border-color:#b7d5c566!important}
+.phone .tab-indicator{background:linear-gradient(140deg,#b3e6bf48,#7ac8910d 45%,#75bd8740)!important;border:1px solid #4c8f6299!important;box-shadow:inset 0 2px 1px #fff9,inset 0 -2px 2px #003c394d,0 1px 5px #003b3220!important;z-index:0!important;overflow:hidden}
+.phone .tab-indicator::after{inset:1px!important;border-radius:inherit;background:linear-gradient(170deg,#ffffff7a,transparent 18%,transparent 78%,#c6eed655)!important}
+.phone .tab,.phone .tab.active{background:transparent!important;box-shadow:none!important;color:var(--glass-icon,#304b40)!important;filter:none!important}
+.phone .tab>span,.phone .tab>svg{transform:scale(var(--glass-zoom,1));transform-origin:center;transition:none!important;color:inherit!important}.phone .tab::before,.phone .tab::after{display:none!important}
+.phone[data-theme=dark] .tab{color:var(--glass-icon,#f6f1e7)!important}
+
+.phone{--tab-active:#087240;--tab-idle:#304b40}.phone[data-theme=dark]{--tab-active:#9df08b;--tab-idle:#f6f1e7}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell .iqamah-line{background:var(--iqamah-bg)!important}
+</style>
 </head>
 <body>
   <main class="phone" data-theme="light" aria-label="ICM mobile app prototype">
@@ -4438,10 +6916,7 @@
               </div>
               <div class="progress"><span id="dayProgress"></span></div>
               <div class="countdown"><span class="countdown-prefix" id="nextCountdownLabel">Next prayer is in</span> <strong id="countdown">03:59:09</strong></div>
-              <a class="schedule-link" href="#fullSchedule" data-open-full-schedule>
-                <i data-lucide="calendar-days" aria-hidden="true"></i>
-                <span>View Full Schedule</span>
-              </a>
+              <a class="schedule-link" href="#fullSchedule" data-open-full-schedule aria-label="View full monthly schedule" title="Full monthly schedule"><span>View full schedule</span><i data-lucide="chevron-right" aria-hidden="true"></i></a>
             </div>
           </article>
 
@@ -4451,25 +6926,23 @@
               <strong id="scheduleDateLabel">Today</strong>
               <div class="schedule-date-meta">
                 <span id="scheduleSourceLabel">ICM prayer times</span>
-                <button class="schedule-today-button" type="button" data-prayer-today hidden>Today</button>
+
               </div>
             </div>
             <button type="button" data-day-nav="1" aria-label="Next day"><i data-lucide="chevron-right"></i></button>
           </div>
+
+          <div class="date-return"><button class="schedule-today-button" type="button" data-prayer-today hidden aria-label="Return to today"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 2 9"/><path d="M4 4v5h5"/></svg><span>Back to today</span></button></div>
 
           <section class="section card prayer-list" id="prayerList"></section>
 
           <section class="section front-jummah" id="frontJummah"></section>
         </div>
 
-        <div class="page" data-page="Full Schedule">
-          <article class="full-schedule-panel">
-            <div class="full-schedule-kicker"><i data-lucide="calendar-days"></i><span>Prayer timetable</span></div>
-            <h2 id="fullScheduleMonth">July 2026</h2>
-            <p class="islamic-month" id="fullScheduleHijri">Muharram 1448</p>
-            <p class="full-schedule-note">Daily Adhan and Iqamah times in one clear monthly view.</p>
-            <div class="schedule-controls">
-              <select id="fullScheduleMonthSelect" aria-label="Select month">
+        <div class="page mobile-schedule-site" data-page="Full Schedule">
+          <button type="button" class="subpage-back" data-schedule-back>‹ Back</button>
+          <section class="page-band prayer-times-band"><div class="section-heading"><div><p class="eyebrow">Monthly schedule</p><h2 id="fullScheduleMonth">Monthly Times</h2><span id="fullScheduleHijri" hidden></span></div>
+          <div class="prayer-month-controls prayer-date-controls" aria-label="Prayer schedule navigation"><select id="fullScheduleMonthSelect" data-prayer-month aria-label="Select month">
                 <option value="ramadan">Ramadan</option>
                 <option value="0">January</option>
                 <option value="1">February</option>
@@ -4483,14 +6956,8 @@
                 <option value="9">October</option>
                 <option value="10">November</option>
                 <option value="11">December</option>
-              </select>
-              <div class="day-control-row">
-                <select id="fullScheduleDaySelect" aria-label="Select day"></select>
-                <button type="button" data-schedule-today>Today</button>
-              </div>
-            </div>
-          </article>
-          <section class="schedule-day-list" id="fullScheduleTable"></section>
+              </select><select id="fullScheduleDaySelect" class="prayer-day-select" data-prayer-day aria-label="Select day"></select><button class="prayer-month-today" type="button" data-schedule-today aria-label="Jump to today">Today</button></div></div>
+          <div class="prayer-table-shell"><section class="prayer-table-scroll" id="fullScheduleTable"></section></div></section>
         </div>
 
         <div class="page" data-page="Jummah">
@@ -4506,9 +6973,9 @@
 
         <div class="page" data-page="News">
           <header class="news-page-head">
-            <p class="news-page-eyebrow">ICM Community</p>
-            <h2>News & Updates</h2>
-            <p class="news-intro">Announcements, programs, events, and reminders from the masjid.</p>
+
+            <p class="eyebrow">Latest news</p><h2>Community Announcements</h2>
+
             <a class="news-subscribe" id="newsletterSubscribe" href="https://lp.constantcontactpages.com/su/4AalmfK/ICMweekly" target="_blank" rel="noopener">
               <i data-lucide="mail"></i>
               <span class="news-subscribe-copy"><strong>Get the weekly ICM newsletter</strong><small>Official updates delivered by email</small></span>
@@ -4574,7 +7041,7 @@
           <header class="settings-hero">
             <span class="eyebrow">ICM Mobile</span>
             <h2>Settings</h2>
-            <p>Personalize how the app looks and keep your mosque information close at hand.</p>
+
           </header>
           <div class="settings-list" id="settingsList"></div>
           <p class="settings-footer" id="settingsFooter">Islamic Center of Morrisville · Morrisville, North Carolina</p>
@@ -4606,6 +7073,10 @@
   <script src="assets/content/fallback-timetable.js"></script>
   <script src="assets/content/fallback-content.js"></script>
   <script>
+    window.ICMDispose?.();
+    (() => {
+    const activeIntervals=new Set();
+    const setInterval=(callback,delay)=>{const id=window.setInterval(callback,delay);activeIntervals.add(id);return id;};
     let ICM_AJAX_URL = "https://www.icmnc.org/wp-admin/admin-ajax.php";
     let ICM_PRAYER_API_URL = "";
     const FALLBACK_TIMETABLE = window.ICM_FALLBACK_TIMETABLE || {};
@@ -4636,6 +7107,7 @@
     const DEFAULT_NOTIFICATION_PREFERENCES = {
       enabled: false,
       adhanEnabled: true,
+      prayerModes: {},
       prayerLeadMinutes: 10,
       jummahEnabled: true,
       jummahLeadMinutes: 30,
@@ -4657,6 +7129,10 @@
         const stored = { ...DEFAULT_NOTIFICATION_PREFERENCES, ...JSON.parse(localStorage.getItem("icm-notification-preferences") || "{}") };
         stored.selectedPrayers = Array.isArray(stored.selectedPrayers) ? stored.selectedPrayers : [...DEFAULT_NOTIFICATION_PREFERENCES.selectedPrayers];
         stored.selectedJummahShifts = Array.isArray(stored.selectedJummahShifts) ? stored.selectedJummahShifts : [...DEFAULT_NOTIFICATION_PREFERENCES.selectedJummahShifts];
+        stored.prayerModes = stored.prayerModes && typeof stored.prayerModes === "object" ? stored.prayerModes : {};
+        for (const name of stored.selectedPrayers) if (!stored.prayerModes[name]) stored.prayerModes[name] = stored.adhanEnabled ? "adhan" : "notification";
+        stored.prayerLeadMinutes = Math.min(30,Math.max(0,Math.round(Number(stored.prayerLeadMinutes)||0)));
+        stored.jummahLeadMinutes = Math.min(30,Math.max(0,Math.round(Number(stored.jummahLeadMinutes)||0)));
         return stored;
       } catch {
         return { ...DEFAULT_NOTIFICATION_PREFERENCES };
@@ -4743,7 +7219,7 @@
 
     function displayDate(date) {
       const today = new Date();
-      if (isSameDay(date, today)) return "Today";
+
       return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     }
 
@@ -4861,6 +7337,7 @@
     }
 
     function queueQiblaNeedleAnimation() {
+      if (prefersReducedMotion()) { qiblaState.displayedNeedleAngle=qiblaState.targetNeedleAngle; $("#qiblaDial")?.style.setProperty("--phone-angle", `${qiblaState.targetNeedleAngle}deg`); return; }
       if (qiblaState.animationFrame === null) qiblaState.animationFrame = requestAnimationFrame(animateQiblaNeedle);
     }
 
@@ -4912,14 +7389,14 @@
         instruction.dataset.state = aligned ? "aligned" : qiblaState.sensorState;
         instruction.textContent = aligned ? "You’re facing the Qibla"
           : qiblaState.compassReady ? "Turn until the arrow meets the gold marker"
-          : "The gold marker is your target";
+          : qiblaState.sensorMessage || "Tap the compass to allow location";
       }
       const compassButton = $("#qiblaCompassButton");
       if (compassButton) compassButton.setAttribute("aria-label", aligned ? "Facing the Qibla" : qiblaState.compassReady ? "Qibla compass is active" : "Start Qibla compass");
       const manualCard = $("#qiblaManualCard");
       const manualInput = $("#qiblaManualHeading");
       const manualValue = $("#qiblaManualValue");
-      const manualVisible = qiblaState.sensorState === "permission-denied" || qiblaState.sensorState === "unavailable";
+      const manualVisible = false;
       if (manualCard) manualCard.hidden = !manualVisible;
       if (manualInput && qiblaState.headingMode === "manual") manualInput.value = String(Math.round(heading));
       if (manualValue) manualValue.textContent = `${Math.round(heading)}°`;
@@ -4960,7 +7437,7 @@
       } catch {
         qiblaState.compassReady = false;
         qiblaState.sensorState = "unavailable";
-        qiblaState.sensorMessage = "The compass is unavailable here. Use the manual heading slider below.";
+        qiblaState.sensorMessage = "The compass is unavailable here. Allow location and try again on your phone.";
         renderQibla();
       }
     }
@@ -5010,7 +7487,7 @@
     function startNativeQiblaPolling() {
       clearInterval(qiblaState.nativePollTimer);
       qiblaState.nativePollTimer = setInterval(async () => {
-        if (!window.icmNativeQibla?.read || qiblaState.nativePollBusy) return;
+        if (document.hidden || currentPageName !== "Qibla" || !window.icmNativeQibla?.read || qiblaState.nativePollBusy) return;
         qiblaState.nativePollBusy = true;
         try {
           applyNativeQiblaReading(await window.icmNativeQibla.read());
@@ -5040,7 +7517,7 @@
         } catch {
           qiblaState.starting = false;
           qiblaState.sensorState = "unavailable";
-          qiblaState.sensorMessage = "The native compass could not start. Use the manual heading slider below.";
+          qiblaState.sensorMessage = "The native compass could not start. Allow location and try again on your phone.";
           renderQibla();
           return;
         }
@@ -5171,25 +7648,17 @@
       selectedDate.setHours(12, 0, 0, 0);
       await loadMonthlySchedule(selectedDate);
       if (requestId !== scheduleChangeRequestId) return;
-      if (direction) {
-        await animateDayPhase(
-          [{ opacity: 1 }, { opacity: .24 }],
-          90,
-          "cubic-bezier(.77,0,.175,1)",
-          "forwards"
-        );
-      }
       if (requestId !== scheduleChangeRequestId) return;
       const record = dayCache.get(dateKey(selectedDate));
       if (record) prayers = scheduleToPrayers(record);
       renderScheduleNav();
-      renderPrayerList(currentPrayerState().previous.name);
+      renderPrayerList(currentPrayerState().previous?.name || "");
       refreshIcons();
       tick();
       if (direction) {
         animateDayPhase(
-          [{ opacity: .24 }, { opacity: 1 }],
-          180,
+          [{ transform: `translateX(${direction * 14}px)` }, { transform: "translateX(0)" }],
+          240,
           "cubic-bezier(.23,1,.32,1)"
         );
       }
@@ -5200,7 +7669,7 @@
       $("#scheduleDateLabel").textContent = displayDate(selectedDate);
       $("#scheduleSourceLabel").textContent = islamicDateForKey(dateKey(selectedDate));
       const todayButton = document.querySelector("[data-prayer-today]");
-      if (todayButton) todayButton.hidden = dateKey(selectedDate) === dateKey(new Date());
+      if (todayButton) todayButton.hidden = dateKey(selectedDate) === dateKey(icmDate());
     }
 
     function renderFullScheduleTable(rows = []) {
@@ -5232,59 +7701,29 @@
             <strong>Adhan · Iqamah</strong>
           </div>
           <div class="schedule-table-wrap">
-            <table class="schedule-table">
-              <thead>
-                <tr class="group-head">
-                  <th class="date-cell" rowspan="2" scope="col">Date</th>
-                  <th class="day-cell" rowspan="2" scope="col">Day</th>
-                  <th colspan="2" scope="colgroup">Fajr</th>
-                  <th rowspan="2" scope="col">Sunrise</th>
-                  <th colspan="2" scope="colgroup">Dhuhr</th>
-                  <th colspan="2" scope="colgroup">Asr</th>
-                  <th colspan="2" scope="colgroup">Maghrib</th>
-                  <th colspan="2" scope="colgroup">Isha</th>
-                </tr>
-                <tr class="sub-head">
-                  <th class="group-start" scope="col">Adhan</th><th scope="col">Iqamah</th>
-                  <th class="group-start" scope="col">Adhan</th><th scope="col">Iqamah</th>
-                  <th class="group-start" scope="col">Adhan</th><th scope="col">Iqamah</th>
-                  <th class="group-start" scope="col">Adhan</th><th scope="col">Iqamah</th>
-                  <th class="group-start" scope="col">Adhan</th><th scope="col">Iqamah</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.map((row) => {
-                  const isToday = row.key === dateKey(new Date());
-                  const hijri = islamicDateForKey(row.key);
-                  return `
-                    <tr class="${isToday ? "today-row" : ""}" data-schedule-day="${escapeHtml(row.key)}" data-hijri="${escapeHtml(hijri)}">
-                      <td class="date-cell">${Number(row.key.slice(-2))}</td>
-                      <td class="day-cell">${escapeHtml(String(row.day || "").slice(0, 3))}</td>
-                      <td class="time-main group-start">${escapeHtml(row.fajr)}</td>
-                      <td class="time-iqamah">${escapeHtml(row.fajrIqamah)}</td>
-                      <td class="sunrise-cell">${escapeHtml(row.sunrise)}</td>
-                      <td class="time-main group-start">${escapeHtml(row.dhuhr)}</td>
-                      <td class="time-iqamah">${escapeHtml(row.dhuhrIqamah)}</td>
-                      <td class="time-main group-start">${escapeHtml(row.asr)}</td>
-                      <td class="time-iqamah">${escapeHtml(row.asrIqamah)}</td>
-                      <td class="time-main group-start">${escapeHtml(row.maghrib)}</td>
-                      <td class="time-iqamah">${escapeHtml(row.maghribIqamah)}</td>
-                      <td class="time-main group-start">${escapeHtml(row.isha)}</td>
-                      <td class="time-iqamah">${escapeHtml(row.ishaIqamah)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
+            <table class="website-prayer-table">
+              <thead><tr><th>Date</th>${['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(name=>`<th>${name}</th>`).join('')}</tr></thead>
+              <tbody>${rows.map(row=>{
+                const today=row.key===dateKey(icmDate()),friday=new Date(row.key+'T12:00:00').getDay()===5;
+                return `<tr class="${today?'is-today':''} ${friday?'is-friday':''}" data-schedule-day="${escapeHtml(row.key)}" data-hijri="${escapeHtml(islamicDateForKey(row.key))}">
+                  <td class="date-cell"><span>${new Date(row.key+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</span><em>${escapeHtml(islamicDateForKey(row.key))}</em></td>
+                  ${['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(name=>name==='sunrise'?`<td class="prayer-time-cell single-time" data-label="Sunrise"><strong>${escapeHtml(row.sunrise)}</strong></td>`:`<td class="prayer-time-cell" data-label="${name[0].toUpperCase()+name.slice(1)}"><span><b>Adhan</b><strong>${escapeHtml(row[name])}</strong></span><span class="iqamah-line"><b>Iqamah</b><strong>${escapeHtml(row[name+'Iqamah'])}</strong></span></td>`).join('')}</tr>`;
+              }).join('')}</tbody>
             </table>
           </div>
         </section>
       `;
     }
 
+    let monthLoadVersion = 0;
     async function renderFullSchedule() {
-      $("#fullScheduleTable").innerHTML = `<div class="schedule-empty">Loading monthly prayer schedule...</div>`;
-      const rows = await loadMonthlySchedule(fullScheduleMonth);
+      const version = ++monthLoadVersion;
+      $("#fullScheduleTable").setAttribute("aria-busy","true");
+      $("#fullScheduleTable").innerHTML = loadingSkeleton("schedule");
+      const rows = await loadMonthlySchedule(new Date(fullScheduleMonth));
+      if (version !== monthLoadVersion) return;
       renderFullScheduleTable(rows);
+      $("#fullScheduleTable").removeAttribute("aria-busy");
       refreshIcons();
     }
 
@@ -5333,10 +7772,14 @@
       return iconSvg(type);
     }
 
+    let prayerRenderSignature='';
     function renderPrayerList(nextName = "Asr", animate = false) {
+      const signature=JSON.stringify([prayers,nextName,dateKey(selectedDate),notificationPreferences.enabled,notificationPreferences.prayerModes]);
+      if(signature===prayerRenderSignature)return;
+      prayerRenderSignature=signature;
       const prayerList = $("#prayerList");
       window.clearTimeout(prayerListAnimationTimer);
-      prayerList.classList.toggle("animate-rows", animate);
+      prayerList.classList.remove("animate-rows");
       prayerList.innerHTML = `
         <div class="prayer-list-header" aria-hidden="true">
           <span class="prayer-column-heading">Prayer</span>
@@ -5348,8 +7791,8 @@
             <span class="prayer-glyph">${prayerIcon(icon)}</span>
             <span class="prayer-label"><strong class="prayer-name">${name}</strong></span>
             ${name === "Sunrise" ? `<span aria-hidden="true"></span>` : `
-              <button class="notification-pick" type="button" data-prayer-notification="${name}" aria-label="${notificationPreferences.selectedPrayers.includes(name) ? "Turn off" : "Turn on"} ${name} notifications" aria-pressed="${notificationPreferences.selectedPrayers.includes(name)}">
-                <i data-lucide="${notificationPreferences.selectedPrayers.includes(name) ? "bell-ring" : "bell"}"></i>
+              <button class="notification-pick" type="button" data-prayer-notification="${name}" data-alert-mode="${prayerMode(name)}" aria-label="${name}: ${modeLabel(prayerMode(name))}. Change notification mode" aria-pressed="${prayerMode(name) !== 'off'}">
+                <i data-lucide="${modeIcon(prayerMode(name))}"></i>
               </button>`}
             <span class="time adhan-time">${time}</span>
             <span class="time iqamah-time ${iqamah ? "" : "unavailable"}">${iqamah || "—"}</span>
@@ -5357,6 +7800,7 @@
         `).join("")}
       `;
       renderedPrayerName = nextName;
+      updatePrayerHighlight();
       if (animate) {
         prayerListAnimationTimer = window.setTimeout(() => {
           prayerList.classList.remove("animate-rows");
@@ -5380,6 +7824,7 @@
 
     function tick() {
       const state = currentPrayerState();
+      if (!state.previous || !state.next) return;
       const next = state.next;
       const current = state.previous;
       const currentPrayerChanged = Boolean(lastCurrentPrayerVisualName && lastCurrentPrayerVisualName !== current.name);
@@ -5399,15 +7844,17 @@
         currentPrayerFloatIcon.innerHTML = prayerIcon(currentIcon);
       }
       $("#nextCountdownLabel").textContent = `${next.name} is in`;
-      $("#countdown").textContent = formatDuration(next.date - state.now);
-      const span = next.date - state.previous.date;
+      renderCountdown(formatDuration(next.date - state.now));
+      const span = Math.max(1, next.date - state.previous.date);
       const elapsed = state.now - state.previous.date;
-      $("#dayProgress").style.width = `${Math.max(8, Math.min(92, (elapsed / span) * 100))}%`;
+      $("#dayProgress").parentElement.setAttribute("aria-label", `${Math.round((elapsed / span) * 100)}% of current prayer interval elapsed`);
+      $("#dayProgress").style.width = `${Math.max(0, Math.min(100, (elapsed / span) * 100))}%`;
       if (renderedPrayerName !== current.name) {
-        renderPrayerList(current.name);
-        refreshIcons();
+        document.querySelectorAll(".prayer-row").forEach(row=>row.classList.toggle("selected", row.querySelector(".prayer-name")?.textContent === current.name));
+        renderedPrayerName = current.name;
       }
       if (currentPrayerChanged) animateCurrentPrayerChange();
+      updatePrayerHighlight();
       lastCurrentPrayerVisualName = current.name;
     }
 
@@ -5415,7 +7862,7 @@
       $("#jummahShiftCount").textContent = `${jummah.length} ${jummah.length === 1 ? "shift" : "shifts"}`;
       $("#jummahCards").innerHTML = jummah.map(([label, time, speaker, topic], index) => `
         <article class="card shift-card ${index === 1 ? "active" : ""}">
-          <header><span class="shift-card-title">${escapeHtml(label)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.selectedJummahShifts.includes(label) ? "bell-ring" : "bell"}"></i></button></header>
+          <header><span class="shift-card-title">${escapeHtml(label)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.enabled && notificationPreferences.selectedJummahShifts.includes(label) ? "bell" : "bell-off"}"></i></button></header>
           <div class="detail-list">
             <div class="detail-row"><i class="green" data-lucide="clock"></i><span>Time</span><strong>${escapeHtml(time)}</strong></div>
             <div class="detail-row"><i class="green" data-lucide="user"></i><span>Speaker</span><strong>${escapeHtml(speaker)}</strong></div>
@@ -5425,14 +7872,18 @@
       `).join("");
     }
 
+    function nextFridayLabel() {
+      const date=icmDate();date.setDate(date.getDate()+(5-date.getDay()+7)%7);
+      return date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    }
     function renderFrontJummah() {
       $("#frontJummah").innerHTML = `
-        <div class="front-jummah-title"><span class="site-icon" data-site-icon="calendar" aria-hidden="true"></span>Jummah</div>
+        <div class="front-jummah-title"><span class="site-icon" data-site-icon="calendar" aria-hidden="true"></span><span>Jumuah<small>${nextFridayLabel()}</small></span></div>
         ${jummah.map(([label, time, speaker, topic]) => `
           <article class="front-shift-card">
             <div class="front-shift-head">
               <span class="front-shift-badge">${escapeHtml(label)}</span>
-              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.selectedJummahShifts.includes(label) ? "bell-ring" : "bell"}"></i></button></span>
+              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.enabled && notificationPreferences.selectedJummahShifts.includes(label) ? "bell" : "bell-off"}"></i></button></span>
             </div>
             <div class="front-shift-body">
               <div class="front-shift-row">
@@ -5509,24 +7960,13 @@
         refreshIcons();
         return;
       }
-      feed.innerHTML = news.map((item, sourceIndex) => {
-        const image = newsImagePresentation(item);
-        const category = plainText(item.category, "Announcement", 40);
-        const poster = item.image ? `<span class="news-card-poster-wrap" style="${image.style}"><img class="news-card-poster" data-news-image data-fit="${image.fit}" data-fallback-src="" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}" loading="lazy" decoding="async" style="${image.style}"></span>` : "";
-        return `
-        <button class="card news-card ${item.image ? "" : "news-card--text"}" type="button" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}" style="--news-delay:${Math.min(sourceIndex * 42, 210)}ms">
-          ${poster}
-          <span class="news-card-copy">
-            <span class="news-card-meta">
-              <span class="news-category">${escapeHtml(category)}</span>
-              <span class="date"><i data-lucide="calendar-days" style="width:14px;height:14px"></i>${formatNewsDate(item.date)}</span>
-            </span>
-            <span class="news-card-title" role="heading" aria-level="3">${escapeHtml(item.title)}</span>
-            ${item.summary ? `<span class="news-card-summary">${escapeHtml(item.summary)}</span>` : ""}
-            <span class="news-card-footer"><span class="read-more">Read announcement <i data-lucide="chevron-right"></i></span></span>
-          </span>
-        </button>
-      `}).join("");
+      feed.innerHTML = news.map((item,sourceIndex)=>({item,sourceIndex})).sort((a,b)=>Number(!!b.item.pinned)-Number(!!a.item.pinned)||String(b.item.date||'').localeCompare(String(a.item.date||''))).map(({item,sourceIndex})=>`
+        <a class="w-news-feature ${item.title.length<=42?'w-news-feature--compact':''}" href="#news-${sourceIndex}" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}">
+          ${item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}" loading="lazy" decoding="async">`:''}
+          ${item.pinned?'<span class="w-news-pinned"><i data-lucide="pin"></i><span>PINNED</span></span>':''}
+          <span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
+          <div>${item.date?`<time datetime="${escapeHtml(item.date)}">${item.pinned?'Updated ':''}${formatNewsDate(item.date)}</time>`:'<span class="w-news-undated">Date not provided</span>'}<h2>${escapeHtml(item.title)}</h2>${item.summary?`<p>${escapeHtml(item.summary)}</p>`:''}</div>
+        </a>`).join('');
       bindNewsImageFallbacks(feed);
     }
 
@@ -5622,7 +8062,7 @@
       const metaValue = document.querySelector('meta[name="icm-cms-endpoint"]')?.content || "";
       const injectedValue = window.ICM_APP_CONFIG?.cmsEndpoint || "";
       const configured = [queryValue, injectedValue, storedValue, metaValue].filter(Boolean);
-      const endpoints = configured.length ? configured : [`${DEFAULT_WEBSITE_ORIGIN}/wp-json/wp/v2/posts?per_page=20&_embed=1`];
+      const endpoints = configured; // Bundled website snapshot is the offline default; live CMS is explicitly configured.
       return [...new Set(endpoints.flatMap((value) => String(value).split(",")).map((value) => value.trim()).filter(Boolean))];
     }
 
@@ -5782,6 +8222,7 @@
           const media = item?._embedded?.["wp:featuredmedia"]?.[0];
           return {
             id: plainText(item.id || item.slug || index, String(index), 100),
+            pinned: Boolean(record.pinned),
             title: plainText(record?.title?.rendered || record?.title || record?.name || item.name, "ICM Announcement", 160),
             date: String(record?.date || record?.publishedAt || record?.published_at || record?.modified || item.published_at || "").slice(0, 10),
             summary: plainText(record?.summary || record?.excerpt?.rendered || record?.excerpt || record?.description || record?.body || record?.content?.rendered, "", 500),
@@ -5878,7 +8319,7 @@
       renderFrontJummah();
       renderNews();
       renderDonate();
-      renderSettings();
+      renderSettings(true);
       renderStaticSiteIcons();
       refreshIcons();
       if (prayerApiChanged) applyScheduleForDate(selectedDate);
@@ -5897,6 +8338,7 @@
     }
 
     async function loadWebsiteCms() {
+      if (!contentEndpointCandidates().length) return;
       loadCachedCmsContent();
       let lastError = null;
       for (const endpoint of contentEndpointCandidates()) {
@@ -5929,101 +8371,16 @@
       if (lastError) console.warn("CMS sync unavailable", lastError);
     }
 
-    function openNewsDetail(index, sourceCard = null) {
-      const item = news[index];
-      if (!item) return;
-      const detailCard = document.querySelector(".news-detail-card");
-      const detailPosterWrap = document.querySelector(".news-detail-poster-wrap");
-      const sourcePoster = sourceCard?.querySelector(".news-card-poster");
-      const sourcePosterWrap = sourceCard?.querySelector(".news-card-poster-wrap");
-      const canHandoff = Boolean(sourcePoster && sourcePosterWrap && detailPosterWrap && !prefersReducedMotion());
-      const sourceRect = canHandoff ? sourcePosterWrap.getBoundingClientRect() : null;
-      let handoffClone = null;
-      if (canHandoff) {
-        const sourceStyle = getComputedStyle(sourcePoster);
-        handoffClone = sourcePoster.cloneNode(false);
-        handoffClone.className = "news-handoff-clone";
-        handoffClone.removeAttribute("loading");
-        handoffClone.removeAttribute("decoding");
-        handoffClone.src = sourcePoster.currentSrc || sourcePoster.src;
-        Object.assign(handoffClone.style, {
-          left: `${sourceRect.left}px`,
-          top: `${sourceRect.top}px`,
-          width: `${sourceRect.width}px`,
-          height: `${sourceRect.height}px`,
-          objectFit: sourceStyle.objectFit,
-          objectPosition: sourceStyle.objectPosition,
-          padding: sourceStyle.padding,
-          background: getComputedStyle(sourcePosterWrap).backgroundColor,
-          borderRadius: `${getComputedStyle(sourceCard).borderRadius} ${getComputedStyle(sourceCard).borderRadius} 0 0`
-        });
-        document.body.appendChild(handoffClone);
-        detailPosterWrap.classList.add("is-handoff-target");
-        detailCard?.classList.add("has-poster-handoff");
-      }
-      const image = newsImagePresentation(item);
-      const detailPoster = $("#newsDetailPoster");
-      const detailPosterParent = detailPoster.parentElement;
-      detailPosterParent.hidden = !item.image;
-      if (item.image) {
-        detailPoster.hidden = false;
-        delete detailPoster.dataset.fallbackApplied;
-        detailPoster.src = item.image;
-        detailPoster.alt = item.imageAlt;
-        detailPoster.dataset.fit = image.fit;
-        detailPoster.dataset.newsImage = "";
-        detailPoster.dataset.fallbackSrc = "";
-        detailPoster.style.cssText = image.style;
-        detailPosterParent.style.cssText = image.style;
-        bindNewsImageFallbacks(detailPosterParent);
-      } else {
-        detailPoster.removeAttribute("src");
-        detailPoster.alt = "";
-      }
-      $("#newsDetailCategory").textContent = plainText(item.category, "Announcement", 40);
-      $("#newsDetailDate").dateTime = item.date;
-      $("#newsDetailDate").textContent = formatNewsDate(item.date);
-      $("#newsDetailTitle").textContent = item.title;
-      const detailText = item.body || item.summary;
-      $("#newsDetailSummary").textContent = detailText;
-      $("#newsDetailSummary").hidden = !detailText;
-      const sourceLink = $("#newsDetailSourceLink");
-      sourceLink.hidden = !item.url;
-      if (item.url) {
-        sourceLink.href = item.url;
-        sourceLink.textContent = item.category === "Newsletter" ? "Open newsletter" : item.category === "Event" ? "Event details" : item.id.startsWith("program-") ? "Program details" : "Read on website";
-      }
-      else sourceLink.removeAttribute("href");
-      setPage("News Detail", { direction: 1, animatePage: !canHandoff });
-      if (detailCard) {
-        detailCard.classList.remove("is-entering");
-        requestAnimationFrame(() => {
-          detailCard.classList.add("is-entering");
-          window.setTimeout(() => detailCard.classList.remove("is-entering"), 260);
-        });
-      }
-      if (handoffClone && sourceRect) {
-        requestAnimationFrame(() => {
-          const targetRect = detailPosterWrap.getBoundingClientRect();
-          const deltaX = targetRect.left - sourceRect.left;
-          const deltaY = targetRect.top - sourceRect.top;
-          const scaleX = targetRect.width / sourceRect.width;
-          const scaleY = targetRect.height / sourceRect.height;
-          const cleanup = () => {
-            detailPosterWrap.classList.remove("is-handoff-target");
-            detailCard?.classList.remove("has-poster-handoff");
-            handoffClone.remove();
-          };
-          const animation = handoffClone.animate(
-            [
-              { opacity: 1, transform: "translate3d(0,0,0) scale(1,1)" },
-              { opacity: 1, transform: `translate3d(${deltaX}px,${deltaY}px,0) scale(${scaleX},${scaleY})` }
-            ],
-            { duration: 260, easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" }
-          );
-          animation.finished.then(cleanup, cleanup);
-        });
-      }
+    function openNewsDetail(index) {
+      const item=news[index];if(!item)return;
+      document.querySelector('[data-page="News Detail"]').innerHTML=`<article class="w-news-detail">
+        <button type="button" class="w-news-detail-back" data-news-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg><span>Back to news</span></button>
+        <div class="w-news-detail-body"><span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
+        ${item.date?`<time datetime="${escapeHtml(item.date)}">${item.pinned?'Updated ':''}${formatNewsDate(item.date)}</time>`:'<span class="w-news-undated">Date not provided</span>'}
+        <h2>${escapeHtml(item.title)}</h2>${item.summary?`<div class="w-news-detail-summary"><p>${escapeHtml(item.summary)}</p></div>`:''}</div>
+        ${item.image?`<figure class="w-news-detail-poster"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}"></figure>`:''}
+        </article>`;
+      setPage('News Detail',{direction:1});
     }
 
     function renderDonate() {
@@ -6061,23 +8418,28 @@
       ];
 
       for (let offset = 0; offset < 5; offset += 1) {
-        const date = new Date();
+        const date = icmDate();
         date.setDate(date.getDate() + offset);
         date.setHours(12, 0, 0, 0);
         const record = timetableRecordForDate(date);
         if (!record) continue;
 
+        if(notificationPreferences.selectedPrayers.includes("Fajr") && notificationPreferences.prayerLeadMinutes > 0 && record.sunrise){
+          const warning=parseTime(record.sunrise,date).getTime()-notificationPreferences.prayerLeadMinutes*60000;
+          if(warning>now+5000)items.push({id:`${dateKey(date)}-shuruq-advance`,title:"ICM",body:`${notificationPreferences.prayerLeadMinutes} ${notificationPreferences.prayerLeadMinutes===1?"minute":"minutes"} remaining until Shuruq`,date:warning,kind:"prayer",sound:false});
+        }
         prayerFields.forEach(([name, field]) => {
           if (!notificationPreferences.selectedPrayers.includes(name)) return;
           if (!record[field]) return;
           const prayerDate = parseTime(record[field], date);
           const key = `${dateKey(date)}-${name.toLowerCase()}`;
 
-          if (notificationPreferences.adhanEnabled && prayerDate.getTime() > now + 5000) {
+          if (prayerDate.getTime() > now + 5000) {
             items.push({
               id: `${key}-adhan`,
-              title: `${name} Adhan`,
-              body: `It is time for ${name}. Open ICM Mobile for today’s iqamah time.`,
+              title: "ICM",
+              sound: prayerMode(name) === "adhan",
+              body: name,
               date: prayerDate.getTime(),
               kind: "prayer"
             });
@@ -6088,10 +8450,10 @@
             if (reminderDate.getTime() > now + 5000) {
               items.push({
                 id: `${key}-advance`,
-                title: `${name} in ${notificationPreferences.prayerLeadMinutes} minutes`,
-                body: `Prepare for ${name}. Today’s official ICM prayer times are in the app.`,
+                title: "ICM",
+                body: `${name} is in ${notificationPreferences.prayerLeadMinutes} ${notificationPreferences.prayerLeadMinutes === 1 ? "minute" : "minutes"}`,
                 date: reminderDate.getTime(),
-                kind: "prayer"
+                kind: "prayer", sound: false
               });
             }
           }
@@ -6101,7 +8463,7 @@
       if (notificationPreferences.jummahEnabled) {
         let fridaysAdded = 0;
         for (let offset = 0; offset < 15 && fridaysAdded < 2; offset += 1) {
-          const date = new Date();
+          const date = icmDate();
           date.setDate(date.getDate() + offset);
           date.setHours(12, 0, 0, 0);
           if (date.getDay() !== 5) continue;
@@ -6114,12 +8476,10 @@
             if (reminderDate.getTime() <= now + 5000) return;
             items.push({
               id: `${dateKey(date)}-${shift.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-jummah`,
-              title: notificationPreferences.jummahLeadMinutes
-                ? `${shift} Jummah in ${notificationPreferences.jummahLeadMinutes} minutes`
-                : `${shift} Jummah is starting`,
-              body: `${time} at ICM${speaker ? ` · ${speaker}` : ""}`,
+              title: "ICM",
+              body: `${shift} Jummah${notificationPreferences.jummahLeadMinutes ? ` in ${notificationPreferences.jummahLeadMinutes} ${notificationPreferences.jummahLeadMinutes === 1 ? "minute" : "minutes"}` : " is starting"}${speaker ? `\n${speaker}` : ""}`,
               date: reminderDate.getTime(),
-              kind: "jummah"
+              kind: "jummah", sound: false
             });
           });
         }
@@ -6146,6 +8506,7 @@
           state: result.granted ? "success" : "error",
           message: result.message
         };
+        // Permission and scheduling errors remain visible in Settings without replacing the bell confirmation.
       } catch {
         notificationSyncState = { state: "error", message: "The reminder schedule could not be updated. Please try again." };
       }
@@ -6253,32 +8614,35 @@
     }
 
     function updateWarningSlider(input) {
-      const isPrayerSlider = input.matches("[data-prayer-lead]");
       const value = Number(input.value);
-      const zeroLabel = isPrayerSlider ? "Off" : "At start";
-      const outputName = isPrayerSlider ? "prayer" : "jummah";
-      const label = warningTimeLabel(value, zeroLabel);
-      const maximum = Number(input.max) || 1;
-      input.style.setProperty("--range-progress", `${(value / maximum) * 100}%`);
-      input.setAttribute("aria-valuetext", label);
-      const output = document.querySelector(`[data-warning-output="${outputName}"]`);
-      if (output) output.textContent = label;
-      if (isPrayerSlider) notificationPreferences.prayerLeadMinutes = value;
-      else notificationPreferences.jummahLeadMinutes = value;
-      const row = input.closest(".warning-slider-row");
-      document.querySelectorAll(".warning-slider-row.is-adjusting").forEach((node) => {
-        if (node !== row) node.classList.remove("is-adjusting");
-      });
-      row?.classList.add("is-adjusting");
-      window.clearTimeout(sliderFeedbackTimer);
-      sliderFeedbackTimer = window.setTimeout(() => row?.classList.remove("is-adjusting"), 220);
+      const key = input.hasAttribute('data-prayer-lead') ? 'prayerLeadMinutes' : 'jummahLeadMinutes';
+      if (!input.value.trim() || !Number.isInteger(value) || value < 0 || value > 30) {
+        input.value = notificationPreferences[key]; showConfirmationBanner('Enter a whole number from 0 to 30 minutes'); return false;
+      }
+      notificationPreferences[key] = value; return true;
     }
 
-    function renderSettings() {
+    function renderSettings(force = false) {
+      const scroller=document.querySelector('.content'), savedScroll=scroller?.scrollTop||0;
+      const activeControl=document.activeElement?.closest('[data-adhan-preview],[data-notification-toggle],[data-theme-toggle]');
+      const activeAttribute=activeControl?[...activeControl.attributes].find(a=>a.name.startsWith('data-'))?.name:null;
+
       const selectedPreviewState = adhanPreviewState.id === notificationPreferences.adhanSound ? adhanPreviewState.state : "idle";
       const previewIcon = selectedPreviewState === "loading" ? "loader-circle" : selectedPreviewState === "playing" ? "pause" : "play";
       const previewLabel = selectedPreviewState === "playing" ? "Pause selected Adhan" : selectedPreviewState === "paused" ? "Resume selected Adhan" : "Preview selected Adhan";
       const site = appContent.site;
+      const existing=$('#settingsList');
+      if(existing.children.length && !force){
+        existing.querySelector('[data-notification-toggle]')?.setAttribute('aria-checked',String(notificationPreferences.enabled));
+        const options=existing.querySelector('.settings-notification-options');if(options)options.dataset.enabled=String(notificationPreferences.enabled);
+        const voice=existing.querySelector('[data-adhan-sound]');if(voice)voice.value=notificationPreferences.adhanSound;
+        const preview=existing.querySelector('[data-adhan-preview]');
+        if(preview){preview.setAttribute('aria-label',previewLabel);preview.setAttribute('aria-pressed',String(selectedPreviewState==='playing'));preview.classList.toggle('is-loading',selectedPreviewState==='loading');preview.innerHTML=`<i data-lucide="${previewIcon}" aria-hidden="true"></i>`;}
+        for(const [selector,value] of [['[data-prayer-lead]',notificationPreferences.prayerLeadMinutes],['[data-jummah-lead]',notificationPreferences.jummahLeadMinutes]]){const input=existing.querySelector(selector);if(input&&input!==document.activeElement)input.value=String(value);}
+        const status=existing.querySelector('.notification-status');if(status){status.dataset.state=notificationSyncState.state;status.textContent=notificationSyncState.message;}
+        return;
+      }
+
       const addressMeta = escapeHtml(site.address).replace(/,\s+(?=[A-Za-z]{2}\s+\d{5})/, "<br>");
       const mapsUrl = site.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}` : "";
       const linkMeta = (url, fallback = "Open") => {
@@ -6317,40 +8681,22 @@
           <h3 class="settings-section-title">Adhan & reminders</h3>
           <div class="settings-card">
             <div class="settings-control-row">
-              <span class="settings-icon"><i data-lucide="bell-ring"></i></span>
+
               <span class="settings-control-copy"><strong>Notifications</strong><small>Prayer, Adhan, and Jummah reminders</small></span>
               <button class="settings-switch" type="button" role="switch" aria-label="Notifications" aria-checked="${notificationPreferences.enabled}" data-notification-toggle></button>
             </div>
             <div class="settings-notification-options" data-enabled="${notificationPreferences.enabled}">
               <div class="settings-control-row compact adhan-choice-row">
-                <span class="settings-control-copy"><strong>Adhan voice</strong><small>Choose a popular recitation and tap play to preview</small></span>
+                <span class="settings-control-copy"><strong>Adhan voice</strong><small>Choose a recitation and listen to a preview</small></span>
                 <span class="settings-control-actions">
                   <select class="settings-select" data-adhan-sound aria-label="Adhan voice">
                     ${ADHAN_OPTIONS.map((option) => `<option value="${option.id}" ${notificationPreferences.adhanSound === option.id ? "selected" : ""}>${option.label}</option>`).join("")}
                   </select>
-                  <button class="settings-preview ${selectedPreviewState === "loading" ? "is-loading" : ""}" type="button" data-adhan-preview aria-label="${previewLabel}" aria-pressed="${selectedPreviewState === "playing"}"><i data-lucide="${previewIcon}"></i></button>
+                  <button class="settings-preview ${selectedPreviewState === "loading" ? "is-loading" : ""}" type="button" data-adhan-preview aria-label="${previewLabel}" title="Preview Adhan recording. Expo Go notifications use the device alert sound." aria-pressed="${selectedPreviewState === "playing"}"><i data-lucide="${previewIcon}" aria-hidden="true"></i></button>
                 </span>
               </div>
-              <div class="settings-control-row compact warning-slider-row">
-                <div class="warning-slider-heading">
-                  <span class="settings-control-copy"><strong>Prayer warning time</strong><small>Before the prayers selected on the Prayer tab</small></span>
-                  <output class="warning-slider-value" data-warning-output="prayer">${warningTimeLabel(notificationPreferences.prayerLeadMinutes, "Off")}</output>
-                </div>
-                <div class="warning-slider-control">
-                  <input class="warning-slider" type="range" min="0" max="30" step="1" value="${notificationPreferences.prayerLeadMinutes}" style="--range-progress:${(notificationPreferences.prayerLeadMinutes / 30) * 100}%" data-prayer-lead aria-label="Prayer warning time" aria-valuetext="${warningTimeLabel(notificationPreferences.prayerLeadMinutes, "Off")}">
-                  <div class="warning-slider-limits" aria-hidden="true"><span>Off</span><span>30 min</span></div>
-                </div>
-              </div>
-              <div class="settings-control-row compact warning-slider-row">
-                <div class="warning-slider-heading">
-                  <span class="settings-control-copy"><strong>Jummah warning time</strong><small>Before the shifts selected on the Prayer tab</small></span>
-                  <output class="warning-slider-value" data-warning-output="jummah">${warningTimeLabel(notificationPreferences.jummahLeadMinutes, "At start")}</output>
-                </div>
-                <div class="warning-slider-control">
-                  <input class="warning-slider" type="range" min="0" max="90" step="1" value="${notificationPreferences.jummahLeadMinutes}" style="--range-progress:${(notificationPreferences.jummahLeadMinutes / 90) * 100}%" data-jummah-lead aria-label="Jummah warning time" aria-valuetext="${warningTimeLabel(notificationPreferences.jummahLeadMinutes, "At start")}">
-                  <div class="warning-slider-limits" aria-hidden="true"><span>At start</span><span>90 min</span></div>
-                </div>
-              </div>
+              ${[['prayer','Prayer warning time',notificationPreferences.prayerLeadMinutes],['jummah','Jumuah warning time',notificationPreferences.jummahLeadMinutes]].map(([kind,label,value]) => `<label class="settings-control-row compact minute-row"><span class="settings-control-copy"><strong>${label}</strong><small>1–30 minutes before · 0 for no advance warning</small></span><span class="minute-input"><input type="number" inputmode="numeric" min="0" max="30" step="1" value="${value}" data-${kind}-lead aria-label="${label}"><span>min</span></span></label>`).join('')}
+
             </div>
             <div class="notification-status" data-state="${notificationSyncState.state}">${notificationSyncState.message}</div>
           </div>
@@ -6358,11 +8704,12 @@
         <section class="settings-section">
           <h3 class="settings-section-title">Prayer schedule</h3>
           <div class="settings-card">
-            ${infoRow({ label: `Official ${escapeHtml(site.shortName)} timetable`, icon: "clock-3", description: "Daily prayer and iqamah times sync from the official schedule.", meta: scheduleSource })}
+            <button class="settings-row" data-open-full-schedule><span class="settings-copy"><strong>Monthly prayer schedule</strong><small>All adhan and iqamah times</small></span><i data-lucide="chevron-right"></i></button>
           </div>
         </section>
         <section class="settings-section">
           <h3 class="settings-section-title">App & mosque</h3>
+          <div class="settings-card"><button class="settings-row" data-open-about><span class="settings-copy"><strong>About ICM</strong><small>Our community, leadership, and contact details</small></span><i data-lucide="chevron-right"></i></button></div>
           <div class="settings-card">
             ${site.address ? infoRow({ label: "Mosque address", icon: "map-pin", description: "Open this CMS-managed address in Maps.", meta: addressMeta, url: mapsUrl }) : ""}
             ${site.email ? infoRow({ label: `Email ${escapeHtml(site.shortName)}`, icon: "mail", description: "Questions, programs, and community information.", meta: escapeHtml(site.email), url: `mailto:${site.email}` }) : ""}
@@ -6372,7 +8719,9 @@
             ${site.youtube ? infoRow({ label: "YouTube", icon: "circle-play", description: "Open the CMS-managed YouTube channel.", meta: linkMeta(site.youtube), url: site.youtube }) : ""}
           </div>
         </section>`;
-      $("#settingsFooter").textContent = `${site.name} · ${site.address}`;
+      $("#settingsFooter").innerHTML = `<nav class="settings-socials" aria-label="ICM online">${[['Facebook','facebook','https://www.facebook.com/ICMMASJID/'],['Instagram','instagram','https://www.instagram.com/icmmasjid/'],['YouTube','youtube','https://www.youtube.com/@islamiccenterofmorrisville1071'],['ICM website','globe','https://icmwebsite.vercel.app/']].map(([name,icon,url])=>`<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${window.ICM_SOCIAL_ICONS?.[icon]?`<img src="${window.ICM_SOCIAL_ICONS[icon]}" alt="" aria-hidden="true">`:`<i data-lucide="${icon}"></i>`}</a>`).join('')}</nav><span>Islamic Center of Morrisville</span>`;
+      if(scroller)scroller.scrollTop=savedScroll;
+      if(activeAttribute)document.querySelector(`[${activeAttribute}]`)?.focus({preventScroll:true});
     }
 
     const contentScroller = $(".content");
@@ -6434,7 +8783,7 @@
       tabs.forEach((node) => node.classList.toggle("active", node.dataset.tab === activeTab));
       const tabIndicator = document.querySelector(".tab-indicator");
       if (tabIndicator && activeTabIndex >= 0) {
-        tabIndicator.style.transform = `translateX(${activeTabIndex * 100}%)`;
+        if(window.ICMSetGlassTarget)window.ICMSetGlassTarget(activeTabIndex);else tabIndicator.style.transform = `translateX(${activeTabIndex * 100}%)`;
       }
       $(".content").scrollTop = 0;
       if (page === "Full Schedule") renderFullSchedule();
@@ -6444,7 +8793,10 @@
       currentPageName = page;
     }
 
+    let scheduleReturnPage='Prayer';
     document.addEventListener("click", (event) => {
+      if(event.target.closest('[data-schedule-back]')){setPage(scheduleReturnPage,{direction:-1});return;}
+      if(event.target.closest('[data-open-full-schedule]'))scheduleReturnPage=currentPageName;
       const tab = event.target.closest("[data-tab]");
       if (tab) {
         event.preventDefault();
@@ -6463,11 +8815,13 @@
       if (themeToggle) {
         const useDarkTheme = phone.dataset.theme !== "dark";
         phone.dataset.theme = useDarkTheme ? "dark" : "light";
+        try { localStorage.setItem("icm-theme",phone.dataset.theme); } catch {}
         themeToggle.setAttribute("aria-checked", String(useDarkTheme));
       }
 
       if (event.target.closest("[data-notification-toggle]")) {
         notificationPreferences.enabled = !notificationPreferences.enabled;
+        renderPrayerList(currentPrayerState().previous?.name || ""); refreshIcons();
         syncNotificationSchedule();
         showConfirmationBanner(notificationPreferences.enabled ? "Notifications turned on" : "Notifications turned off");
         return;
@@ -6476,17 +8830,14 @@
       const prayerNotification = event.target.closest("[data-prayer-notification]");
       if (prayerNotification) {
         const prayer = prayerNotification.dataset.prayerNotification;
-        const wasSelected = notificationPreferences.selectedPrayers.includes(prayer);
-        notificationPreferences.selectedPrayers = wasSelected
-          ? notificationPreferences.selectedPrayers.filter((name) => name !== prayer)
-          : [...notificationPreferences.selectedPrayers, prayer];
-        if (!wasSelected) notificationPreferences.enabled = true;
-        renderPrayerList(currentPrayerState().previous.name);
-        saveNotificationPreferences();
-        refreshIcons();
-        if (!wasSelected) animateEnabledBell("prayer", prayer);
-        showConfirmationBanner(`${prayer} reminder ${wasSelected ? "off" : "on"}`);
-        if (notificationPreferences.enabled) syncNotificationSchedule();
+        const mode = {off:'notification',notification:'adhan',adhan:'off'}[prayerMode(prayer)];
+        notificationPreferences.prayerModes[prayer] = mode;
+        notificationPreferences.selectedPrayers = Object.keys(notificationPreferences.prayerModes).filter(name => notificationPreferences.prayerModes[name] !== 'off');
+        if (mode !== 'off') notificationPreferences.enabled = true;
+        renderPrayerList(currentPrayerState().previous?.name || "");
+        saveNotificationPreferences(); refreshIcons(); animateEnabledBell('prayer', prayer);
+        showConfirmationBanner(mode === 'off' ? `${prayer} notifications are off` : mode === 'adhan' ? `${prayer} notifications and adhan are on` : `${prayer} notifications are on`);
+        syncNotificationSchedule();
         return;
       }
 
@@ -6498,8 +8849,12 @@
           ? notificationPreferences.selectedJummahShifts.filter((name) => name !== shift)
           : [...notificationPreferences.selectedJummahShifts, shift];
         if (!wasSelected) notificationPreferences.enabled = true;
-        renderFrontJummah();
-        renderJummah();
+        document.querySelectorAll('[data-jummah-notification]').forEach(button=>{
+          if(button.dataset.jummahNotification!==shift)return;
+          button.setAttribute('aria-pressed',String(!wasSelected));
+          button.setAttribute('aria-label',`${wasSelected?'Turn on':'Turn off'} ${shift} Jummah notification`);
+          button.innerHTML=`<i data-lucide="${wasSelected?'bell-off':'bell'}"></i>`;
+        });
         saveNotificationPreferences();
         refreshIcons();
         if (!wasSelected) animateEnabledBell("jummah", shift);
@@ -6550,7 +8905,7 @@
         fullScheduleMonth.setDate(1);
         fullScheduleMonth.setHours(12, 0, 0, 0);
         renderFullSchedule().then(() => {
-          const todayCard = document.querySelector(`[data-schedule-day="${dateKey(new Date())}"]`);
+          const todayCard = document.querySelector(`[data-schedule-day="${dateKey(icmDate())}"]`);
           todayCard?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
@@ -6561,6 +8916,7 @@
 
       const newsCard = event.target.closest("[data-news-index]");
       if (newsCard) {
+        event.preventDefault();
         openNewsDetail(Number(newsCard.dataset.newsIndex), newsCard);
       }
 
@@ -6570,6 +8926,9 @@
 
     });
 
+    let lastTouchEnd=0,multiTouch=false;
+    document.addEventListener('touchstart',event=>{multiTouch=event.touches.length>1;if(multiTouch)lastTouchEnd=0;},{passive:true});
+    document.addEventListener('touchend',event=>{const now=Date.now();if(!multiTouch&&event.changedTouches.length===1&&now-lastTouchEnd<300&&!event.target.closest('input,textarea,select'))event.preventDefault();lastTouchEnd=now;},{passive:false});
     document.addEventListener("input", (event) => {
       if (event.target.id === "qiblaManualHeading") {
         qiblaState.headingMode = "manual";
@@ -6580,13 +8939,20 @@
         return;
       }
       if (event.target.matches("[data-prayer-lead], [data-jummah-lead]")) {
-        updateWarningSlider(event.target);
+        if(event.target.value.trim() && (!/^\d+$/.test(event.target.value)||Number(event.target.value)>30))event.target.value=String(notificationPreferences[event.target.hasAttribute('data-prayer-lead')?'prayerLeadMinutes':'jummahLeadMinutes']);
+        const value=Number(event.target.value);
+        if (event.target.value.trim() && Number.isInteger(value) && value>=0 && value<=30) {
+          notificationPreferences[event.target.hasAttribute("data-prayer-lead") ? "prayerLeadMinutes" : "jummahLeadMinutes"] = value;
+          saveNotificationPreferences();
+        }
       }
     });
 
+    document.addEventListener('focusout', event => { if (event.target.matches('[data-prayer-lead],[data-jummah-lead]')) updateWarningSlider(event.target); });
+
     document.addEventListener("change", (event) => {
       if (event.target.matches("[data-prayer-lead], [data-jummah-lead]")) {
-        updateWarningSlider(event.target);
+        if (!updateWarningSlider(event.target)) return;
         syncNotificationSchedule();
         showConfirmationBanner("Warning time saved");
         return;
@@ -6626,15 +8992,144 @@
 
       if (event.target.id === "fullScheduleDaySelect" && event.target.value) {
         const card = document.querySelector(`[data-schedule-day="${event.target.value}"]`);
+        document.querySelectorAll('[data-schedule-day]').forEach(row=>row.classList.toggle('is-selected-day',row===card));
         card?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
+
+    function updatePrayerHighlight() { document.querySelector('.prayer-highlight')?.remove(); }
+    window.addEventListener('resize',updatePrayerHighlight);
+    function prayerMode(name) { return notificationPreferences.enabled ? (notificationPreferences.prayerModes[name] || 'off') : 'off'; }
+    function modeIcon(mode) { return {off:'bell-off',notification:'bell',adhan:'bell-ring'}[mode]; }
+    function modeLabel(mode) { return {off:'notifications off',notification:'notifications on',adhan:'notifications and adhan on'}[mode]; }
+    function renderCountdown(value) {
+      const root = $('#countdown'), parts=value.split(':');
+      if (!root.children.length) root.innerHTML=parts.map((part,index)=>`${index?'<span aria-hidden="true">:</span>':''}<span class="clock-digit">${part}</span>`).join('');
+      root.setAttribute('aria-label',value);
+      root.querySelectorAll('.clock-digit').forEach((digit,index)=>{
+        if(digit.textContent===parts[index])return;digit.textContent=parts[index];
+        if(!prefersReducedMotion())digit.animate([{transform:'translateY(1.5px)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(0.22,1,0.36,1)'});
+      });
+    }
+    function loadingSkeleton(kind='cards') {
+      if(kind==='schedule')return `<div class="month-loading" role="status" aria-label="Loading monthly schedule">${Array.from({length:2},()=>`<div class="month-loading-day"><div class="month-loading-date"><span></span><span></span></div>${Array.from({length:6},()=>'<div class="month-loading-prayer"><span></span><span></span><span></span></div>').join('')}</div>`).join('')}</div>`;
+      return `<div class="loading-layout loading-${kind}" role="status" aria-label="Loading ${kind === 'schedule'?'monthly schedule':'content'}">${Array.from({length:kind==='schedule'?8:3},()=>'<div class="loading-row"><span></span><span></span><span></span></div>').join('')}</div>`;
+    }
+    function icmDate(now=new Date()) {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).map(p=>[p.type,p.value]));
+      return new Date(+parts.year,+parts.month-1,+parts.day,12);
+    }
+    function easternInstant(value,day) {
+      const match=String(value).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); if(!match)return new Date(NaN);
+      const hour=+match[1]%12+(match[3].toUpperCase()==='PM'?12:0);
+      const wall=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),hour,+match[2]);let instant=wall;
+      for(let i=0;i<3;i++){
+        const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date(instant)).map(p=>[p.type,p.value]));
+        const displayed=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);instant+=wall-displayed;
+      }return new Date(instant);
+    }
+    parseTime=easternInstant;
+    currentPrayerState=()=>{
+      const now=new Date(),today=icmDate(now),entries=[];
+      for(const offset of [-1,0,1]){
+        const day=new Date(today);day.setDate(day.getDate()+offset);
+        const row=timetableRecordForDate(day);if(!row)continue;
+        entries.push(...scheduleToPrayers(row).map(([name,time,icon,iqamah])=>({name,time,icon,iqamah,date:parseTime(time,day)})));
+      }
+      entries.sort((a,b)=>a.date-b.date);
+      const previous=entries.filter(entry=>entry.date<=now).at(-1),next=entries.find(entry=>entry.date>now);
+      return {now,previous,next};
+    };
+    // Only observe actual content; settled pages never flash an artificial loading state.
+    let revealed = new WeakSet(); const revealKeys=new Set();
+    const revealObserver = new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      revealObserver.unobserve(entry.target);
+      const node=entry.target,key=node.dataset.motionKey;
+      node.dataset.scrollMotion='shown';
+      if(revealKeys.has(key))return;
+      revealKeys.add(key);
+      if(!prefersReducedMotion())node.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,delay:Number(node.dataset.motionDelay||0),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    }),{root:$('.content'),rootMargin:'0px 0px -100px 0px',threshold:0});
+    function observeAppContent(){
+      document.querySelectorAll('.page.active .next-card,.page.active .schedule-nav,.page.active .prayer-row,.page.active .front-shift-card,.page.active .front-jummah-title,.page.active .w-news-feature,.page.active .news-page-head,.page.active .settings-section-title,.page.active .settings-row,.page.active .settings-control-row,.page.active .donate-message,.page.active .qibla-stage,.page.active .website-prayer-table tbody tr,.page.active .w-news-detail-body,.page.active .w-news-detail-poster').forEach((node,index)=>{
+        if(revealed.has(node))return;revealed.add(node);
+        node.dataset.motionKey=node.closest('[data-page]').dataset.page+':'+(node.dataset.scheduleDay||node.dataset.newsIndex||node.className+':'+index);
+        node.dataset.motionDelay=node.matches('.prayer-row')?String([...node.parentNode.querySelectorAll('.prayer-row')].indexOf(node)*45):'0';
+        node.dataset.scrollMotion='ready';revealObserver.observe(node);
+      });
+      document.querySelectorAll('img').forEach(img=>{if(img.dataset.loadingBound)return;img.dataset.loadingBound='true';const shape=()=>{if(img.naturalWidth){const card=img.closest('.w-news-feature'),wide=img.naturalHeight/img.naturalWidth<=1.08;card?.classList.toggle('w-news-feature--portrait',!wide);card?.classList.toggle('w-news-feature--wide',wide);}};if(img.complete){shape();return;}img.addEventListener('load',shape,{once:true});});
+    }
+    const appContentObserver=new MutationObserver(observeAppContent);appContentObserver.observe($('.content'),{childList:true,subtree:true});
+    const baseSetPage=setPage;
+    setPage=(page,options={})=>{if(document.querySelector(".page.active")?.dataset.page!==page){revealObserver.disconnect();revealed=new WeakSet();revealKeys.clear();}baseSetPage(page,options);observeAppContent();updatePrayerHighlight();};
+    let glassDrag=null,suppressTabClick=false,glassFrame=0;
+    const glassNav=$('.tabbar'),glassIndicator=$('.tab-indicator');
+    const glassTabs=[...glassNav.querySelectorAll('.tab')];
+    const lens=document.createElement('span');lens.className='glass-lens-content';glassIndicator.append(lens);
+    const glass={x:0,v:0,target:0,scale:1,sv:0,scaleTarget:1,time:0};
+    function drawGlass(){
+      glassIndicator.style.transform=`translate3d(${glass.x}px,0,0) scale(${glass.scale},${1+(glass.scale-1)*.28})`;
+      const zoom=1.22,width=glassIndicator.offsetWidth;
+      const dark=phone.dataset.theme==='dark';
+      glassTabs.forEach((tab,index)=>{
+        const influence=Math.max(0,1-Math.abs(index*width-glass.x)/(width*.8));
+        tab.style.setProperty('--glass-zoom',String(1+(prefersReducedMotion()?0:.23)*influence*Math.min(1,(glass.scale-1)*5)));
+        tab.style.setProperty('--glass-icon',influence>.2?'var(--tab-active)':'var(--tab-idle)');
+      });
+      lens.style.width=`${width*glassTabs.length}px`;
+      lens.style.transform=`translateX(${-glass.x*zoom-width*(zoom-1)/2}px) scale(${zoom})`;
+    }
+    function animateGlass(time){
+      const dt=Math.min((time-(glass.time||time-16))/1000,.032);glass.time=time;
+      if(!glassDrag?.moved){glass.v+=(420*(glass.target-glass.x)-34*glass.v)*dt;glass.x+=glass.v*dt;}
+      glass.sv+=(460*(glass.scaleTarget-glass.scale)-32*glass.sv)*dt;glass.scale+=glass.sv*dt;drawGlass();
+      if(Math.abs(glass.target-glass.x)>.1||Math.abs(glass.v)>.1||Math.abs(glass.scaleTarget-glass.scale)>.001||Math.abs(glass.sv)>.001||glassDrag?.moved)glassFrame=requestAnimationFrame(animateGlass);
+      else{glassFrame=0;glass.time=0;glass.x=glass.target;glass.scale=glass.scaleTarget;drawGlass();}
+    }
+    function startGlass(){if(!glassFrame)glassFrame=requestAnimationFrame(animateGlass);}
+    window.ICMSetGlassTarget=index=>{glass.target=Math.max(0,index)*glassIndicator.offsetWidth;if(prefersReducedMotion()){glass.x=glass.target;glass.v=0;drawGlass();}else startGlass();};
+    requestAnimationFrame(drawGlass);
+    glassNav.style.touchAction='none';
+    glassNav.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      const rect=glassNav.getBoundingClientRect();glassDrag={id:event.pointerId,start:event.clientX,last:event.clientX,time:event.timeStamp,offset:event.clientX-rect.left-glassIndicator.offsetLeft-glass.x,moved:false};
+      glassNav.classList.add('is-pressed');glass.scaleTarget=prefersReducedMotion()?1:1.12;startGlass();
+    });
+    glassNav.addEventListener('pointermove',event=>{
+      if(!glassDrag||event.pointerId!==glassDrag.id)return;
+      if(!glassDrag.moved&&Math.abs(event.clientX-glassDrag.start)>5){glassDrag.moved=true;glassNav.setPointerCapture(event.pointerId);}
+      if(!glassDrag.moved)return;glassNav.classList.add('is-dragging');
+      const rect=glassNav.getBoundingClientRect(),width=glassIndicator.offsetWidth,max=width*(glassTabs.length-1);
+      glass.v=(event.clientX-glassDrag.last)/Math.max(8,event.timeStamp-glassDrag.time)*1000;
+      glass.x=Math.max(0,Math.min(max,event.clientX-rect.left-glassIndicator.offsetLeft-glassDrag.offset));glass.target=glass.x;
+      glass.scaleTarget=prefersReducedMotion()?1:1.24+Math.min(Math.abs(glass.v)/5000,.15);glassDrag.last=event.clientX;glassDrag.time=event.timeStamp;drawGlass();startGlass();
+    });
+    function finishGlass(event,cancel=false){
+      if(!glassDrag||event.pointerId!==glassDrag.id)return;const moved=glassDrag.moved;glassDrag=null;glassNav.classList.remove('is-dragging','is-pressed');glass.scaleTarget=1;
+      if(moved&&!cancel){suppressTabClick=true;setTimeout(()=>suppressTabClick=false,120);const index=Math.max(0,Math.min(glassTabs.length-1,Math.round((glass.x+Math.max(-glassIndicator.offsetWidth*.3,Math.min(glassIndicator.offsetWidth*.3,glass.v*.025)))/glassIndicator.offsetWidth)));setPage(glassTabs[index].dataset.tab);}
+      else window.ICMSetGlassTarget(glassTabs.findIndex(tab=>tab.classList.contains('active')));
+      startGlass();
+    }
+    glassNav.addEventListener('pointerup',event=>finishGlass(event));glassNav.addEventListener('pointercancel',event=>finishGlass(event,true));
+    glassNav.addEventListener('click',event=>{if(suppressTabClick){event.preventDefault();event.stopImmediatePropagation();}},{capture:true});
+    document.addEventListener('click',event=>{
+      if(event.target.closest('[data-open-about]')){
+        const panel=document.createElement('section');panel.className='about-overlay';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','About ICM');panel.innerHTML='<header><button type="button" data-close-about>‹ Back</button></header><iframe title="About ICM" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
+        phone.querySelector('.screen').inert=true;phone.append(panel);panel.querySelector('[data-close-about]').focus();panel.querySelector('iframe').srcdoc=(window.ICM_WEBSITE_ABOUT||'<p>About content is unavailable.</p>').replace('<html',`<html data-theme="${phone.dataset.theme}"`);
+        panel.querySelector('[data-close-about]').onclick=()=>{phone.querySelector('.screen').inert=false;panel.remove();document.querySelector('[data-open-about]').focus();};
+        panel.querySelector('iframe').addEventListener('load',()=>{try{const doc=panel.querySelector('iframe').contentDocument;const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;obs.unobserve(target);if(!prefersReducedMotion())target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});}));doc.querySelectorAll('h1,h2,h3,p,.imam-photo,.map-panel').forEach(el=>obs.observe(el));}catch{}});
+      }
+    });
+    try { phone.dataset.theme=localStorage.getItem("icm-theme")==="dark"?"dark":"light"; } catch {}
+    selectedDate=icmDate();fullScheduleMonth=new Date(selectedDate);fullScheduleMonth.setDate(1);
 
     seedFallbackTimetable();
     const initialScheduleRecord = dayCache.get(dateKey(selectedDate)) || Object.values(FALLBACK_TIMETABLE).flat()[0];
     if (initialScheduleRecord) prayers = scheduleToPrayers(initialScheduleRecord);
     renderScheduleNav();
-    renderPrayerList("Asr", true);
+    renderPrayerList(currentPrayerState().previous?.name || "", true);
+    tick();
     renderJummah();
     renderFrontJummah();
     renderNews();
@@ -6654,6 +9149,8 @@
     if (initialAdhanOption?.url) setTimeout(() => getAdhanPreviewAudio(initialAdhanOption), 800);
     if (notificationPreferences.enabled) setTimeout(syncNotificationSchedule, 600);
     setInterval(tick, 1000);
+    window.ICMDispose=()=>{cancelAnimationFrame(glassFrame);delete window.ICMSetGlassTarget;for(const id of activeIntervals)window.clearInterval(id);revealObserver.disconnect();appContentObserver.disconnect();if(qiblaState.animationFrame)cancelAnimationFrame(qiblaState.animationFrame);adhanPreviewAudio?.pause();};
+    })();
   </script>
 </body>
 </html>

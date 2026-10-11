@@ -35,6 +35,7 @@ type NotificationScheduleItem = {
   body: string;
   date: number;
   kind: 'prayer' | 'jummah';
+  sound?: boolean;
 };
 
 type NotificationSyncResult = {
@@ -61,8 +62,8 @@ async function nativeNotifications() {
   if (!notificationHandlerConfigured) {
     notificationHandlerConfigured = true;
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldPlaySound: true,
+    handleNotification: async (notification) => ({
+      shouldPlaySound: notification.request.content.data?.sound === true,
       shouldSetBadge: false,
       shouldShowBanner: true,
       shouldShowList: true,
@@ -82,6 +83,7 @@ function notificationsAllowed(Notifications: NotificationsModule, settings: Noti
 
 export default function IndexScreen() {
   const insets = useSafeAreaInsets();
+  const notificationQueue = useRef<Promise<unknown>>(Promise.resolve());
   const headingSubscription = useRef<Location.LocationSubscription | null>(null);
   const latestQiblaReading = useRef<QiblaReading>({
     ...ICM_LOCATION,
@@ -151,6 +153,7 @@ export default function IndexScreen() {
     preferences: NotificationPreferences,
     items: NotificationScheduleItem[],
   ): Promise<NotificationSyncResult> => {
+    const apply = async (): Promise<NotificationSyncResult> => {
     if (process.env.EXPO_OS === 'web') {
       return { granted: false, scheduledCount: 0, message: 'Open this app in Expo Go to enable reminders.' };
     }
@@ -161,13 +164,15 @@ export default function IndexScreen() {
         name: 'ICM prayer and Jummah reminders',
         importance: Notifications.AndroidImportance.HIGH,
         sound: 'default',
-        vibrationPattern: [0, 180, 120, 180],
+        enableVibrate: false,
         lightColor: '#D99A24',
       });
     }
 
+    if (process.env.EXPO_OS === 'android') await Notifications.setNotificationChannelAsync('icm-silent', { name: 'ICM silent reminders', importance: Notifications.AndroidImportance.HIGH, sound: null, enableVibrate: false });
+
     if (!preferences.enabled) {
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      await Promise.all((await Notifications.getAllScheduledNotificationsAsync()).filter(item => item.content.data?.source === 'icm-mobile').map(item => Notifications.cancelScheduledNotificationAsync(item.identifier)));
       return { granted: true, scheduledCount: 0, message: 'Notifications are off.' };
     }
 
@@ -182,7 +187,7 @@ export default function IndexScreen() {
       return { granted: false, scheduledCount: 0, message: 'Notifications are disabled in your device settings.' };
     }
 
-    await Notifications.cancelAllScheduledNotificationsAsync();
+    await Promise.all((await Notifications.getAllScheduledNotificationsAsync()).filter(item => item.content.data?.source === 'icm-mobile').map(item => Notifications.cancelScheduledNotificationAsync(item.identifier)));
     const futureItems = items
       .filter((item) => Number.isFinite(item.date) && item.date > Date.now() + 5000)
       .sort((a, b) => a.date - b.date)
@@ -194,13 +199,13 @@ export default function IndexScreen() {
         content: {
           title: item.title,
           body: item.body,
-          sound: 'default',
-          data: { kind: item.kind, source: 'icm-mobile', adhanSound: preferences.adhanSound },
+          sound: item.sound ? 'default' : false,
+          data: { kind: item.kind, source: 'icm-mobile', sound: Boolean(item.sound), adhanSound: preferences.adhanSound },
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: new Date(item.date),
-          channelId: 'icm-reminders',
+          channelId: item.sound ? 'icm-reminders' : 'icm-silent',
         },
       });
     }
@@ -210,6 +215,10 @@ export default function IndexScreen() {
       scheduledCount: futureItems.length,
       message: futureItems.length ? `${futureItems.length} reminders scheduled.` : 'No upcoming reminders were found.',
     };
+    };
+    const result = notificationQueue.current.then(apply, apply);
+    notificationQueue.current = result.catch(() => undefined);
+    return result;
   }, []);
 
   const startQibla = useCallback(async (): Promise<QiblaReading> => {
@@ -217,7 +226,7 @@ export default function IndexScreen() {
       latestQiblaReading.current = {
         ...latestQiblaReading.current,
         status: 'unavailable',
-        message: 'A live compass needs Expo Go or an installed build. Use the manual heading slider here.',
+        message: 'Open this app in Expo Go on your phone to use the live compass.',
       };
       return { ...latestQiblaReading.current };
     }
@@ -233,7 +242,7 @@ export default function IndexScreen() {
         latestQiblaReading.current = {
           ...latestQiblaReading.current,
           status: 'permission-denied',
-          message: 'Location was not allowed. Using ICM as the location; use the manual heading slider below.',
+          message: 'Location permission is needed for the compass. Allow location in your device settings.',
         };
         return { ...latestQiblaReading.current };
       }
@@ -268,7 +277,7 @@ export default function IndexScreen() {
       latestQiblaReading.current = {
         ...latestQiblaReading.current,
         status: 'unavailable',
-        message: 'The compass is unavailable right now. Use the manual heading slider below.',
+        message: 'The compass is unavailable right now. Check location permissions and try again.',
       };
       return { ...latestQiblaReading.current };
     }
