@@ -299,6 +299,8 @@ export default function IndexScreen() {
         cmsEndpoint={process.env.EXPO_PUBLIC_CMS_URL ?? ''}
         allowInsecureLocal={__DEV__}
         dom={{
+          // Avoid the SDK 58 DomWebView mount race on iOS (expo/expo#54028).
+          useExpoDOMWebView: process.env.EXPO_OS !== 'ios',
           style: { flex: 1 },
           scrollEnabled: false,
           contentInsetAdjustmentBehavior: 'never',

@@ -7,7 +7,7 @@ function select(node){
   if(!selectors.length)return null;
   const clone=node.clone();clone.selector=selectors.join(',').replace(/\.(news-feature[\w-]*|news-pinned|news-detail[\w-]*|news-undated)\b/g,'.w-$1');return clone;
  }
- if(node.type==='atrule'&&node.nodes){const clone=node.clone({nodes:[]});node.nodes.forEach(n=>{const child=select(n);if(child)clone.append(child)});return clone.nodes.length?clone:null;}
+ if(node.type==='atrule'&&node.nodes){const clone=node.clone({nodes:[]});if(clone.name==='media'&&/^\((min|max)-width:/.test(clone.params)){clone.name='container';clone.params='icm-phone '+clone.params;}node.nodes.forEach(n=>{const child=select(n);if(child)clone.append(child)});return clone.nodes.length?clone:null;}
  return null;
 }
 const result=postcss.root();source.nodes.forEach(n=>{const copy=select(n);if(copy)result.append(copy)});

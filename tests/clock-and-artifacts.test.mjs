@@ -30,3 +30,17 @@ test('ICM notification copy covers advance, Shuruq, and Jummah reminders',()=>{
  assert.ok(items.every(i=>i.title==='ICM'));assert.ok(items.some(i=>i.body==='Fajr is in 30 minutes'));assert.ok(items.some(i=>i.body==='30 minutes remaining until Shuruq'));assert.ok(items.some(i=>i.body==='1st Shift Jummah in 30 minutes\nImam Example'));
  ctx.notificationPreferences.prayerLeadMinutes=1;assert.ok(vm.runInContext('buildNotificationSchedule()',ctx).some(i=>i.body==='Fajr is in 1 minute'));
 });
+
+
+test('unchanged Jumuah content keeps existing cards; changed content and bell state refresh them',()=>{
+ const start=html.indexOf('    function renderFrontJummah() {');
+ const end=html.indexOf('    function newsImagePresentation(',start);
+ let writes=0;
+ const root={dataset:{},set innerHTML(value){writes++;assert.ok(value.includes('Speaker'));}};
+ const ctx=vm.createContext({$:()=>root,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
+ vm.runInContext(html.slice(start,end),ctx);
+ vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
+ assert.equal(writes,1);
+ ctx.jummah[0][3]='Updated topic';vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,2);
+ ctx.notificationPreferences.selectedJummahShifts.push('1st Shift');vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,3);
+});

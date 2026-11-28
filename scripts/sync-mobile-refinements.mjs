@@ -4,6 +4,7 @@ const source=fs.readFileSync('../icm/styles.css','utf8');
 const marker='/* Shared mobile News and prayer schedule refinements. */';
 if(!source.includes(marker))throw new Error('Shared website refinements missing');
 const root=postcss.parse(source.slice(source.indexOf(marker)));
+root.walkAtRules('media',rule=>{if(/^\((min|max)-width:/.test(rule.params)){rule.name='container';rule.params='icm-phone '+rule.params;}});
 root.walkRules(rule=>{
  if(rule.parent.type==='atrule'&&rule.parent.name==='keyframes')return;
  rule.selectors=rule.selectors.map(selector=>'.phone[data-theme] '+selector
