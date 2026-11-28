@@ -25,10 +25,11 @@ test('bell modes produce a silent start alert, sounding adhan alert, or no praye
 });
 test('ICM notification copy covers advance, Shuruq, and Jummah reminders',()=>{
  const a=html.indexOf('    function buildNotificationSchedule('),b=html.indexOf('    async function syncNotificationSchedule(',a);
- const ctx=vm.createContext({Date,notificationPreferences:{selectedPrayers:['Fajr'],prayerLeadMinutes:30,jummahEnabled:true,jummahLeadMinutes:30,selectedJummahShifts:['1st Shift']},prayerMode:()=> 'notification',icmDate:()=>new Date('2099-01-02T12:00:00'),timetableRecordForDate:()=>({fajr:'5:30 AM',sunrise:'7:00 AM'}),parseTime:(_,d)=>new Date(d.getTime()+3600000),dateKey:d=>d.toISOString().slice(0,10),jummah:[['1st Shift','1:00 PM','Imam Example']]});
+ const ctx=vm.createContext({Date,notificationPreferences:{enabled:true,selectedPrayers:['Fajr'],prayerLeadMinutes:30,jummahEnabled:true,jummahLeadMinutes:30,selectedJummahShifts:['1st Shift']},prayerMode:()=> 'notification',icmDate:()=>new Date('2099-01-02T12:00:00'),timetableRecordForDate:()=>({fajr:'5:30 AM',sunrise:'7:00 AM'}),parseTime:(_,d)=>new Date(d.getTime()+3600000),dateKey:d=>d.toISOString().slice(0,10),jummah:[['1st Shift','1:00 PM','Imam Example']]});
  vm.runInContext(html.slice(a,b),ctx);const items=vm.runInContext('buildNotificationSchedule()',ctx);
  assert.ok(items.every(i=>i.title==='ICM'));assert.ok(items.some(i=>i.body==='Fajr is in 30 minutes'));assert.ok(items.some(i=>i.body==='30 minutes remaining until Shuruq'));assert.ok(items.some(i=>i.body==='1st Shift Jummah in 30 minutes\nImam Example'));
  ctx.notificationPreferences.prayerLeadMinutes=1;assert.ok(vm.runInContext('buildNotificationSchedule()',ctx).some(i=>i.body==='Fajr is in 1 minute'));
+ ctx.notificationPreferences.enabled=false;assert.equal(vm.runInContext('buildNotificationSchedule().length',ctx),0);
 });
 
 
@@ -37,7 +38,7 @@ test('unchanged Jumuah content keeps existing cards; changed content and bell st
  const end=html.indexOf('    function newsImagePresentation(',start);
  let writes=0;
  const root={dataset:{},set innerHTML(value){writes++;assert.ok(value.includes('Speaker'));}};
- const ctx=vm.createContext({$:()=>root,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
+ const ctx=vm.createContext({$:()=>root,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
  vm.runInContext(html.slice(start,end),ctx);
  vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
  assert.equal(writes,1);

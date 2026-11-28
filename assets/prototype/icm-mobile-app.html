@@ -7011,6 +7011,218 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 .phone[data-reduce-motion=true],.phone[data-reduce-motion=true] *,.phone[data-reduce-motion=true] *::before,.phone[data-reduce-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .phone .w-news-schedule{display:block;margin:0 0 5px;color:var(--iqamah-ink);font-size:10px;font-weight:700;line-height:1.4;letter-spacing:.035em;text-transform:uppercase}
 .phone[data-theme=dark] .w-news-schedule{color:#dfbf82}
+/* Shared app surfaces and accessible controls. */
+.phone .confirmation-banner {
+  width: min(var(--preview-width, 100%), calc(100% - 32px - var(--safe-left) - var(--safe-right)));
+  left: calc(50% + (var(--safe-left) - var(--safe-right)) / 2);
+}
+
+.phone .prayer-row .notification-pick[data-alert-mode="off"] {
+  opacity: 1;
+  background: var(--surface);
+}
+.phone .prayer-row .notification-pick[data-alert-mode="notification"] {
+  background: color-mix(in srgb, var(--adhan-ink) 14%, var(--surface));
+}
+.phone .prayer-row .notification-pick[data-alert-mode="adhan"] {
+  background: color-mix(in srgb, var(--iqamah-ink) 14%, var(--surface));
+}
+
+.phone .schedule-nav > .schedule-date {
+  width: 100%;
+  min-width: 0;
+  gap: 2px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.phone .schedule-nav > .schedule-date:hover,
+.phone .schedule-nav > .schedule-date[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--adhan-ink) 10%, var(--surface));
+}
+.phone .prayer-date-anchor {
+  position: relative;
+  display: flow-root;
+}
+.phone .prayer-date-anchor:has([aria-expanded="true"]) { z-index: 10; }
+.phone .prayer-date-picker {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  width: 100%;
+  max-height: min(350px, 58vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transform-origin: top center;
+  animation: prayer-picker-enter 220ms cubic-bezier(.22,1,.36,1);
+}
+.phone .prayer-date-picker[hidden] { display: none; }
+@keyframes prayer-picker-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.prayer-date-picker :is(header, footer) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.prayer-date-picker footer { margin-top: 8px; }
+.prayer-picker-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; align-items: center; gap: 2px; }
+.prayer-picker-grid > span { color: var(--muted); font-size: 10px; padding: 6px 0; }
+.prayer-date-picker button {
+  min-height: 34px;
+  min-width: 0;
+  padding-inline: 4px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.prayer-date-picker :is(header, footer) button { min-width: 36px; padding-inline: 8px; border-color: var(--border); }
+.prayer-date-picker button[aria-current="date"] { border-color: var(--iqamah-ink); }
+.prayer-date-picker button[aria-pressed="true"] { background: var(--selected); border-color: var(--adhan-ink); }
+.prayer-date-picker button:focus-visible { outline: 2px solid var(--adhan-ink); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .phone .prayer-date-picker { animation: none; }
+}
+
+.phone .minute-input input { font-size: 16px !important; }
+.phone .minute-input input:disabled { color: var(--muted); opacity: 1; }
+.phone .adhan-choice-row { --voice-control-size: 40px; }
+.phone .adhan-choice-row :is(.settings-select, .settings-preview) { height: var(--voice-control-size) !important; }
+.phone .adhan-choice-row .settings-preview {
+  width: var(--voice-control-size) !important;
+  min-width: var(--voice-control-size) !important;
+}
+.phone .adhan-choice-row .settings-preview svg { width: 18px; height: 18px; }
+
+.phone[data-theme="light"] .w-news-feature { overflow: clip; }
+.phone[data-theme="light"] .w-news-feature > .w-news-pinned {
+  background: #00543d !important;
+}
+.phone[data-theme="dark"] .news-page-head .eyebrow { color: var(--adhan-ink) !important; }
+.phone[data-theme] .w-news-feature.w-news-feature--portrait > img {
+  object-fit: contain !important;
+  align-self: start;
+  margin-top: 0 !important;
+}
+.phone .w-news-feature--portrait > div { align-self: start; }
+.phone .w-news-feature--portrait > div > :is(time, .w-news-undated) {
+  display: block;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.phone .w-news-undated {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.phone .w-news-detail-poster img { height: auto !important; object-fit: contain !important; }
+
+.phone .donate-message {
+  position: relative;
+  isolation: isolate;
+}
+.phone .donate-message::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px 8% 0;
+  content: "";
+  border: 1px solid color-mix(in srgb, var(--adhan-ink) 22%, transparent);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  pointer-events: none;
+}
+.phone .donate-verse {
+  max-width: 27ch;
+  margin: 0 auto 12px;
+  color: var(--text-2);
+  font: italic 17px/1.4 Georgia, serif;
+  text-align: center;
+}
+.phone .donate-verse cite a { color: inherit; }
+.phone .donate-verse cite { display: block; margin-top: 7px; color: var(--adhan-ink); font: 600 11px/1.3 Inter, sans-serif; }
+.phone[data-theme] .qibla-dial:is([data-state="live"], [data-state="aligned"], [data-state="idle"]) {
+  --compass-glow: #00543d;
+  background-color: color-mix(in srgb, var(--compass-glow) 12%, var(--surface));
+  box-shadow: inset 0 1px 0 #ffffff60, 0 12px 24px color-mix(in srgb, var(--compass-glow) 24%, transparent);
+}
+.phone[data-theme="dark"] .qibla-dial:is([data-state="live"], [data-state="aligned"], [data-state="idle"]) {
+  --compass-glow: #e2b65d;
+}
+
+/* Same mobile schedule accents as the website. Today takes precedence. */
+.phone[data-theme] .mobile-schedule-site .prayer-date-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) auto;
+  gap: 6px;
+  width: 100%;
+  max-width: none;
+}
+.phone[data-theme] .mobile-schedule-site .prayer-date-controls > :is(select, button) {
+  grid-column: auto;
+  grid-row: 1;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  font-size: 13px;
+}
+.phone[data-theme] .mobile-schedule-site .prayer-date-controls select { padding-inline: 8px 20px !important; text-overflow: ellipsis; }
+.phone[data-theme] .mobile-schedule-site .prayer-date-controls .prayer-month-today { width: auto; padding-inline: 9px !important; }
+.phone[data-theme] .mobile-schedule-site .prayer-table-shell { border: 0 !important; border-radius: 12px; overflow: visible; }
+.phone[data-theme] .mobile-schedule-site .prayer-table-scroll { background: transparent !important; padding: 0 !important; }
+.phone[data-theme] .mobile-schedule-site .website-prayer-table {
+  --schedule-selected: #397761;
+  --schedule-today: #a56405;
+  --day-today: var(--day-bg);
+  --day-selected: var(--day-bg);
+}
+@container icm-phone (max-width: 760px) {
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table tbody {
+    display: grid;
+    gap: 12px !important;
+  }
+}
+.phone[data-theme="dark"] .mobile-schedule-site .website-prayer-table {
+  --schedule-selected: #8bd0a8;
+  --schedule-today: #efbd63;
+  --day-bg: #13382f;
+  --cell-bg: #10312b;
+  --iqamah-bg: #342e21;
+}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr {
+  position: relative;
+  border-radius: 12px !important;
+  background: var(--day-bg) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border) !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr::after {
+  content: none;
+}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-friday:not(.is-today, .is-selected-day) {
+  box-shadow: inset 3px 0 0 var(--schedule-selected) !important;
+}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr:is(.is-today, .is-selected-day)::after {
+  content: "" !important;
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border: 2px solid var(--schedule-selected);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr.is-today::after { border-color: var(--schedule-today); }
+.phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell { background: var(--cell-bg) !important; }
+.phone[data-theme="dark"] .mobile-schedule-site .website-prayer-table tbody tr .prayer-time-cell .iqamah-line { background: var(--iqamah-bg) !important; }
+.phone .mobile-schedule-site[data-centered-day] { padding-bottom: min(34vh, 270px); }
 </style>
 </head>
 <body>
@@ -7036,16 +7248,17 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
             </div>
           </article>
 
-          <div class="card schedule-nav" aria-label="Daily prayer schedule navigation">
-            <button type="button" data-day-nav="-1" aria-label="Previous day"><i data-lucide="chevron-left"></i></button>
-            <div class="schedule-date">
-              <strong id="scheduleDateLabel">Today</strong>
-              <div class="schedule-date-meta">
-                <span id="scheduleSourceLabel">ICM prayer times</span>
-
-              </div>
+          <div class="prayer-date-anchor">
+            <div class="card schedule-nav" aria-label="Daily prayer schedule navigation">
+              <button type="button" data-day-nav="-1" aria-label="Previous day"><i data-lucide="chevron-left"></i></button>
+              <button class="schedule-date" type="button" aria-label="Choose a prayer date" aria-expanded="false" aria-controls="prayerDatePicker" data-open-prayer-date>
+                <strong id="scheduleDateLabel">Today</strong>
+                <span class="schedule-date-meta" id="scheduleSourceLabel">ICM prayer times</span>
+              </button>
+              <button type="button" data-day-nav="1" aria-label="Next day"><i data-lucide="chevron-right"></i></button>
             </div>
-            <button type="button" data-day-nav="1" aria-label="Next day"><i data-lucide="chevron-right"></i></button>
+
+            <section id="prayerDatePicker" class="prayer-date-picker card" aria-label="Choose a prayer date" hidden></section>
           </div>
 
           <div class="date-return"><button class="schedule-today-button" type="button" data-prayer-today hidden aria-label="Return to today"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 2 9"/><path d="M4 4v5h5"/></svg><span>Back to today</span></button></div>
@@ -7146,6 +7359,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           <article class="donate-message">
             <div class="icon-disc"><span class="site-icon" data-site-icon="donate" aria-hidden="true"></span></div>
             <h2 id="donateTitle">Give securely on the ICM website</h2>
+            <blockquote class="donate-verse">“And whatever you spend of good—it will be fully repaid to you.”
+              <cite><a href="https://legacy.quran.com/2/272" target="_blank" rel="noopener">Qur’an 2:272</a></cite>
+            </blockquote>
             <a class="website-button" id="donateButton" href="https://www.icmnc.org/donate/" target="_blank" rel="noopener">Open Donate Page</a>
 
           </article>
@@ -7282,6 +7498,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     function showConfirmationBanner(message = "Settings saved") {
       const banner = $("#confirmationBanner");
       const text = $("#confirmationBannerText");
+      const measure = $(".next-card")?.getBoundingClientRect().width;
+      if (measure) banner?.style.setProperty("--preview-width", `${measure}px`);
+      else banner?.style.removeProperty("--preview-width");
       if (!banner || !text) return;
       window.clearTimeout(confirmationBannerTimer);
       text.textContent = message;
@@ -7792,6 +8011,43 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (notificationPreferences.enabled) setTimeout(syncNotificationSchedule, 50);
     }
 
+    let prayerPickerMonth;
+
+    function renderPrayerDatePicker() {
+      const panel = $("#prayerDatePicker");
+      const year = prayerPickerMonth.getFullYear(), month = prayerPickerMonth.getMonth();
+      const firstWeekday = prayerPickerMonth.getDay();
+      const days = new Date(year, month + 1, 0, 12).getDate();
+      const monthLabel = prayerPickerMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      panel.innerHTML = `
+        <header>
+          <button type="button" data-picker-month="-1" aria-label="Previous month">‹</button>
+          <strong aria-live="polite">${monthLabel}</strong>
+          <button type="button" data-picker-month="1" aria-label="Next month">›</button>
+        </header>
+        <div class="prayer-picker-grid">
+          ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(day => `<span>${day}</span>`).join("")}
+          ${'<span aria-hidden="true"></span>'.repeat(firstWeekday)}
+          ${Array.from({ length: days }, (_, index) => {
+            const day = index + 1, key = dateKey(new Date(year, month, day, 12));
+            return `<button type="button" data-picker-day="${key}" aria-label="${monthLabel}, day ${day}" aria-pressed="${key === dateKey(selectedDate)}"${key === dateKey(icmDate()) ? ' aria-current="date"' : ''}>${day}</button>`;
+          }).join("")}
+        </div>
+        <footer><button type="button" data-picker-day="${dateKey(icmDate())}">Today</button><button type="button" data-close-prayer-date>Close</button></footer>`;
+    }
+
+    function setPrayerDatePicker(open, restoreFocus = false) {
+      const button = $("[data-open-prayer-date]"), panel = $("#prayerDatePicker");
+      button.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      if (open) {
+        prayerPickerMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1, 12);
+        renderPrayerDatePicker();
+      } else if (restoreFocus) {
+        button.focus({ preventScroll: true });
+      }
+    }
+
     function renderScheduleNav() {
       $("#scheduleDateLabel").textContent = displayDate(selectedDate);
       $("#scheduleSourceLabel").textContent = islamicDateForKey(dateKey(selectedDate));
@@ -7817,7 +8073,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
       if (daySelect) {
         daySelect.innerHTML = `<option value="">Select day</option>${rows.map((row) => `
-          <option value="${row.key}">${row.day}, ${fullScheduleMonth.toLocaleDateString("en-US", { month: "long" })} ${Number(row.key.slice(-2))}</option>
+          <option value="${row.key}">${new Date(row.key + "T12:00:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"})}</option>
         `).join("")}`;
       }
 
@@ -7842,9 +8098,24 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       `;
     }
 
+    function centerScheduleDay(key) {
+      const row = document.querySelector(`[data-schedule-day="${key}"]`);
+      if (!row) return;
+      document.querySelectorAll("[data-schedule-day]").forEach(card => card.classList.toggle("is-selected-day", card === row));
+      $("#fullScheduleDaySelect").value = key;
+      row.closest(".mobile-schedule-site").setAttribute("data-centered-day", "");
+      const scroller = $(".content");
+      const rowBox = row.getBoundingClientRect(), scrollBox = scroller.getBoundingClientRect();
+      const nav = $(".tabbar").getBoundingClientRect();
+      const visibleBottom = Math.min(nav.top || scrollBox.bottom, scrollBox.bottom);
+      const target = scroller.scrollTop + rowBox.top - (scrollBox.top + visibleBottom - rowBox.height) / 2;
+      scroller.scrollTo({ top: Math.max(0, target), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+
     let monthLoadVersion = 0;
     async function renderFullSchedule() {
       const version = ++monthLoadVersion;
+      $(".mobile-schedule-site").removeAttribute("data-centered-day");
       $("#fullScheduleTable").setAttribute("aria-busy","true");
       $("#fullScheduleTable").innerHTML = loadingSkeleton("schedule");
       const rows = await loadMonthlySchedule(new Date(fullScheduleMonth));
@@ -7989,7 +8260,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       $("#jummahShiftCount").textContent = `${jummah.length} ${jummah.length === 1 ? "shift" : "shifts"}`;
       $("#jummahCards").innerHTML = jummah.map(([label, time, speaker, topic], index) => `
         <article class="card shift-card ${index === 1 ? "active" : ""}">
-          <header><span class="shift-card-title">${escapeHtml(label)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.enabled && notificationPreferences.selectedJummahShifts.includes(label) ? "bell" : "bell-off"}"></i></button></header>
+          <header><span class="shift-card-title">${escapeHtml(label)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${jummahReminderEnabled(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${jummahReminderEnabled(label)}"><i data-lucide="${jummahReminderEnabled(label) ? "bell" : "bell-off"}"></i></button></header>
           <div class="detail-list">
             <div class="detail-row"><i class="green" data-lucide="clock"></i><span>Time</span><strong>${escapeHtml(time)}</strong></div>
             <div class="detail-row"><i class="green" data-lucide="user"></i><span>Speaker</span><strong>${escapeHtml(speaker)}</strong></div>
@@ -8014,7 +8285,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           <article class="front-shift-card">
             <div class="front-shift-head">
               <span class="front-shift-badge">${escapeHtml(label)}</span>
-              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${notificationPreferences.selectedJummahShifts.includes(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${notificationPreferences.selectedJummahShifts.includes(label)}"><i data-lucide="${notificationPreferences.enabled && notificationPreferences.selectedJummahShifts.includes(label) ? "bell" : "bell-off"}"></i></button></span>
+              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${jummahReminderEnabled(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${jummahReminderEnabled(label)}"><i data-lucide="${jummahReminderEnabled(label) ? "bell" : "bell-off"}"></i></button></span>
             </div>
             <div class="front-shift-body">
               <div class="front-shift-row">
@@ -8092,13 +8363,19 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         return;
       }
       feed.innerHTML = news.map((item,sourceIndex)=>({item,sourceIndex})).sort((a,b)=>Number(!!b.item.pinned)-Number(!!a.item.pinned)||String(b.item.date||'').localeCompare(String(a.item.date||''))).map(({item,sourceIndex})=>`
-        <a class="w-news-feature ${item.title.length<=42?'w-news-feature--compact':''}" href="#news-${sourceIndex}" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}">
+        <a class="w-news-feature ${item.imageWidth && item.imageHeight ? (item.imageHeight / item.imageWidth > 1.08 ? "w-news-feature--portrait" : "w-news-feature--wide") : ""} ${item.title.length<=42?'w-news-feature--compact':''}" href="#news-${sourceIndex}" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}">
           ${item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}" loading="lazy" decoding="async">`:''}
           ${item.pinned?'<span class="w-news-pinned"><i data-lucide="pin"></i><span>PINNED</span></span>':''}
           <span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
-          <div>${item.date?`<time datetime="${escapeHtml(item.date)}">${item.pinned?'Updated ':''}${formatNewsDate(item.date)}</time>`:item.eventDate?`<time class="w-news-schedule" datetime="${escapeHtml(item.eventDate)}">${formatNewsDate(item.eventDate)}</time>`:''}<h2>${escapeHtml(item.title)}</h2>${item.summary?`<p>${escapeHtml(item.summary)}</p>`:''}</div>
+          <div>${newsDateMarkup(item)}<h2>${escapeHtml(item.title)}</h2>${item.summary?`<p>${escapeHtml(item.summary)}</p>`:''}</div>
         </a>`).join('');
       bindNewsImageFallbacks(feed);
+    }
+
+    function newsDateMarkup(item) {
+      const value = item.date || item.eventDate;
+      return value ? `<time datetime="${escapeHtml(value)}">${item.pinned || item.issueDate ? "Updated " : ""}${formatNewsDate(value)}</time>`
+        : '<span class="w-news-undated">Date not provided</span>';
     }
 
     function formatNewsDate(value) {
@@ -8356,7 +8633,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
             id: plainText(item.id || item.slug || index, String(index), 100),
             pinned: Boolean(record.pinned),
             title: plainText(record?.title?.rendered || record?.title || record?.name || item.name, "ICM Announcement", 160),
-            date: String(record?.date || record?.publishedAt || record?.published_at || record?.modified || item.published_at || "").slice(0, 10),
+            eventDate: String(record?.eventDate || record?.event_date || "").slice(0, 10),
+            date: String(record?.issueDate || record?.date || record?.publishedAt || record?.published_at || record?.modified || item.published_at || "").slice(0, 10),
             summary: plainText(record?.summary || record?.excerpt?.rendered || record?.excerpt || record?.description || record?.body || record?.content?.rendered, "", 500),
             body: plainBodyText(record?.body || record?.content?.rendered || record?.content || "", "", 10000),
             category: plainText(record?.category?.title || record?.category?.name || record?.category || record?.type || record?.tag, "Announcement", 40),
@@ -8508,7 +8786,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       document.querySelector('[data-page="News Detail"]').innerHTML=`<article class="w-news-detail">
         <button type="button" class="w-news-detail-back" data-news-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg><span>Back to news</span></button>
         <div class="w-news-detail-body"><span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
-        ${item.date?`<time datetime="${escapeHtml(item.date)}">${item.pinned?'Updated ':''}${formatNewsDate(item.date)}</time>`:''}
+        ${newsDateMarkup(item)}
         <h2>${escapeHtml(item.title)}</h2>${item.summary?`<div class="w-news-detail-summary"><p>${escapeHtml(item.summary)}</p></div>`:''}</div>
         ${item.image?`<figure class="w-news-detail-poster"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}"></figure>`:''}
         </article>`;
@@ -8536,6 +8814,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function buildNotificationSchedule() {
+      if (!notificationPreferences.enabled) return [];
       const items = [];
       const now = Date.now();
       const prayerFields = [
@@ -8618,8 +8897,12 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     async function syncNotificationSchedule() {
-      if (window.ICM_APP_CONFIG?.demoMode) return;
       saveNotificationPreferences();
+      if (window.ICM_APP_CONFIG?.demoMode) {
+        notificationSyncState = { state: "idle", message: "Reminders are not scheduled in demo mode." };
+        renderSettings();
+        return;
+      }
       if (!window.icmNativeNotifications?.configure) {
         notificationSyncState = { state: "error", message: "Open this app in Expo Go or an installed build to manage notifications." };
         renderSettings();
@@ -8769,7 +9052,12 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         const voice=existing.querySelector('[data-adhan-sound]');if(voice)voice.value=notificationPreferences.adhanSound;
         const preview=existing.querySelector('[data-adhan-preview]');
         if(preview){preview.setAttribute('aria-label',previewLabel);preview.setAttribute('aria-pressed',String(selectedPreviewState==='playing'));preview.classList.toggle('is-loading',selectedPreviewState==='loading');preview.innerHTML=`<i data-lucide="${previewIcon}" aria-hidden="true"></i>`;}
-        for(const [selector,value] of [['[data-prayer-lead]',notificationPreferences.prayerLeadMinutes],['[data-jummah-lead]',notificationPreferences.jummahLeadMinutes]]){const input=existing.querySelector(selector);if(input&&input!==document.activeElement)input.value=String(value);}
+        for (const [selector, value] of [["[data-prayer-lead]", notificationPreferences.prayerLeadMinutes], ["[data-jummah-lead]", notificationPreferences.jummahLeadMinutes]]) {
+          const input = existing.querySelector(selector);
+          if (!input) continue;
+          input.disabled = !notificationPreferences.enabled;
+          if (input !== document.activeElement || input.disabled) input.value = String(input.disabled ? 0 : value);
+        }
         const status=existing.querySelector('.notification-status');if(status){status.dataset.state=notificationSyncState.state;status.textContent=notificationSyncState.message;}
         return;
       }
@@ -8804,11 +9092,20 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
               <span class="theme-slider-option"><i data-lucide="moon"></i><span>Dark</span></span>
             </button>
           </div>
+        </section>
+        <section class="settings-section">
+          <h3 class="settings-section-title">Prayer schedule</h3>
           <div class="settings-card">
-            <div class="settings-control-row">
-              <span class="settings-control-copy"><strong>Reduce Motion</strong><small>Limit animations and scrolling effects</small></span>
-              <button class="settings-switch" type="button" role="switch" aria-label="Reduce Motion" aria-checked="${reduceMotionEnabled}" data-reduce-motion-toggle></button>
-            </div>
+            <button class="settings-row" data-open-full-schedule><span class="settings-copy"><strong>Monthly prayer schedule</strong><small>All adhan and iqamah times</small></span><i data-lucide="chevron-right"></i></button>
+          </div>
+        </section>
+        <section class="settings-section">
+          <h3 class="settings-section-title">App & mosque</h3>
+          <div class="settings-card"><button class="settings-row" data-open-about><span class="settings-copy"><strong>About ICM</strong><small>Our community, leadership, and contact details</small></span><i data-lucide="chevron-right"></i></button></div>
+          <div class="settings-card">
+            ${site.address ? infoRow({ label: "Mosque address", icon: "map-pin", description: "Open this CMS-managed address in Maps.", meta: addressMeta, url: mapsUrl }) : ""}
+            ${site.email ? infoRow({ label: `Email ${escapeHtml(site.shortName)}`, icon: "mail", description: "Questions, programs, and community information.", meta: escapeHtml(site.email), url: `mailto:${site.email}` }) : ""}
+            ${site.newsletterUrl ? infoRow({ label: "Weekly ICM newsletter", icon: "newspaper", description: "Sign up for official events and announcements by email.", meta: "Subscribe", url: site.newsletterUrl }) : ""}
           </div>
         </section>
         <section class="settings-section">
@@ -8829,25 +9126,19 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
                   <button class="settings-preview ${selectedPreviewState === "loading" ? "is-loading" : ""}" type="button" data-adhan-preview aria-label="${previewLabel}" title="Preview Adhan recording. Expo Go notifications use the device alert sound." aria-pressed="${selectedPreviewState === "playing"}"><i data-lucide="${previewIcon}" aria-hidden="true"></i></button>
                 </span>
               </div>
-              ${[['prayer','Prayer warning time',notificationPreferences.prayerLeadMinutes],['jummah','Jumuah warning time',notificationPreferences.jummahLeadMinutes]].map(([kind,label,value]) => `<label class="settings-control-row compact minute-row"><span class="settings-control-copy"><strong>${label}</strong><small>1–30 minutes before · 0 for no advance warning</small></span><span class="minute-input"><input type="number" inputmode="numeric" min="0" max="30" step="1" value="${value}" data-${kind}-lead aria-label="${label}"><span>min</span></span></label>`).join('')}
+              ${[['prayer','Prayer warning time',notificationPreferences.prayerLeadMinutes],['jummah','Jumuah warning time',notificationPreferences.jummahLeadMinutes]].map(([kind,label,value]) => `<label class="settings-control-row compact minute-row"><span class="settings-control-copy"><strong>${label}</strong><small>1–30 minutes before · 0 for no advance warning</small></span><span class="minute-input"><input type="number" inputmode="numeric" min="0" max="30" step="1" value="${notificationPreferences.enabled ? value : 0}" ${notificationPreferences.enabled ? "" : "disabled"} data-${kind}-lead aria-label="${label}"><span>min</span></span></label>`).join('')}
 
             </div>
             <div class="notification-status" data-state="${notificationSyncState.state}">${notificationSyncState.message}</div>
           </div>
         </section>
         <section class="settings-section">
-          <h3 class="settings-section-title">Prayer schedule</h3>
+          <h3 class="settings-section-title">Motion</h3>
           <div class="settings-card">
-            <button class="settings-row" data-open-full-schedule><span class="settings-copy"><strong>Monthly prayer schedule</strong><small>All adhan and iqamah times</small></span><i data-lucide="chevron-right"></i></button>
-          </div>
-        </section>
-        <section class="settings-section">
-          <h3 class="settings-section-title">App & mosque</h3>
-          <div class="settings-card"><button class="settings-row" data-open-about><span class="settings-copy"><strong>About ICM</strong><small>Our community, leadership, and contact details</small></span><i data-lucide="chevron-right"></i></button></div>
-          <div class="settings-card">
-            ${site.address ? infoRow({ label: "Mosque address", icon: "map-pin", description: "Open this CMS-managed address in Maps.", meta: addressMeta, url: mapsUrl }) : ""}
-            ${site.email ? infoRow({ label: `Email ${escapeHtml(site.shortName)}`, icon: "mail", description: "Questions, programs, and community information.", meta: escapeHtml(site.email), url: `mailto:${site.email}` }) : ""}
-            ${site.newsletterUrl ? infoRow({ label: "Weekly ICM newsletter", icon: "newspaper", description: "Sign up for official events and announcements by email.", meta: "Subscribe", url: site.newsletterUrl }) : ""}
+            <div class="settings-control-row">
+              <span class="settings-control-copy"><strong>Reduce Motion</strong><small>Limit animations and scrolling effects</small></span>
+              <button class="settings-switch" type="button" role="switch" aria-label="Reduce Motion" aria-checked="${reduceMotionEnabled}" data-reduce-motion-toggle></button>
+            </div>
           </div>
         </section>`;
       $("#settingsFooter").innerHTML = `<nav class="settings-socials" aria-label="ICM online">${[['Facebook','facebook','https://www.facebook.com/ICMMASJID/'],['Instagram','instagram','https://www.instagram.com/icmmasjid/'],['YouTube','youtube','https://www.youtube.com/@islamiccenterofmorrisville1071'],['ICM website','globe','https://icmwebsite.vercel.app/']].map(([name,icon,url])=>`<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${window.ICM_SOCIAL_ICONS?.[icon]?`<img src="${window.ICM_SOCIAL_ICONS[icon]}" alt="" aria-hidden="true">`:`<i data-lucide="${icon}"></i>`}</a>`).join('')}</nav><span>Islamic Center of Morrisville</span>`;
@@ -8925,6 +9216,33 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     let scheduleReturnPage='Prayer';
+    function goBackFromSwipe() {
+      const about = $(".about-overlay");
+      if (about) about.querySelector("[data-close-about]")?.click();
+      else if (currentPageName === "Full Schedule") setPage(scheduleReturnPage, {direction:-1});
+      else if (currentPageName === "News Detail") setPage("News", {direction:-1});
+      else if (currentPageName !== "Prayer") setPage("Prayer", {direction:-1});
+    }
+
+    function bindSwipeBack(root) {
+      let origin;
+      root.addEventListener("touchstart", event => {
+        const touch = event.touches[0];
+        origin = event.touches.length === 1 && touch.clientX < 42 && !event.target.closest("input,select,textarea,.tabbar,#prayerDatePicker")
+          ? {x:touch.clientX,y:touch.clientY} : null;
+      }, {passive:true});
+      root.addEventListener("touchcancel", () => { origin = null; }, {passive:true});
+      root.addEventListener("touchend", event => {
+        const touch = event.changedTouches[0];
+        if (origin && touch.clientX - origin.x >= 72 && Math.abs(touch.clientY - origin.y) < 44) goBackFromSwipe();
+        origin = null;
+      }, {passive:true});
+    }
+
+    bindSwipeBack(phone);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !$("#prayerDatePicker").hidden) setPrayerDatePicker(false, true);
+    });
     document.addEventListener("click", (event) => {
       if(event.target.closest('[data-schedule-back]')){setPage(scheduleReturnPage,{direction:-1});return;}
       if(event.target.closest('[data-open-full-schedule]'))scheduleReturnPage=currentPageName;
@@ -8948,6 +9266,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         try { localStorage.setItem('icm-reduce-motion', String(reduceMotionEnabled)); } catch {}
         motionToggle.setAttribute('aria-checked', String(reduceMotionEnabled));
         applyMotionPreference();
+        showConfirmationBanner(reduceMotionEnabled ? "Reduce Motion turned on" : "Reduce Motion turned off");
         if (prefersReducedMotion()) {
           cancelAnimationFrame(glassFrame); glassFrame = 0;
           glass.x = glass.target; glass.v = 0; glass.scale = 1; glass.sv = 0; glass.scaleTarget = 1;
@@ -8965,7 +9284,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
       if (event.target.closest("[data-notification-toggle]")) {
         notificationPreferences.enabled = !notificationPreferences.enabled;
-        renderPrayerList(currentPrayerState().previous?.name || ""); refreshIcons();
+        refreshReminderControls();
         syncNotificationSchedule();
         showConfirmationBanner(notificationPreferences.enabled ? "Notifications turned on" : "Notifications turned off");
         return;
@@ -8975,11 +9294,13 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (prayerNotification) {
         const prayer = prayerNotification.dataset.prayerNotification;
         const mode = {off:'notification',notification:'adhan',adhan:'off'}[prayerMode(prayer)];
+        if (!notificationPreferences.enabled) enableOnlyNewReminder();
         notificationPreferences.prayerModes[prayer] = mode;
         notificationPreferences.selectedPrayers = Object.keys(notificationPreferences.prayerModes).filter(name => notificationPreferences.prayerModes[name] !== 'off');
         if (mode !== 'off') notificationPreferences.enabled = true;
-        renderPrayerList(currentPrayerState().previous?.name || "");
-        saveNotificationPreferences(); refreshIcons(); animateEnabledBell('prayer', prayer);
+        refreshReminderControls();
+        saveNotificationPreferences();
+        animateEnabledBell('prayer', prayer);
         showConfirmationBanner(mode === 'off' ? `${prayer} notifications are off` : mode === 'adhan' ? `${prayer} notifications and adhan are on` : `${prayer} notifications are on`);
         syncNotificationSchedule();
         return;
@@ -8988,19 +9309,17 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const jummahNotification = event.target.closest("[data-jummah-notification]");
       if (jummahNotification) {
         const shift = jummahNotification.dataset.jummahNotification;
-        const wasSelected = notificationPreferences.selectedJummahShifts.includes(shift);
+        const wasSelected = jummahReminderEnabled(shift);
+        if (!notificationPreferences.enabled) enableOnlyNewReminder();
         notificationPreferences.selectedJummahShifts = wasSelected
           ? notificationPreferences.selectedJummahShifts.filter((name) => name !== shift)
           : [...notificationPreferences.selectedJummahShifts, shift];
-        if (!wasSelected) notificationPreferences.enabled = true;
-        document.querySelectorAll('[data-jummah-notification]').forEach(button=>{
-          if(button.dataset.jummahNotification!==shift)return;
-          button.setAttribute('aria-pressed',String(!wasSelected));
-          button.setAttribute('aria-label',`${wasSelected?'Turn on':'Turn off'} ${shift} Jummah notification`);
-          button.innerHTML=`<i data-lucide="${wasSelected?'bell-off':'bell'}"></i>`;
-        });
+        if (!wasSelected) {
+          notificationPreferences.enabled = true;
+          notificationPreferences.jummahEnabled = true;
+        }
+        refreshReminderControls();
         saveNotificationPreferences();
-        refreshIcons();
         if (!wasSelected) animateEnabledBell("jummah", shift);
         showConfirmationBanner(`${shift} reminder ${wasSelected ? "off" : "on"}`);
         if (notificationPreferences.enabled) syncNotificationSchedule();
@@ -9011,6 +9330,32 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         previewSelectedAdhan();
         return;
       }
+
+      const datePicker = $("#prayerDatePicker");
+      if (event.target.closest("[data-open-prayer-date]")) {
+        setPrayerDatePicker(datePicker.hidden);
+        return;
+      }
+      const pickerMonth = event.target.closest("[data-picker-month]");
+      if (pickerMonth) {
+        const amount = Number(pickerMonth.dataset.pickerMonth);
+        prayerPickerMonth.setMonth(prayerPickerMonth.getMonth() + amount);
+        renderPrayerDatePicker();
+        datePicker.querySelector(`[data-picker-month="${amount}"]`)?.focus({ preventScroll: true });
+        return;
+      }
+      const pickerDay = event.target.closest("[data-picker-day]");
+      if (pickerDay) {
+        const date = new Date(pickerDay.dataset.pickerDay + "T12:00:00");
+        setPrayerDatePicker(false, true);
+        applyScheduleForDate(date, Math.sign(date - selectedDate));
+        return;
+      }
+      if (event.target.closest("[data-close-prayer-date]")) {
+        setPrayerDatePicker(false, true);
+        return;
+      }
+      if (!datePicker.hidden && !datePicker.contains(event.target)) setPrayerDatePicker(false);
 
       const dayNav = event.target.closest("[data-day-nav]");
       if (dayNav) {
@@ -9045,12 +9390,11 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
       const todaySchedule = event.target.closest("[data-schedule-today]");
       if (todaySchedule) {
-        fullScheduleMonth = new Date();
+        fullScheduleMonth = icmDate();
         fullScheduleMonth.setDate(1);
         fullScheduleMonth.setHours(12, 0, 0, 0);
         renderFullSchedule().then(() => {
-          const todayCard = document.querySelector(`[data-schedule-day="${dateKey(icmDate())}"]`);
-          todayCard?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          centerScheduleDay(dateKey(icmDate()));
         });
       }
 
@@ -9135,14 +9479,33 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       }
 
       if (event.target.id === "fullScheduleDaySelect" && event.target.value) {
-        const card = document.querySelector(`[data-schedule-day="${event.target.value}"]`);
-        document.querySelectorAll('[data-schedule-day]').forEach(row=>row.classList.toggle('is-selected-day',row===card));
-        card?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+        centerScheduleDay(event.target.value);
       }
     });
 
     function updatePrayerHighlight() { document.querySelector('.prayer-highlight')?.remove(); }
     window.addEventListener('resize',updatePrayerHighlight);
+    function jummahReminderEnabled(label) {
+      return notificationPreferences.enabled && notificationPreferences.jummahEnabled && notificationPreferences.selectedJummahShifts.includes(label);
+    }
+
+    function enableOnlyNewReminder() {
+      notificationPreferences.enabled = true;
+      notificationPreferences.prayerModes = {};
+      notificationPreferences.selectedPrayers = [];
+      notificationPreferences.selectedJummahShifts = [];
+      notificationPreferences.prayerLeadMinutes = 0;
+      notificationPreferences.jummahLeadMinutes = 0;
+    }
+
+    function refreshReminderControls() {
+      renderPrayerList(currentPrayerState().previous?.name || "");
+      renderFrontJummah();
+      renderJummah();
+      renderSettings();
+      refreshIcons();
+    }
+
     function prayerMode(name) { return notificationPreferences.enabled ? (notificationPreferences.prayerModes[name] || 'off') : 'off'; }
     function modeIcon(mode) { return {off:'bell-off',notification:'bell',adhan:'bell-ring'}[mode]; }
     function modeLabel(mode) { return {off:'notifications off',notification:'notifications on',adhan:'notifications and adhan on'}[mode]; }
@@ -9192,11 +9555,10 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       node.dataset.scrollMotion='shown';
       if(revealKeys.has(key))return;
       revealKeys.add(key);
-      const isJummah = node.matches('.front-shift-card,.front-jummah-title');
-      if(!prefersReducedMotion())node.animate([{opacity:0,transform:isJummah?'translateY(8px)':'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:isJummah?220:650,delay:isJummah?0:Number(node.dataset.motionDelay||0),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      if(!prefersReducedMotion())node.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,delay:Number(node.dataset.motionDelay||0),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
     }),{root:$('.content'),rootMargin:'0px 0px 40px 0px',threshold:0});
     function observeAppContent(){
-      document.querySelectorAll('.page.active .next-card,.page.active .schedule-nav,.page.active .prayer-row,.page.active .front-shift-card,.page.active .front-jummah-title,.page.active .w-news-feature,.page.active .news-page-head,.page.active .settings-section-title,.page.active .settings-row,.page.active .settings-control-row,.page.active .donate-message,.page.active .qibla-stage,.page.active .website-prayer-table tbody tr,.page.active .w-news-detail-body,.page.active .w-news-detail-poster').forEach((node,index)=>{
+      document.querySelectorAll('.page.active .next-card,.page.active .schedule-nav,.page.active .prayer-row,.page.active .front-shift-card,.page.active .front-jummah-title,.page.active .shift-card,.page.active .w-news-feature,.page.active .news-page-head,.page.active .settings-section-title,.page.active .settings-row,.page.active .settings-control-row,.page.active .donate-message,.page.active .qibla-stage,.page.active .website-prayer-table tbody tr,.page.active .w-news-detail-body,.page.active .w-news-detail-poster').forEach((node,index)=>{
         if(revealed.has(node))return;revealed.add(node);
         node.dataset.motionKey=node.closest('[data-page]').dataset.page+':'+(node.dataset.scheduleDay||node.dataset.newsIndex||node.className+':'+index);
         node.dataset.motionDelay=node.matches('.prayer-row')?String([...node.parentNode.querySelectorAll('.prayer-row')].indexOf(node)*45):'0';
@@ -9267,7 +9629,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         const panel=document.createElement('section');panel.className='about-overlay';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','About ICM');panel.innerHTML='<header><button type="button" data-close-about>‹ Back</button></header><iframe title="About ICM" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
         phone.querySelector('.screen').inert=true;phone.append(panel);panel.querySelector('[data-close-about]').focus();panel.querySelector('iframe').srcdoc=(window.ICM_WEBSITE_ABOUT||'<p>About content is unavailable.</p>').replace('<html',`<html data-theme="${phone.dataset.theme}"`);
         panel.querySelector('[data-close-about]').onclick=()=>{phone.querySelector('.screen').inert=false;panel.remove();document.querySelector('[data-open-about]').focus();};
-        panel.querySelector('iframe').addEventListener('load',()=>{try{const doc=panel.querySelector('iframe').contentDocument;const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;obs.unobserve(target);if(!prefersReducedMotion())target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});}));doc.querySelectorAll('h1,h2,h3,p,.imam-photo,.map-panel').forEach(el=>obs.observe(el));}catch{}});
+        panel.querySelector('iframe').addEventListener('load',()=>{try{const doc=panel.querySelector('iframe').contentDocument;bindSwipeBack(doc);if(phone.dataset.theme==='dark'){const theme=doc.createElement('style');theme.textContent='html[data-theme=dark] .page-hero::before,html[data-theme=dark] :is(.page-hero,.page-band,.page-split,.page-back-band,.bio-panel,.location-card,.contact-card,.section-heading){background:#072b24!important;color:#f6f1e7!important;border-color:#386052!important}html[data-theme=dark] .eyebrow{color:#a8d3bb!important}';doc.head.append(theme);}const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;obs.unobserve(target);if(!prefersReducedMotion())target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});}));doc.querySelectorAll('h1,h2,h3,p,.imam-photo,.map-panel').forEach(el=>obs.observe(el));}catch{}});
       }
     });
     try { phone.dataset.theme=localStorage.getItem("icm-theme")==="dark"?"dark":"light"; } catch {}
