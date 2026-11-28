@@ -7123,6 +7123,35 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   font-weight: 700;
 }
 .phone .w-news-detail-poster img { height: auto !important; object-fit: contain !important; }
+.phone .news-feed-section, .phone .news-past-list { display: grid; gap: 14px; }
+.phone .w-news-feature:not(:has(> img)) { grid-template-columns: minmax(0, 1fr) !important; }
+.phone .news-feed-heading { margin: 4px 0 0; color: var(--text); font-size: 15px; font-weight: 750; }
+.phone .news-past summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--adhan-ink);
+  font-size: 13px;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+.phone .news-past summary::-webkit-details-marker { display: none; }
+.phone .news-past summary::after { content: "⌄"; font-size: 19px; line-height: 1; }
+.phone .news-past[open] summary::after { transform: rotate(180deg); }
+.phone .news-past-list { margin-top: 14px; }
+.phone[data-theme] .event-detail-body .w-news-feature-category { position: static !important; margin-bottom: 4px; }
+.phone .event-detail-meta { display: grid; gap: 8px; margin: 14px 0 0; }
+.phone .event-detail-meta > div { border-top: 1px solid var(--border); padding-top: 7px; }
+.phone .event-detail-meta dt { color: var(--adhan-ink); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.phone .event-detail-meta dd { margin: 2px 0 0; color: var(--text); font-size: 14px; line-height: 1.45; }
+.phone[data-theme] .w-news-detail .event-detail-meta dd time { padding: 0 !important; font: inherit !important; color: inherit !important; text-transform: none; letter-spacing: normal !important; }
+.phone .event-detail-register { display: inline-flex; align-items: center; min-height: 40px; margin-top: 12px; color: var(--adhan-ink); font-weight: 750; }
 
 .phone .donate-message {
   position: relative;
@@ -7303,7 +7332,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         <div class="page" data-page="News">
           <header class="news-page-head">
 
-            <p class="eyebrow">Latest news</p><h2>Community Announcements</h2>
+            <p class="eyebrow">Latest news</p><h2>Community News &amp; Events</h2>
 
             <a class="news-subscribe" id="newsletterSubscribe" href="https://lp.constantcontactpages.com/su/4AalmfK/ICMweekly" target="_blank" rel="noopener">
               <span>Subscribe to the weekly newsletter</span>
@@ -7422,7 +7451,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     let appContent = JSON.parse(JSON.stringify(APP_CONTENT_DEFAULTS));
     let prayers = [];
     let jummah = appContent.jummah.shifts.map((shift, index) => [shiftLabel(shift.shift, index), shift.time, shift.speaker, shift.topic]);
-    let news = appContent.news;
+    let newsFeedItems = [];
+    let newsDetailReturnTop = 0;
     let renderedPrayerName = "";
     let prayerListAnimationTimer = 0;
     let lastCurrentPrayerVisualName = "";
@@ -7491,6 +7521,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     systemMotionPreference?.addEventListener('change', applyMotionPreference);
     applyMotionPreference();
     const DEFAULT_WEBSITE_ORIGIN = "https://www.icmnc.org";
+    const PUBLIC_WEBSITE_CONTENT = "https://icmwebsite.vercel.app/api/content";
+    let nextWebsiteEventsCheck = 0;
     let selectedAmount = "$50";
     const KAABA = { lat: 21.422487, lon: 39.826206 };
     const ICM_LOCATION = { lat: 35.8235, lon: -78.8256, label: "ICM" };
@@ -8352,37 +8384,74 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       subscribe.hidden = !newsletterUrl;
       if (newsletterUrl) subscribe.href = newsletterUrl;
       else subscribe.removeAttribute("href");
-      if (!news.length) {
+      const events = appContent.events || [];
+      const eventSources = new Set(events.map(item => item.sourceUrl).filter(Boolean));
+      const announcements = appContent.news.filter(item => !item.sample && !(item.archived && eventSources.has(item.sourceUrl)))
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const upcoming = [], past = [];
+      const now = new Date();
+      for (const item of events) {
+        (eventHasEnded(item, now) ? past : upcoming).push(item);
+      }
+      upcoming.sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+      past.sort((a, b) => b.date.localeCompare(a.date));
+      const pinned = announcements.filter(item => item.pinned);
+      const otherNews = announcements.filter(item => !item.pinned);
+      newsFeedItems = [...pinned, ...upcoming, ...otherNews, ...past];
+      if (!newsFeedItems.length) {
         feed.innerHTML = `
           <div class="news-empty" role="status">
             <i data-lucide="newspaper"></i>
-            <strong>No announcements yet</strong>
-            <span>New community updates will appear here as soon as they’re published.</span>
+            <strong>No community updates yet</strong>
+            <span>New announcements and events will appear here when published.</span>
           </div>`;
         refreshIcons();
         return;
       }
-      feed.innerHTML = news.map((item,sourceIndex)=>({item,sourceIndex})).sort((a,b)=>Number(!!b.item.pinned)-Number(!!a.item.pinned)||String(b.item.date||'').localeCompare(String(a.item.date||''))).map(({item,sourceIndex})=>`
-        <a class="w-news-feature ${item.imageWidth && item.imageHeight ? (item.imageHeight / item.imageWidth > 1.08 ? "w-news-feature--portrait" : "w-news-feature--wide") : ""} ${item.title.length<=42?'w-news-feature--compact':''}" href="#news-${sourceIndex}" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}">
-          ${item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}" loading="lazy" decoding="async">`:''}
-          ${item.pinned?'<span class="w-news-pinned"><i data-lucide="pin"></i><span>PINNED</span></span>':''}
-          <span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
-          <div>${newsDateMarkup(item)}<h2>${escapeHtml(item.title)}</h2>${item.summary?`<p>${escapeHtml(item.summary)}</p>`:''}</div>
-        </a>`).join('');
+      let index = 0;
+      const cards = items => items.map(item => {
+        const cardIndex = index++;
+        const shape = item.imageWidth && item.imageHeight ? (item.imageHeight / item.imageWidth > 1.08 ? "w-news-feature--portrait" : "w-news-feature--wide") : "";
+        return `<a class="w-news-feature ${shape} ${item.title.length <= 42 ? "w-news-feature--compact" : ""}" href="#news-${cardIndex}" data-news-index="${cardIndex}" aria-label="Read ${escapeHtml(item.title)}">
+          ${newsPosterMarkup(item, true)}
+          ${item.pinned ? '<span class="w-news-pinned"><i data-lucide="pin"></i><span>PINNED</span></span>' : ''}
+          <span class="w-news-feature-category">${escapeHtml(item.category || "Announcement")}</span>
+          <div>${newsDateMarkup(item)}<h2>${escapeHtml(item.title)}</h2>${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ''}</div>
+        </a>`;
+      }).join("");
+      const pastOpen = feed.querySelector(".news-past")?.open;
+      feed.innerHTML = `${cards(pinned)}
+        ${upcoming.length ? `<section class="news-feed-section" aria-label="Upcoming events"><h3 class="news-feed-heading">Upcoming events</h3>${cards(upcoming)}</section>` : ''}
+        ${cards(otherNews)}
+        ${past.length ? `<details class="news-past" ${pastOpen ? "open" : ""}><summary>Past events <span>(${past.length})</span></summary><div class="news-past-list">${cards(past)}</div></details>` : ''}`;
       bindNewsImageFallbacks(feed);
     }
 
-    function newsDateMarkup(item) {
-      const value = item.date || item.eventDate;
-      return value ? `<time datetime="${escapeHtml(value)}">${item.pinned || item.issueDate ? "Updated " : ""}${formatNewsDate(value)}</time>`
-        : '<span class="w-news-undated">Date not provided</span>';
+    function eventHasEnded(item, now) {
+      const endDate = item.endDate || item.date;
+      if (!endDate) return false;
+      const endTime = item.endTime || item.time?.split(/\s*[-–—]\s*/)[1];
+      const instant = endTime && easternInstant(endTime, new Date(`${endDate}T12:00:00`));
+      if (instant && Number.isFinite(instant.getTime())) return now >= instant;
+      return endDate < dateKey(icmDate(now));
     }
 
-    function formatNewsDate(value) {
+    function newsPosterMarkup(item, lazy = false) {
+      if (!item.image) return "";
+      return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    }
+
+    function newsDateMarkup(item) {
+      const value = item.date;
+      return value ? `<time datetime="${escapeHtml(value)}">${item.pinned || item.issueDate ? "Updated " : ""}${formatNewsDate(value)}</time>`
+        : `<span class="w-news-undated">${item.kind === "event" ? "Date to be announced" : "Date not provided"}</span>`;
+    }
+
+    function formatNewsDate(value, long = false) {
       const raw = String(value || "");
       const date = new Date(raw.includes("T") ? raw : `${raw}T12:00:00`);
       if (Number.isNaN(date.getTime())) return "Date to be announced";
-      return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
+      return new Intl.DateTimeFormat("en-US", { ...(long ? { weekday: "long" } : {}), month: long ? "long" : "short", day: "numeric", year: "numeric" }).format(date);
     }
 
     function escapeHtml(value) {
@@ -8609,6 +8678,29 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       return merged;
     }
 
+    function normalizeEvent(item, endpoint) {
+      const record = item?.fields || item?.content || item;
+      const title = plainText(record.title?.rendered || record.title || record.name, "Community event", 160);
+      const image = record.poster || record.image;
+      const sourceUrl = safeContentUrl(record.sourceUrl, endpoint);
+      const offlinePoster = sourceUrl && APP_CONTENT_DEFAULTS.news.find(item => item.sourceUrl === sourceUrl);
+      const body = plainBodyText(record.description || record.body || record.summary, "", 10000);
+      return {
+        kind: "event", title, category: "Event", sourceUrl,
+        date: String(record.eventDate || record.event_date || record.date || "").slice(0, 10),
+        endDate: String(record.endDate || record.end_date || "").slice(0, 10),
+        endTime: plainText(record.endTime || record.end_time, "", 60),
+        time: plainText(record.time || record.startTime || record.start_time, "", 60),
+        location: plainText(record.location || record.venue, "", 240),
+        summary: plainText(record.summary || body, "", 500), body,
+        image: safeContentUrl(image?.url || image, endpoint, { image: true }) || offlinePoster?.image || "",
+        imageAlt: plainText(record.posterAlt || record.imageAlt || image?.alt, `${title} event poster`, 180),
+        imageWidth: positiveNumber(record.posterWidth, record.imageWidth, image?.width, offlinePoster?.imageWidth),
+        imageHeight: positiveNumber(record.posterHeight, record.imageHeight, image?.height, offlinePoster?.imageHeight),
+        registrationUrl: safeContentUrl(record.registrationUrl || record.link || record.url, endpoint)
+      };
+    }
+
     function normalizeCmsPayload(payload, endpoint) {
       if (Array.isArray(payload)) return wordpressPostsToContent(payload, endpoint);
       if (!payload || typeof payload !== "object") throw new Error("CMS payload must be an object or WordPress posts array");
@@ -8624,17 +8716,27 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const donationSource = root.donation || root.donate || acf.donation || {};
       const prayerSource = root.prayerTimes || root.prayer_times || acf.prayer_times || {};
       const normalized = { schemaVersion: Number(root.schemaVersion || root.schema_version || 1) };
+      const isLegacyEvent = item => {
+        const record = item?.fields || item?.content || item;
+        return record?.kind === "event" || record?.type === "event" || (String(item?.id).startsWith("event-") && record?.category === "Event");
+      };
+      const eventSource = root.events || acf.events || (Array.isArray(newsSource) ? newsSource.filter(isLegacyEvent) : []);
+      if (Array.isArray(eventSource) && (eventSource.length || Array.isArray(root.events) || Array.isArray(acf.events))) {
+        normalized.events = eventSource.filter(item => item && isCmsItemVisible(item)).map(item => normalizeEvent(item, endpoint));
+      }
 
       if (Array.isArray(newsSource)) {
-        normalized.news = newsSource.filter(isCmsItemVisible).slice(0, 50).map((item, index) => {
+        normalized.news = newsSource.filter(item => item && isCmsItemVisible(item) && !isLegacyEvent(item)).slice(0, 50).map((item, index) => {
           const record = item?.fields || item?.content || item;
           const media = item?._embedded?.["wp:featuredmedia"]?.[0];
           return {
             id: plainText(item.id || item.slug || index, String(index), 100),
             pinned: Boolean(record.pinned),
+            archived: record.archived === true,
+            sample: record.sample === true,
             title: plainText(record?.title?.rendered || record?.title || record?.name || item.name, "ICM Announcement", 160),
-            eventDate: String(record?.eventDate || record?.event_date || "").slice(0, 10),
-            date: String(record?.issueDate || record?.date || record?.publishedAt || record?.published_at || record?.modified || item.published_at || "").slice(0, 10),
+            issueDate: String(record.issueDate || "").slice(0, 10),
+            date: String(record.issueDate || record.publishedAt || record.published_at || item.published_at || record.date || "").slice(0, 10),
             summary: plainText(record?.summary || record?.excerpt?.rendered || record?.excerpt || record?.description || record?.body || record?.content?.rendered, "", 500),
             body: plainBodyText(record?.body || record?.content?.rendered || record?.content || "", "", 10000),
             category: plainText(record?.category?.title || record?.category?.name || record?.category || record?.type || record?.tag, "Announcement", 40),
@@ -8645,6 +8747,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
             imageFit: ["cover", "contain"].includes(String(record?.imageFit || record?.image_fit || "").toLowerCase()) ? String(record?.imageFit || record?.image_fit).toLowerCase() : "",
             imageFocalX: percentageNumber(record?.imageFocalX, record?.image_focal_x),
             imageFocalY: percentageNumber(record?.imageFocalY, record?.image_focal_y),
+            sourceUrl: safeContentUrl(record.sourceUrl, endpoint),
             url: safeContentUrl(record?.url || record?.link || (item.full_slug ? `/${item.full_slug}` : ""), endpoint)
           };
         }).filter((item) => item.title).filter((item, index, all) => {
@@ -8697,10 +8800,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       appContent.site = mergeDefined(appContent.site, content.site || {});
       appContent.donation = mergeDefined(appContent.donation, content.donation || {});
       appContent.prayerTimes = mergeDefined(appContent.prayerTimes, content.prayerTimes || {});
-      if (Array.isArray(content.news)) {
-        appContent.news = content.news;
-        news = content.news;
-      }
+      if (Array.isArray(content.news)) appContent.news = content.news;
+      if (Array.isArray(content.events)) appContent.events = content.events;
       if (Array.isArray(content.jummah?.shifts)) {
         appContent.jummah = content.jummah;
         jummah = content.jummah.shifts.map((shift, index) => [shiftLabel(shift.shift, index), shift.time, shift.speaker, shift.topic]);
@@ -8748,16 +8849,46 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     async function loadWebsiteCms() {
-      if (!contentEndpointCandidates().length) return;
+      if (window.ICM_APP_CONFIG?.demoMode) return;
+      const endpoints = contentEndpointCandidates();
+      if (!endpoints.length) {
+        if (!window.ICM_APP_CONFIG?.liveCalendar) return;
+        if (Date.now() < nextWebsiteEventsCheck) return;
+        nextWebsiteEventsCheck = Date.now() + 300000;
+        try {
+          const response = await fetchCmsResource(PUBLIC_WEBSITE_CONTENT);
+          const { events } = normalizeCmsPayload(JSON.parse(response.body), PUBLIC_WEBSITE_CONTENT);
+          if (events && JSON.stringify(events) !== JSON.stringify(appContent.events)) {
+            appContent.events = events;
+            renderNews();
+            refreshIcons();
+          }
+        } catch {
+          // Keep the bundled calendar available offline.
+        }
+        return;
+      }
       loadCachedCmsContent();
       let lastError = null;
-      for (const endpoint of contentEndpointCandidates()) {
+      for (const endpoint of endpoints) {
         try {
           const response = await fetchCmsResource(endpoint);
           const isJson = response.contentType.includes("json") || /^[\s]*[\[{]/.test(response.body);
           if (!isJson) throw new Error("CMS endpoint did not return JSON");
           let content = normalizeCmsPayload(JSON.parse(response.body), endpoint);
-          const endpointHost = new URL(endpoint).hostname.replace(/^www\./, "");
+          const cmsUrl = new URL(endpoint);
+          if (cmsUrl.pathname === "/api/mobile-content") {
+            // Older mobile endpoints flatten event metadata into the announcement summary.
+            const calendarEndpoint = new URL("/api/content", cmsUrl).href;
+            try {
+              const calendarResponse = await fetchCmsResource(calendarEndpoint);
+              const calendar = normalizeCmsPayload(JSON.parse(calendarResponse.body), calendarEndpoint);
+              if (calendar.events) content.events = calendar.events;
+            } catch {
+              // Legacy mobile feeds remain usable if the companion route is unavailable.
+            }
+          }
+          const endpointHost = cmsUrl.hostname.replace(/^www\./, "");
           if (endpointHost === "icmnc.org" && !content.jummah?.shifts?.length) {
             try {
               const supplementResponse = await fetchCmsResource(`${DEFAULT_WEBSITE_ORIGIN}/`);
@@ -8782,13 +8913,25 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function openNewsDetail(index) {
-      const item=news[index];if(!item)return;
+      const item = newsFeedItems[index];
+      if (!item) return;
+      const isEvent = item.kind === "event";
+      const eventDate = item.date ? `<time datetime="${escapeHtml(item.date)}">${formatNewsDate(item.date, true)}</time>` : "To be announced";
+      const eventInfo = `<dl class="event-detail-meta">
+        <div><dt>Date</dt><dd>${eventDate}</dd></div>
+        ${item.time ? `<div><dt>Time</dt><dd>${escapeHtml(item.time)}</dd></div>` : ''}
+        ${item.location ? `<div><dt>Location</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}
+      </dl>`;
+      const description = isEvent ? item.body : item.summary;
       document.querySelector('[data-page="News Detail"]').innerHTML=`<article class="w-news-detail">
         <button type="button" class="w-news-detail-back" data-news-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg><span>Back to news</span></button>
-        <div class="w-news-detail-body"><span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span>
-        ${newsDateMarkup(item)}
-        <h2>${escapeHtml(item.title)}</h2>${item.summary?`<div class="w-news-detail-summary"><p>${escapeHtml(item.summary)}</p></div>`:''}</div>
-        ${item.image?`<figure class="w-news-detail-poster"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}"></figure>`:''}
+        <div class="w-news-detail-body${isEvent ? ' event-detail-body' : ''}"><span class="w-news-feature-category">${isEvent ? 'Event details' : escapeHtml(item.category || 'Announcement')}</span>
+        ${isEvent ? '' : newsDateMarkup(item)}
+        <h2>${escapeHtml(item.title)}</h2>
+        ${isEvent ? eventInfo : ''}
+        ${description ? `<div class="w-news-detail-summary"><p>${escapeHtml(description)}</p></div>` : ''}
+        ${isEvent && item.registrationUrl && !eventHasEnded(item, new Date()) ? `<a class="event-detail-register" href="${escapeHtml(item.registrationUrl)}" target="_blank" rel="noopener">Register</a>` : ''}</div>
+        ${item.image ? `<figure class="w-news-detail-poster">${newsPosterMarkup(item)}</figure>` : ''}
         </article>`;
       setPage('News Detail',{direction:1});
     }
@@ -9177,6 +9320,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function setPage(page, { direction = null, animatePage = true } = {}) {
+      const scroller = $(".content");
+      const returningToNews = currentPageName === "News Detail" && page === "News";
+      if (currentPageName === "News" && page === "News Detail") newsDetailReturnTop = scroller.scrollTop;
       const tabs = [...document.querySelectorAll(".tab")];
       const previousTab = primaryTabForPage(currentPageName);
       const activeTab = primaryTabForPage(page);
@@ -9207,7 +9353,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (tabIndicator && activeTabIndex >= 0) {
         if(window.ICMSetGlassTarget)window.ICMSetGlassTarget(activeTabIndex);else tabIndicator.style.transform = `translateX(${activeTabIndex * 100}%)`;
       }
-      $(".content").scrollTop = 0;
+      scroller.scrollTop = returningToNews ? newsDetailReturnTop : 0;
       if (page === "Full Schedule") renderFullSchedule();
       if (page === "Qibla") startQibla();
       refreshIcons();
@@ -9405,7 +9551,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const newsCard = event.target.closest("[data-news-index]");
       if (newsCard) {
         event.preventDefault();
-        openNewsDetail(Number(newsCard.dataset.newsIndex), newsCard);
+        openNewsDetail(Number(newsCard.dataset.newsIndex));
       }
 
       if (event.target.closest("[data-news-back]")) {
@@ -9643,6 +9789,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     tick();
     renderJummah();
     renderFrontJummah();
+    appContent.events = (window.ICM_APP_CONFIG?.demoMode ? [] : appContent.events || []).map(item => normalizeEvent(item, PUBLIC_WEBSITE_CONTENT));
     renderNews();
     renderDonate();
     renderSettings();

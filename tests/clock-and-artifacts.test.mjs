@@ -15,6 +15,19 @@ test('all inline scripts parse, including embedded website content',()=>{
  const source=fs.readFileSync(new URL('../assets/prototype/assets/content/fallback-content.txt',import.meta.url),'utf8');const ctx=vm.createContext({window:{}});vm.runInContext(source,ctx);
  assert.ok(ctx.window.ICM_FALLBACK_CONTENT.news.length>0);assert.ok(ctx.window.ICM_FALLBACK_CONTENT.news.some(n=>n.pinned));assert.ok(ctx.window.ICM_WEBSITE_ABOUT.includes('Our Community'));
  assert.equal(ctx.window.ICM_FALLBACK_CONTENT.donation.url,'https://icmwebsite.vercel.app/donate.html');
+ assert.ok(ctx.window.ICM_FALLBACK_CONTENT.events.every(event => event.date && event.title));
+ assert.ok(new Set(ctx.window.ICM_FALLBACK_CONTENT.events.map(event => event.date)).size > 1);
+});
+test('event archive uses the end time in Morrisville, and keeps undated events out of the archive', () => {
+ const source = html.slice(html.indexOf('    function eventHasEnded('), html.indexOf('    function newsPosterMarkup('));
+ const dateSource = html.slice(html.indexOf('    function dateKey('), html.indexOf('    function monthKey('));
+ const ctx = vm.createContext({});
+ vm.runInContext(helpers + dateSource + source, ctx);
+ assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: '11:00 AM - 1:15 PM' }, new Date('2026-10-07T17:14:59Z'))`, ctx), false);
+ assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: '11:00 AM - 1:15 PM' }, new Date('2026-10-07T17:15:00Z'))`, ctx), true);
+ assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: 'After Maghrib' }, new Date('2026-10-08T03:59:59Z'))`, ctx), false);
+ assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: 'After Maghrib' }, new Date('2026-10-08T04:00:00Z'))`, ctx), true);
+ assert.equal(vm.runInContext(`eventHasEnded({ date: '' }, new Date('2026-10-08T04:00:00Z'))`, ctx), false);
 });
 test('bell modes produce a silent start alert, sounding adhan alert, or no prayer alerts',()=>{
  const a=html.indexOf('    function buildNotificationSchedule('),b=html.indexOf('    async function syncNotificationSchedule(',a);

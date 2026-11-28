@@ -5,6 +5,12 @@ const cms=JSON.parse(fs.readFileSync(path.join(website,'data/cms.json'),'utf8'))
 const mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 function localImage(value){if(!value||/^(https?:|data:)/.test(value))return value;const file=path.resolve(website,value.replace(/^\.\//,''));if(!file.startsWith(website+path.sep)||!fs.existsSync(file))return value;return `data:${mime[path.extname(file)]||'application/octet-stream'};base64,${fs.readFileSync(file).toString('base64')}`;}
 const content={schemaVersion:1,site:{address:'',email:'',newsletterUrl:'',facebook:'',instagram:'',youtube:'',...cms.site,shortName:'ICM',name:'Islamic Center of Morrisville'},donation:{title:'Give securely on the ICM website',description:'Support our community through the official ICM donation page.',buttonLabel:'Donate to ICM',url:'https://icmwebsite.vercel.app/donate.html'},prayerTimes:{ajaxUrl:'https://www.icmnc.org/wp-admin/admin-ajax.php'},news:(cms.news||[]).map(n=>({...n,image:localImage(n.image),date:n.issueDate||n.date})),jummah:{shifts:cms.jummah?.shifts||[]}};
+const bundledPosters = new Set(content.news.filter(item => item.sourceUrl && item.image).map(item => item.sourceUrl));
+content.events = (cms.events || []).map(event => ({
+  ...event,
+  // Shared flyers are already embedded in the news snapshot.
+  poster: bundledPosters.has(event.sourceUrl) ? '' : localImage(event.poster || event.image),
+}));
 // Keep source page structure and CSS, embedding local images so About also works offline.
 let about=fs.readFileSync(path.join(website,'about.html'),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*rel="stylesheet"[^>]*>/gi,'');
 about=about.replace(/src="([^"#]+)"/g,(all,url)=>`src="${localImage(url)}"`).replace(/\s+srcset="[^"]*"/g,'').replace(/data-load-state="pending"/g,'data-load-state="loaded"');
