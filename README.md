@@ -74,3 +74,7 @@ Run `node --test tests/*.test.mjs`, `npx tsc --noEmit`, and
 `npx expo export --platform ios` to verify logic, types, and native bundling.
 Initial loading and monthly requests have skeletons; loaded static content is immediate.
 Motion respects reduced-motion preferences on the app and website.
+
+## Demo recording
+
+Set `EXPO_PUBLIC_DEMO_MODE=1` in `.env.local` and restart Expo. This loads eight official ICM announcement posters and the four published Jumuah shifts, captured from https://www.icmnc.org/ on November 27, 2026. The app marks the capture date, skips CMS refreshes, and does not schedule demo reminders. Normal content returns when the flag is `0`. Photo credits are in `docs/demo-photo-credits.txt`.

@@ -20,6 +20,9 @@ const lucideUrl = assetUrl(require('@/assets/prototype/lucide.txt'));
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const fallbackTimetableUrl = assetUrl(require('@/assets/prototype/assets/content/fallback-timetable.txt'));
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const demoContentUrl = assetUrl(require('@/assets/prototype/assets/content/demo-content.txt'));
+// Metro needs a static require for the bundled content asset.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const fallbackContentUrl = assetUrl(require('@/assets/prototype/assets/content/fallback-content.txt'));
 const kaabaUrl = assetUrl(require('@/assets/prototype/assets/kaaba-compass-centered.png'));
 const ramadanUrl = assetUrl(require('@/assets/prototype/assets/news/ramadan.png'));
@@ -78,7 +81,7 @@ type ContentFetchResult = {
 
 declare global {
   interface Window {
-    ICM_APP_CONFIG?: { cmsEndpoint?: string; allowInsecureLocal?: boolean };
+    ICM_APP_CONFIG?: { cmsEndpoint?: string; allowInsecureLocal?: boolean; demoMode?: boolean };
     icmNativeQibla?: {
       start: () => Promise<QiblaReading>;
       read: () => Promise<QiblaReading>;
@@ -165,15 +168,17 @@ export default function IcmPrototype({
       status: getNotificationStatus,
     };
     window.icmNativeContent = { fetch: fetchContent };
-    window.ICM_APP_CONFIG = { cmsEndpoint, allowInsecureLocal };
+    const demoMode = process.env.EXPO_PUBLIC_DEMO_MODE === '1';
+    window.ICM_APP_CONFIG = { cmsEndpoint, allowInsecureLocal, demoMode };
 
     Promise.all([
       fetchText(prototypeUrl),
       fetchText(lucideUrl),
       fetchText(fallbackTimetableUrl),
       fetchText(fallbackContentUrl),
+      fetchText(demoContentUrl),
     ])
-      .then(([html, lucideSource, fallbackTimetableSource, fallbackContentSource]) => {
+      .then(([html, lucideSource, fallbackTimetableSource, fallbackContentSource, demoContentSource]) => {
         if (cancelled) return;
         document.open();
         document.write(injectNativeShell(html, {
@@ -181,7 +186,7 @@ export default function IcmPrototype({
           right: safeAreaRight,
           bottom: safeAreaBottom,
           left: safeAreaLeft,
-        }, lucideSource, fallbackTimetableSource, fallbackContentSource));
+        }, lucideSource, fallbackTimetableSource, fallbackContentSource + (demoMode ? "\n" + demoContentSource : "")));
         document.close();
       })
       .catch((reason: unknown) => {

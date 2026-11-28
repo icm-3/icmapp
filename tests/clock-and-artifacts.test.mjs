@@ -44,3 +44,32 @@ test('unchanged Jumuah content keeps existing cards; changed content and bell st
  ctx.jummah[0][3]='Updated topic';vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,2);
  ctx.notificationPreferences.selectedJummahShifts.push('1st Shift');vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,3);
 });
+
+
+test('official demo snapshot has sourced posters and one pinned Friday announcement',()=>{
+ const ctx=vm.createContext({window:{ICM_FALLBACK_CONTENT:{site:{name:'ICM'}}}});
+ vm.runInContext(fs.readFileSync(new URL('../assets/prototype/assets/content/demo-content.txt',import.meta.url),'utf8'),ctx);
+ const content=ctx.window.ICM_FALLBACK_CONTENT;
+ assert.equal(content.news.length,8);
+ assert.equal(content.news.filter(item=>item.pinned).length,1);
+ assert.equal(content.news.find(item=>item.pinned).title,'Friday Announcements');
+ assert.ok(content.news.every(item=>item.summary&&item.body&&/^data:image\//.test(item.image)));
+ assert.equal(content.jummah.shifts.length,4);
+ assert.ok(content.jummah.shifts.every(item=>item.time&&item.speaker&&item.topic));
+ assert.equal(content.site.name,'ICM');
+ assert.ok(content.news.every(item=>item.sourceUrl.startsWith('https://www.icmnc.org/')));
+ assert.equal(content.jummah.shifts[0].time,'12:00 PM');
+ assert.equal(content.jummah.shifts[3].speaker,'Abid Ansari');
+});
+
+
+test('Reduce Motion restores its preference, respects system motion, and settles active animations',()=>{
+ const start=html.indexOf('    let reduceMotionEnabled = false;');
+ const end=html.indexOf('    const DEFAULT_WEBSITE_ORIGIN',start);
+ let finished=0;const system={matches:false,addEventListener:()=>{}};
+ const ctx=vm.createContext({phone:{dataset:{}},localStorage:{getItem:()=> 'true'},window:{matchMedia:()=>system},document:{getAnimations:()=>[{finish:()=>finished++,cancel:()=>{}}]}});
+ vm.runInContext(html.slice(start,end),ctx);
+ assert.equal(vm.runInContext('prefersReducedMotion()',ctx),true);assert.equal(ctx.phone.dataset.reduceMotion,'true');assert.equal(finished,1);
+ vm.runInContext('reduceMotionEnabled=false;applyMotionPreference()',ctx);assert.equal(ctx.phone.dataset.reduceMotion,'false');
+ system.matches=true;vm.runInContext('applyMotionPreference()',ctx);assert.equal(ctx.phone.dataset.reduceMotion,'true');
+});
