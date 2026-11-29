@@ -4,12 +4,33 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 const html=fs.readFileSync(new URL('../assets/prototype/icm-mobile-app.html',import.meta.url),'utf8');
-const helpers=html.slice(html.indexOf('    function icmDate('),html.indexOf('    parseTime=easternInstant;'));
+const helpers=html.slice(html.indexOf('    function icmDate('),html.indexOf('    function currentPrayerState('));
 test('Eastern prayer instants stay the same in every phone timezone and across DST',()=>{
  const script=helpers+`;console.log(JSON.stringify(['2026-10-07','2026-11-01','2026-03-08'].map(key=>{const d=new Date(key+'T12:00:00');return easternInstant('5:30 AM',d).toISOString()})));`;
  for(const TZ of ['America/New_York','UTC','Asia/Tokyo','Pacific/Honolulu'])assert.deepEqual(JSON.parse(execFileSync(process.execPath,['-e',script],{env:{...process.env,TZ},encoding:'utf8'})),['2026-10-07T09:30:00.000Z','2026-11-01T10:30:00.000Z','2026-03-08T09:30:00.000Z']);
 });
 test('Eastern date remains the previous day near UTC midnight',()=>{const ctx=vm.createContext({});vm.runInContext(helpers+`;result=icmDate(new Date('2026-10-08T01:00:00Z')).getDate()`,ctx);assert.equal(ctx.result,7);});
+test('the clock enters the Sunrise period at the timetable minute and counts down to Dhuhr',()=>{
+ const clock=html.slice(html.indexOf('    function currentPrayerState('),html.indexOf('    // Only observe actual content'));
+ const duration=html.slice(html.indexOf('    function formatDuration('),html.indexOf('    function normalizeDegrees('));
+ const ctx=vm.createContext({
+  timetableRecordForDate:()=>[
+   ['Fajr','5:35 AM','fajr'],['Sunrise','7:04 AM','sunrise'],['Dhuhr','12:04 PM','dhuhr'],['Asr','3:24 PM','asr'],
+  ],
+  scheduleToPrayers:row=>row,
+ });
+ vm.runInContext(helpers+clock+duration,ctx);
+ for(const [instant, current, next, remaining] of [
+  ['2026-11-28T12:03:59.500Z','Fajr','Sunrise','00:00:01'],
+  ['2026-11-28T12:04:00.000Z','Sunrise','Dhuhr','05:00:00'],
+  ['2026-11-28T17:04:00.000Z','Dhuhr','Asr','03:20:00'],
+ ]) {
+  const state=vm.runInContext(`currentPrayerState(new Date(${JSON.stringify(instant)}))`,ctx);
+  assert.equal(state.previous.name,current);
+  assert.equal(state.next.name,next);
+  assert.equal(vm.runInContext(`formatDuration(${state.next.date-state.now})`,ctx),remaining);
+ }
+});
 test('all inline scripts parse, including embedded website content',()=>{
  for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
  const source=fs.readFileSync(new URL('../assets/prototype/assets/content/fallback-content.txt',import.meta.url),'utf8');const ctx=vm.createContext({window:{}});vm.runInContext(source,ctx);
