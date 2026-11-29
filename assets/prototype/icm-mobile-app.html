@@ -2751,7 +2751,7 @@
     .settings-page.active { display: grid; }
 
     .settings-hero {
-      padding: 4px 4px 0;
+      padding: 4px 4px 8px;
       display: grid;
       gap: 5px;
     }
@@ -2770,7 +2770,7 @@
       color: var(--text);
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 40px;
-      line-height: .95;
+      line-height: 1.12;
       letter-spacing: -.04em;
     }
 
@@ -6775,7 +6775,19 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 .phone[data-theme] .w-news-feature{border-left:3px solid #00543d!important;overflow:hidden;isolation:isolate}
 .phone[data-theme] .w-news-feature>.w-news-pinned{top:0!important;left:0!important;margin:0!important;padding:5px 9px!important;border-radius:0 0 6px 0!important;transform:none!important;box-shadow:none!important;z-index:2!important}
 .phone[data-theme] .w-news-feature>.w-news-pinned::before,.phone[data-theme] .w-news-feature>.w-news-pinned::after{display:none!important}
-.phone[data-theme] .w-news-feature .w-news-feature-category,.phone[data-theme] .w-news-detail-body .w-news-feature-category{font-size:10px!important;line-height:12px!important;min-height:18px!important;padding:3px 6px!important}
+.phone[data-theme] :is(.w-news-feature,.w-news-detail-body) .w-news-feature-category {
+  display: inline-block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 2px 6px 1px !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  text-align: center;
+}
+.phone[data-theme] .w-news-feature :is(time,.w-news-undated) {
+  font-size: clamp(10px, 3.2cqw, 11.5px) !important;
+  letter-spacing: .035em !important;
+}
 .phone[data-theme] .w-news-feature>.w-news-feature-category{position:absolute!important;top:9px!important;right:12px!important;left:auto!important;transform:none!important;width:max-content!important}
 .phone[data-theme] .w-news-detail-back{gap:3px!important;background:#fff!important;color:#00543d!important;box-shadow:none!important}
 .phone[data-theme] .w-news-detail-back::before{content:'‹'!important;font-size:21px!important;transform:none!important}
@@ -7063,6 +7075,17 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   min-width: var(--voice-control-size) !important;
 }
 .phone .adhan-choice-row .settings-preview svg { width: 17px; height: 17px; }
+.phone[data-theme] .adhan-choice-row .settings-select {
+  appearance: none;
+  padding-inline-end: 29px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2300543d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-size: 12px;
+  background-repeat: no-repeat;
+}
+.phone[data-theme="dark"] .adhan-choice-row .settings-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8d3bb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
 .phone .front-shift-head :is(.front-shift-badge, .front-shift-time) { font-size: 14px !important; line-height: 1.2; }
 .phone .front-jummah-title::after {
   inset: auto 0 0 auto;
@@ -7136,6 +7159,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   margin: 0 !important;
 }
 .phone[data-theme] .w-news-detail-body .w-news-detail-meta > time { padding: 0 !important; }
+.phone .w-news-detail-meta[data-pinned] { flex-direction: column; align-items: flex-start; gap: 4px; }
 .phone .w-news-detail-poster img { height: auto !important; object-fit: contain !important; }
 
 .phone .content:has(> .donate-page.active) {
@@ -7361,17 +7385,15 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell span { grid-template-columns: auto minmax(0, 1fr) !important; gap: 3px; padding: 4px; }
   .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell b { width: auto !important; min-width: 0 !important; font-size: var(--compact-label); transform: none !important; }
   .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell strong { font-size: var(--compact-copy); text-align: right; }
-  .phone[data-theme] .mobile-schedule-site .website-prayer-table .single-time strong { justify-content: flex-end; min-height: 36px; }
-  .phone[data-theme] .mobile-schedule-site .website-prayer-table .month-loading-day .single-time strong { background-position: right center !important; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .single-time strong { justify-content: flex-start; min-height: 36px; }
   .phone[data-theme] .mobile-schedule-site .prayer-date-controls :is(select,button) { height: var(--compact-control) !important; min-height: var(--compact-control) !important; font-size: var(--compact-copy); }
   .phone[data-theme] .mobile-schedule-site .section-heading h2 { font-size: clamp(25px, 9cqw, 32px); }
 
   .phone .news-page-head h2 { font-size: clamp(29px, 10cqw, 35px) !important; }
   .phone .news-newsletter { font-size: var(--compact-copy); }
-  .phone[data-theme] .w-news-feature .w-news-feature-category,
-  .phone[data-theme] .w-news-detail-body .w-news-feature-category { font-size: clamp(8px, 2.7cqw, 9.5px) !important; line-height: 1.15 !important; height: auto !important; min-height: 15px !important; padding: 2px 5px !important; }
-  .phone[data-theme] .w-news-feature > .w-news-feature-category { max-width: calc(100% - 96px) !important; white-space: normal; text-align: right; }
-  .phone[data-theme] .w-news-detail-body .w-news-detail-meta > .w-news-feature-category { margin-inline-start: auto !important; white-space: normal; }
+  .phone[data-theme] :is(.w-news-feature,.w-news-detail-body) .w-news-feature-category { font-size: clamp(8px, 2.7cqw, 9.5px) !important; padding-inline: 5px !important; white-space: normal; }
+  .phone[data-theme] .w-news-feature > .w-news-feature-category { max-width: calc(100% - 96px) !important; }
+  .phone[data-theme] .w-news-detail-body .w-news-detail-meta:not([data-pinned]) > .w-news-feature-category { margin-inline-start: auto !important; }
   .phone[data-theme] .w-news-detail-meta time { font-size: clamp(10px, 3.4cqw, 12px) !important; }
   .phone[data-theme] .w-news-feature h2 { font-size: clamp(14px, 4.7cqw, 17px) !important; }
   .phone[data-theme] .w-news-feature p { font-size: var(--compact-copy) !important; }
@@ -7389,7 +7411,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   .phone .settings-list .minute-input input { width: 47px; min-height: var(--compact-control); font-size: 16px; }
   .phone .settings-list .notification-status { font-size: var(--compact-copy); padding-inline: var(--compact-inset); }
   .phone .settings-list .theme-slider-option { font-size: var(--compact-copy); }
-  .phone :is(.subpage-back,.w-news-detail-back,.schedule-back-top) { font-size: var(--compact-copy) !important; }
+  .phone :is(.subpage-back,.w-news-detail-back) { font-size: var(--compact-copy) !important; }
+  .phone .schedule-back-top:not([hidden]) { min-height: 32px; padding-inline: 8px; border-radius: 8px; gap: 4px; font-size: 10.5px; }
+  .phone .schedule-back-top svg { width: 12px; height: 12px; }
   .phone .settings-hero h2 { font-size: clamp(29px, 10cqw, 35px); }
   .phone .donate-message h2 { font-size: clamp(24px, 8.5cqw, 29px); }
   .phone .donate-message .website-button { min-height: 44px; font-size: clamp(12px, 4.2cqw, 15px); }
@@ -9032,7 +9056,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const item=news[index];if(!item)return;
       document.querySelector('[data-page="News Detail"]').innerHTML=`<article class="w-news-detail">
         <button type="button" class="w-news-detail-back" data-news-back><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg><span>Back to news</span></button>
-        <div class="w-news-detail-body"><div class="w-news-detail-meta">${newsDateMarkup(item)}<span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span></div>
+        <div class="w-news-detail-body"><div class="w-news-detail-meta"${item.pinned ? ' data-pinned' : ''}>${newsDateMarkup(item)}<span class="w-news-feature-category">${escapeHtml(item.category||'Announcement')}</span></div>
         <h2>${escapeHtml(item.title)}</h2>${(item.body || item.summary)?`<div class="w-news-detail-summary"><p>${escapeHtml(item.body || item.summary)}</p></div>`:''}</div>
         ${item.image?`<figure class="w-news-detail-poster"><img data-news-image src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}"></figure>`:''}
         </article>`;
@@ -9917,11 +9941,14 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           }
           html[data-theme=dark] :is(.eyebrow,#imam .imam-bio-panel h3) { color:#a8d3bb!important; }
         </style>` : "";
+        const aboutLayout = `<style>@media (max-width: 430px) {
+          #imam > .section-heading > h2 { font-size: clamp(25px, 8.1vw, 34px) !important; line-height: 1.12 !important; white-space: nowrap; }
+        }</style>`;
         const aboutPage = window.ICM_WEBSITE_ABOUT || '<p>About content is unavailable.</p>';
         panel.querySelector('[data-close-about]').onclick=()=>{phone.querySelector('.screen').inert=false;panel.remove();document.querySelector('[data-open-about]').focus();};
         const frame = panel.querySelector('iframe');
         frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;bindSwipeBack(doc);const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;obs.unobserve(target);if(!prefersReducedMotion())target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});}));doc.querySelectorAll('h1,h2,h3,p,.imam-photo,.map-panel').forEach(el=>obs.observe(el));}catch{}});
-        frame.srcdoc = aboutPage.replace('<html',`<html data-theme="${phone.dataset.theme}"`).replace('</head>',`${aboutTheme}</head>`);
+        frame.srcdoc = aboutPage.replace('<html',`<html data-theme="${phone.dataset.theme}"`).replace('</head>',`${aboutTheme}${aboutLayout}</head>`);
       }
     });
     try { phone.dataset.theme=localStorage.getItem("icm-theme")==="dark"?"dark":"light"; } catch {}
