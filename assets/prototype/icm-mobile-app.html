@@ -7013,6 +7013,43 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 .phone[data-theme=dark] .w-news-schedule{color:#dfbf82}
 /* Shared app surfaces and accessible controls. */
 .phone :is(button, a) { touch-action: manipulation; }
+.phone #dayProgress {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--day-progress, 0));
+  transition: transform 1s linear !important;
+}
+.phone[data-prayer-motion-preview] #dayProgress { transition-duration: 100ms !important; }
+.phone #dayProgress.is-resetting { transition: none !important; }
+.phone .prayer-list > .prayer-highlight:not([hidden]) {
+  display: block !important;
+  inset-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--selected);
+  box-shadow: inset 3px 0 0 var(--adhan-ink);
+  transition: transform 360ms cubic-bezier(.22,1,.36,1), height 180ms ease-out;
+}
+.phone[data-theme] .prayer-list:has(> .prayer-highlight:not([hidden])) .prayer-row.selected {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone #dayProgress, .phone .prayer-list > .prayer-highlight:not([hidden]) { transition: none !important; }
+}
+.phone[data-reduce-motion="true"] #dayProgress,
+.phone[data-reduce-motion="true"] .prayer-list > .prayer-highlight:not([hidden]) { transition: none !important; }
+.phone .prayer-motion-tools:not([hidden]) { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: 12px; }
+.phone .prayer-motion-tools strong { margin-inline-end: auto; color: var(--adhan-ink); }
+.phone .prayer-motion-tools button {
+  min-height: 31px;
+  padding-inline: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
 .phone .prayer-row .notification-pick[data-alert-mode="off"] {
   opacity: 1;
   background: var(--surface);
@@ -7175,22 +7212,55 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 }
 .phone .w-news-detail-poster img { height: auto !important; object-fit: contain !important; }
 
-.phone[data-theme="light"] .content:has(> .donate-page.active) { background-color: #fff; }
-.phone .donate-page { position: relative; isolation: isolate; }
+.phone .content:has(> .donate-page.active) {
+  --donate-paper: var(--bg);
+  overflow: hidden;
+  padding-block: 0;
+  background-color: var(--donate-paper);
+}
+.phone[data-theme="light"] .content:has(> .donate-page.active) { --donate-paper: #fff; }
+.phone .donate-page {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-height: 0;
+  padding: calc(12px + var(--safe-top)) 0 calc(65px + var(--safe-bottom));
+  background-color: var(--donate-paper);
+}
 .phone .donate-page::before {
   position: absolute;
   z-index: -1;
-  right: -16px;
-  bottom: -56px;
+  right: calc(-16px - var(--safe-right));
+  bottom: 0;
   width: min(67%, 295px);
-  aspect-ratio: 1;
+  aspect-ratio: 286 / 330;
   content: "";
-  mask: url("assets/donate-rosette.webp") right bottom / contain no-repeat;
-  background: linear-gradient(145deg, transparent 15%, #a4773e 80%);
-  opacity: .16;
+  background: url("assets/donate-rosette.webp") right bottom / contain no-repeat;
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 20%, transparent 100%);
+  mix-blend-mode: multiply;
+  opacity: .60;
   pointer-events: none;
 }
-.phone[data-theme="dark"] .donate-page::before { background: linear-gradient(145deg, transparent 15%, #a8d3bb 80%); opacity: .13; }
+.phone[data-theme="dark"] .donate-page::before { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .65; }
+@media (max-height: 550px) {
+  .phone .donate-message { gap: 10px; padding-block: 8px; }
+  .phone .donate-message h2 { font-size: 27px; }
+  .phone .donate-message .icon-disc { width: 48px; height: 48px; }
+}
+@media (max-height: 450px) and (min-width: 360px) {
+  .phone .donate-page { padding-bottom: calc(78px + var(--safe-bottom)); }
+  .phone .donate-message {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "icon quote" "title quote" "button quote";
+    align-items: center;
+    padding-inline: 8px;
+    column-gap: 15px;
+  }
+  .phone .donate-message .icon-disc { grid-area: icon; width: 40px; height: 40px; }
+  .phone .donate-message h2 { grid-area: title; font-size: 24px; }
+  .phone .donate-message .website-button { grid-area: button; min-height: 42px; margin-top: 0; }
+  .phone .donate-message .donate-verse { grid-area: quote; margin: 0; }
+}
 .phone .donate-verse {
   max-width: 27ch;
   margin: 8px auto 0;
@@ -7304,6 +7374,11 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     <div class="screen">
       <section class="content">
         <div class="page active" data-page="Prayer">
+          <div class="prayer-motion-tools" id="prayerMotionTools" hidden>
+            <strong>Prayer transition preview</strong>
+            <button type="button" data-preview-prayer-motion>Replay</button>
+            <button type="button" data-stop-prayer-motion>Done</button>
+          </div>
           <article class="card next-card">
             <div class="next-copy">
               <div class="next-topline">
@@ -7445,7 +7520,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
             <h2 id="donateTitle">Give securely on the ICM website</h2>
             <a class="website-button" id="donateButton" href="https://www.icmnc.org/donate/" target="_blank" rel="noopener">Open Donate Page</a>
             <blockquote class="donate-verse">“And whatever you spend of good—it will be fully repaid to you.”
-              <cite><a href="https://legacy.quran.com/2/272" target="_blank" rel="noopener">— Qur’an 2:272</a></cite>
+              <cite><a href="https://legacy.quran.com/2/272" target="_blank" rel="noopener">Qur’an 2:272</a></cite>
             </blockquote>
 
           </article>
@@ -7504,10 +7579,19 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     const dayCache = new Map();
     const APP_CONTENT_DEFAULTS = window.ICM_FALLBACK_CONTENT;
     let appContent = JSON.parse(JSON.stringify(APP_CONTENT_DEFAULTS));
+    const previewAvailable = Boolean(window.ICM_APP_CONFIG?.allowInsecureLocal || window.ICM_APP_CONFIG?.demoMode);
+    if (previewAvailable) {
+      // Use one copy without a date so the preview covers this layout state.
+      const undatedExample = appContent.news.find(item => item.sourceUrl?.endsWith('/ICMSistersSewingClass.jpeg'));
+      if (undatedExample) undatedExample.date = "";
+    }
     let prayers = [];
     let jummah = appContent.jummah.shifts.map((shift, index) => [shiftLabel(shift.shift, index), shift.time, shift.speaker, shift.topic]);
     let news = appContent.news;
     let renderedPrayerName = "";
+    let prayerMotionPreview = null;
+    let prayerPreviewTimer = 0;
+    let previousProgress = null;
     let prayerListAnimationTimer = 0;
     let lastCurrentPrayerVisualName = "";
     let currentPrayerMotionTimer = 0;
@@ -8251,6 +8335,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       window.clearTimeout(prayerListAnimationTimer);
       prayerList.classList.remove("animate-rows");
       prayerList.innerHTML = `
+        <div class="prayer-highlight" aria-hidden="true" hidden></div>
         <div class="prayer-list-header" aria-hidden="true">
           <span class="prayer-column-heading">Prayer</span>
           <span class="adhan-column-heading">Adhan</span>
@@ -8293,7 +8378,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function tick() {
-      const state = currentPrayerState();
+      const state = prayerMotionPreview ? previewPrayerState() : currentPrayerState();
       if (!state.previous || !state.next) return;
       const next = state.next;
       const current = state.previous;
@@ -8314,18 +8399,57 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         currentPrayerFloatIcon.innerHTML = prayerIcon(currentIcon);
       }
       $("#nextCountdownLabel").textContent = `${next.name} is in`;
-      renderCountdown(formatDuration(next.date - state.now));
+      renderCountdown(formatDuration(next.date - state.now + (prayerMotionPreview ? 999 : 0)));
       const span = Math.max(1, next.date - state.previous.date);
       const elapsed = state.now - state.previous.date;
-      $("#dayProgress").parentElement.setAttribute("aria-label", `${Math.round((elapsed / span) * 100)}% of current prayer interval elapsed`);
-      $("#dayProgress").style.width = `${Math.max(0, Math.min(100, (elapsed / span) * 100))}%`;
+      const progress = Math.max(0, Math.min(1, elapsed / span));
+      const line = $("#dayProgress");
+      line.parentElement.setAttribute("aria-label", `${Math.round(progress * 100)}% of current prayer interval elapsed`);
+      if (currentPrayerChanged || previousProgress === null || progress < previousProgress) {
+        line.classList.add("is-resetting");
+        requestAnimationFrame(() => requestAnimationFrame(() => line.classList.remove("is-resetting")));
+      }
+      line.style.setProperty("--day-progress", String(progress));
+      previousProgress = progress;
       if (renderedPrayerName !== current.name) {
         document.querySelectorAll(".prayer-row").forEach(row=>row.classList.toggle("selected", row.querySelector(".prayer-name")?.textContent === current.name));
         renderedPrayerName = current.name;
+        updatePrayerHighlight();
       }
       if (currentPrayerChanged) animateCurrentPrayerChange();
-      updatePrayerHighlight();
       lastCurrentPrayerVisualName = current.name;
+    }
+
+    function previewPrayerState() {
+      const { startedAt, prayers: [maghrib, isha, fajr] } = prayerMotionPreview;
+      const elapsed = (performance.now() - startedAt) % 9000;
+      const now = startedAt + elapsed;
+      const transition = startedAt + 5000;
+      return elapsed < 5000
+        ? { now, previous: { ...maghrib, date: startedAt - 5000 }, next: { ...isha, date: transition } }
+        : { now, previous: { ...isha, date: transition }, next: { ...fajr, date: transition + 10000 } };
+    }
+
+    function startPrayerMotionPreview() {
+      if (!previewAvailable) return;
+      const previewPrayers = ["Maghrib", "Isha", "Fajr"].map(name => prayers.find(prayer => prayer[0] === name));
+      if (previewPrayers.some(prayer => !prayer)) return;
+      clearInterval(prayerPreviewTimer);
+      prayerMotionPreview = { startedAt: performance.now(), prayers: previewPrayers.map(([name, time, icon]) => ({ name, time, icon })) };
+      phone.dataset.prayerMotionPreview = "true";
+      $("#prayerMotionTools").hidden = false;
+      if (currentPageName !== "Prayer") setPage("Prayer", { direction: -1 });
+      tick();
+      prayerPreviewTimer = setInterval(tick, 100);
+    }
+
+    function stopPrayerMotionPreview() {
+      if (!prayerMotionPreview) return;
+      clearInterval(prayerPreviewTimer);
+      prayerMotionPreview = null;
+      delete phone.dataset.prayerMotionPreview;
+      $("#prayerMotionTools").hidden = true;
+      tick();
     }
 
     function renderJummah() {
@@ -8425,7 +8549,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (newsletterUrl) subscribe.href = newsletterUrl;
       else subscribe.removeAttribute("href");
       const announcements = news.map((item, sourceIndex) => ({ item, sourceIndex }))
-        .filter(({ item }) => !item.sample && !String(item.id).startsWith("event-"));
+        .filter(({ item }) => !item.sample && !String(item.id).startsWith("event-"))
+        .sort((a, b) => Number(!!b.item.pinned) - Number(!!a.item.pinned) || String(b.item.date || '').localeCompare(String(a.item.date || '')));
       if (!announcements.length) {
         feed.innerHTML = `
           <div class="news-empty" role="status">
@@ -8436,7 +8561,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         refreshIcons();
         return;
       }
-      feed.innerHTML = announcements.sort((a,b)=>Number(!!b.item.pinned)-Number(!!a.item.pinned)||String(b.item.date||'').localeCompare(String(a.item.date||''))).map(({item,sourceIndex})=>`
+      const isFridayBulletin = ({ item }) => /^Friday Announcements\b/i.test(item.title);
+      const latestBulletin = announcements.find(isFridayBulletin);
+      feed.innerHTML = announcements.filter(entry => !isFridayBulletin(entry) || entry === latestBulletin).map(({item,sourceIndex})=>`
         <a class="w-news-feature ${item.imageWidth && item.imageHeight ? (item.imageHeight / item.imageWidth > 1.08 ? "w-news-feature--portrait" : "w-news-feature--wide") : ""} ${item.title.length<=42?'w-news-feature--compact':''}" href="#news-${sourceIndex}" data-news-index="${sourceIndex}" aria-label="Read ${escapeHtml(item.title)}">
           ${item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt||item.title)}" loading="lazy" decoding="async">`:''}
           ${item.pinned?'<span class="w-news-pinned"><i data-lucide="pin"></i><span>PINNED</span></span>':''}
@@ -9003,7 +9130,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         notificationSyncState = {
           state: result.granted ? "success" : "error",
           message: result.granted
-            ? `${bellCount} ${bellCount === 1 ? "bell" : "bells"} on · ${result.scheduledCount} upcoming ${result.scheduledCount === 1 ? "alert" : "alerts"}`
+            ? `${bellCount} ${bellCount === 1 ? "reminder" : "reminders"} on`
             : result.message
         };
         // Permission and scheduling errors remain visible in Settings without replacing the bell confirmation.
@@ -9219,6 +9346,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
               <span class="settings-control-copy"><strong>Reduce Motion</strong><small>Limit animations and scrolling effects</small></span>
               <button class="settings-switch" type="button" role="switch" aria-label="Reduce Motion" aria-checked="${reduceMotionEnabled}" data-reduce-motion-toggle></button>
             </div>
+            ${previewAvailable ? `<button type="button" class="settings-row" data-preview-prayer-motion><span class="settings-copy"><strong>Preview prayer transition</strong><small>Replay the progress line and prayer highlight</small></span><i data-lucide="play"></i></button>` : ''}
           </div>
         </section>`;
       $("#settingsFooter").innerHTML = `<nav class="settings-socials" aria-label="ICM online">${[['Facebook','facebook','https://www.facebook.com/ICMMASJID/'],['Instagram','instagram','https://www.instagram.com/icmmasjid/'],['YouTube','youtube','https://www.youtube.com/@islamiccenterofmorrisville1071'],['ICM website','globe','https://icmwebsite.vercel.app/']].map(([name,icon,url])=>`<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${window.ICM_SOCIAL_ICONS?.[icon]?`<img src="${window.ICM_SOCIAL_ICONS[icon]}" alt="" aria-hidden="true">`:`<i data-lucide="${icon}"></i>`}</a>`).join('')}</nav><span>Islamic Center of Morrisville</span>`;
@@ -9257,6 +9385,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function setPage(page, { direction = null, animatePage = true } = {}) {
+      if (page !== "Prayer") stopPrayerMotionPreview();
       const tabs = [...document.querySelectorAll(".tab")];
       const previousTab = primaryTabForPage(currentPageName);
       const activeTab = primaryTabForPage(page);
@@ -9324,6 +9453,14 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (event.key === "Escape" && !$("#prayerDatePicker").hidden) setPrayerDatePicker(false, true);
     });
     document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-preview-prayer-motion]")) {
+        startPrayerMotionPreview();
+        return;
+      }
+      if (event.target.closest("[data-stop-prayer-motion]")) {
+        stopPrayerMotionPreview();
+        return;
+      }
       if(event.target.closest('[data-schedule-back]')){setPage(scheduleReturnPage,{direction:-1});return;}
       if(event.target.closest('[data-open-full-schedule]'))scheduleReturnPage=currentPageName;
       const tab = event.target.closest("[data-tab]");
@@ -9544,7 +9681,18 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       }
     });
 
-    function updatePrayerHighlight() { document.querySelector('.prayer-highlight')?.remove(); }
+    function updatePrayerHighlight() {
+      const highlight = $("#prayerList > .prayer-highlight");
+      const row = $("#prayerList > .prayer-row.selected");
+      if (!highlight) return;
+      if (!row?.offsetHeight) {
+        highlight.hidden = true;
+        return;
+      }
+      highlight.style.transform = `translateY(${row.offsetTop}px)`;
+      highlight.style.height = `${row.offsetHeight}px`;
+      highlight.hidden = false;
+    }
     window.addEventListener('resize',updatePrayerHighlight);
     function jummahReminderEnabled(label) {
       return notificationPreferences.enabled && notificationPreferences.jummahEnabled && notificationPreferences.selectedJummahShifts.includes(label);
