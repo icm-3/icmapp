@@ -6839,13 +6839,18 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     font-size: 14px;
   }
 }
-@container icm-phone (max-width: 340px) {
-  .phone .mobile-schedule-site .website-prayer-table tr { grid-template-columns: 1fr; }
-}
-
-
-/* Keep the newsletter link attached to the heading rather than a separate row. */
 .phone .news-page-head { padding-bottom: 12px !important; margin-bottom: 20px; }
+.news-newsletter {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 40px;
+  margin-top: 5px;
+  color: var(--adhan-ink);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.news-newsletter svg { width: 13px; height: 13px; flex: none; }
 
 /* Warm gold details give dark news articles a clearer hierarchy. */
 .phone[data-theme=dark] .w-news-detail {
@@ -7297,6 +7302,106 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   background-size: 5ch .54em !important;
   background-position: right center !important;
 }
+
+.phone #prayerList :is(.time,.adhan-column-heading,.iqamah-column-heading) {
+  justify-self: stretch !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+.phone #prayerList .iqamah-time.unavailable { width: auto !important; text-align: center !important; }
+.phone .settings-preview.is-loading svg { animation: preview-spin .8s linear infinite; }
+
+@container icm-phone (max-width: 360px) {
+  .phone .page {
+    --compact-inset: clamp(10px, 3.6cqw, 13px);
+    --compact-copy: clamp(11px, 3.65cqw, 13px);
+    --compact-label: clamp(9px, 3.05cqw, 11px);
+    --compact-control: clamp(38px, 12.5cqw, 44px);
+  }
+  .phone .next-card .caption { font-size: var(--compact-label) !important; }
+  .phone .next-card .hero-name { font-size: clamp(23px, 8cqw, 29px) !important; }
+  .phone .next-card .hero-time { font-size: clamp(28px, 9.5cqw, 34px) !important; }
+  .phone .next-card .countdown { font-size: var(--compact-copy); }
+  .phone .next-card .schedule-link { font-size: var(--compact-copy) !important; }
+  .phone .schedule-nav { grid-template-columns: 33px minmax(0, 1fr) 33px; padding: 5px 8px; }
+  .phone .schedule-nav > [data-day-nav] { width: 33px; height: 34px; }
+  .phone .schedule-nav > .schedule-date { height: 36px; grid-template-rows: auto auto; align-content: center; gap: 3px; }
+  .phone .schedule-date #scheduleDateLabel { font-size: clamp(11px, 4cqw, 14px); line-height: 1.15; }
+  .phone .schedule-date #scheduleSourceLabel { max-width: 100%; font-size: var(--compact-label); line-height: 1.2; letter-spacing: .015em; white-space: nowrap; }
+  .phone .prayer-date-picker { padding: var(--compact-inset); }
+  .phone .prayer-date-picker :is(button,.prayer-picker-weekdays) { font-size: var(--compact-copy); }
+
+  .phone #prayerList :is(.prayer-list-header,.prayer-row) {
+    grid-template-columns: 20px minmax(0, 1fr) 32px repeat(2, clamp(47px, 18cqw, 65px)) !important;
+    column-gap: clamp(4px, 1.5cqw, 6px) !important;
+    padding-inline: var(--compact-inset) !important;
+  }
+  .phone #prayerList .prayer-list-header { min-height: 35px; font-size: var(--compact-label); }
+  .phone #prayerList .prayer-row { min-height: 46px; }
+  .phone #prayerList .prayer-name { font-size: clamp(11px, 3.9cqw, 14px); }
+  .phone #prayerList .prayer-row .time { font-size: var(--compact-copy) !important; }
+  .phone #prayerList .prayer-glyph { width: 20px; height: 20px; display: grid; place-items: center; }
+  .phone #prayerList .prayer-glyph svg { width: 100%; height: 100%; }
+  .phone #prayerList .notification-pick { grid-column: 3; justify-self: center; width: 30px; }
+  .phone #prayerList .notification-pick svg { width: 13px; height: 13px; }
+  .phone .front-jummah-title { padding: var(--compact-inset) !important; font-size: 21px !important; }
+  .phone .front-shift-head { padding-inline: var(--compact-inset); }
+  .phone .front-shift-head :is(.front-shift-badge,.front-shift-time) { font-size: var(--compact-copy) !important; }
+  .phone .front-shift-row .front-shift-meta strong { font-size: var(--compact-copy); }
+  .phone .qibla-compass-button { width: min(100%, 82cqw); }
+  .phone .qibla-stage { gap: 14px; }
+  .phone .qibla-stage :is(.qibla-instruction,.qibla-sensor-hint) { font-size: var(--compact-copy); }
+
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table tbody tr { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 8px; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .date-cell { padding: 5px 6px; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .date-cell span { font-size: clamp(10px, 3.85cqw, 13px); white-space: nowrap; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .date-cell em { font-size: var(--compact-label); white-space: nowrap; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell { padding: 5px; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell::before { font-size: var(--compact-label); }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell span { grid-template-columns: auto minmax(0, 1fr) !important; gap: 3px; padding: 4px; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell b { width: auto !important; min-width: 0 !important; font-size: var(--compact-label); transform: none !important; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .prayer-time-cell strong { font-size: var(--compact-copy); text-align: right; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .single-time strong { justify-content: flex-end; min-height: 36px; }
+  .phone[data-theme] .mobile-schedule-site .website-prayer-table .month-loading-day .single-time strong { background-position: right center !important; }
+  .phone[data-theme] .mobile-schedule-site .prayer-date-controls :is(select,button) { height: var(--compact-control) !important; min-height: var(--compact-control) !important; font-size: var(--compact-copy); }
+  .phone[data-theme] .mobile-schedule-site .section-heading h2 { font-size: clamp(25px, 9cqw, 32px); }
+
+  .phone .news-page-head h2 { font-size: clamp(29px, 10cqw, 35px) !important; }
+  .phone .news-newsletter { font-size: var(--compact-copy); }
+  .phone[data-theme] .w-news-feature .w-news-feature-category,
+  .phone[data-theme] .w-news-detail-body .w-news-feature-category { font-size: clamp(8px, 2.7cqw, 9.5px) !important; line-height: 1.15 !important; height: auto !important; min-height: 15px !important; padding: 2px 5px !important; }
+  .phone[data-theme] .w-news-feature > .w-news-feature-category { max-width: calc(100% - 96px) !important; white-space: normal; text-align: right; }
+  .phone[data-theme] .w-news-detail-body .w-news-detail-meta > .w-news-feature-category { margin-inline-start: auto !important; white-space: normal; }
+  .phone[data-theme] .w-news-detail-meta time { font-size: clamp(10px, 3.4cqw, 12px) !important; }
+  .phone[data-theme] .w-news-feature h2 { font-size: clamp(14px, 4.7cqw, 17px) !important; }
+  .phone[data-theme] .w-news-feature p { font-size: var(--compact-copy) !important; }
+  .phone[data-theme] .w-news-detail h2 { font-size: clamp(22px, 7.4cqw, 26px) !important; }
+  .phone[data-theme] .w-news-detail-summary p { font-size: clamp(12px, 4.1cqw, 15px) !important; }
+
+  .phone .settings-list { gap: var(--compact-inset) !important; }
+  .phone .settings-list :is(.settings-control-row,.settings-theme-card,.settings-row) { padding: var(--compact-inset) !important; gap: 8px !important; }
+  .phone .settings-list .settings-row { min-height: 58px !important; }
+  .phone .settings-list :is(.settings-control-copy,.settings-copy,.settings-theme-heading) strong { font-size: clamp(12px, 4.15cqw, 15px); }
+  .phone .settings-list :is(.settings-control-copy,.settings-copy,.settings-theme-heading) small { font-size: var(--compact-copy); line-height: 1.35 !important; margin-top: 3px !important; }
+  .phone .settings-list .adhan-choice-row { --voice-control-size: var(--compact-control); }
+  .phone .settings-list .settings-control-actions { gap: 7px !important; }
+  .phone .settings-list .settings-control-actions select { font-size: var(--compact-copy) !important; padding-inline-start: 9px; }
+  .phone .settings-list .minute-input input { width: 47px; min-height: var(--compact-control); font-size: 16px; }
+  .phone .settings-list .notification-status { font-size: var(--compact-copy); padding-inline: var(--compact-inset); }
+  .phone .settings-list .theme-slider-option { font-size: var(--compact-copy); }
+  .phone :is(.subpage-back,.w-news-detail-back,.schedule-back-top) { font-size: var(--compact-copy) !important; }
+  .phone .settings-hero h2 { font-size: clamp(29px, 10cqw, 35px); }
+  .phone .donate-message h2 { font-size: clamp(24px, 8.5cqw, 29px); }
+  .phone .donate-message .website-button { min-height: 44px; font-size: clamp(12px, 4.2cqw, 15px); }
+  .phone .donate-message .donate-verse { font-size: clamp(13px, 4.5cqw, 15px); }
+}
+
+@container icm-phone (max-width: 340px) {
+  .phone .content:has(> .donate-page.active)::before { mask-position: right -16px bottom 0; bottom: calc(27px + var(--safe-bottom)); }
+  .phone .tabbar { height: 59px; }
+  .phone .tab > span:last-child { font-size: 9px; }
+  .phone .tab > :is(svg,.site-icon) { width: 18px; height: 18px; }
+}
 </style>
 </head>
 <body>
@@ -7388,6 +7493,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           <header class="news-page-head">
 
             <p class="eyebrow">Latest news</p><h2>Community Announcements</h2>
+            <a class="news-newsletter" id="newsletterSubscribe" href="https://lp.constantcontactpages.com/su/4AalmfK/ICMweekly" target="_blank" rel="noopener">
+              Subscribe to the weekly newsletter <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
 
           </header>
           <div class="news-feed" id="newsList"></div>
@@ -7495,6 +7603,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     const siteIcons = {
+      play: `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"><path d="m8 5 12 7-12 7Z"/></svg>`,
+      pause: `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M9 5v14m6-14v14"/></svg>`,
+      "loader-circle": `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M21 12a9 9 0 1 1-9-9"/></svg>`,
       fajr: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 45h52"/><path d="M18 45a14 14 0 0 1 28 0"/><path d="M32 17.5v7"/><path d="M12.5 25.5l5 5"/><path d="M51.5 25.5l-5 5"/></svg>`,
       sunrise: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 43h52"/><path d="M16 50h32"/><path d="M23 56h18"/><path d="M18 43a14 14 0 0 1 28 0"/><path d="M32 17v7"/><path d="M16 24l5 5"/><path d="M48 24l-5 5"/><path d="M8 35h7"/><path d="M49 35h7"/></svg>`,
       dhuhr: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="13"/><path d="M32 5.5v7"/><path d="M32 51.5v7"/><path d="M5.5 32h7"/><path d="M51.5 32h7"/><path d="M13 13l5 5"/><path d="M51 13l-5 5"/><path d="M13 51l5-5"/><path d="M51 51l-5-5"/></svg>`,
@@ -8442,6 +8553,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
     function renderNews() {
       const feed = $("#newsList");
+      const newsletter = $("#newsletterSubscribe");
+      const newsletterUrl = safeContentUrl(appContent.site.newsletterUrl, location.href);
+      if (newsletterUrl) newsletter.href = newsletterUrl;
       const announcements = news.map((item, sourceIndex) => ({ item, sourceIndex }))
         .filter(({ item }) => !item.sample && !String(item.id).startsWith("event-"))
         .sort((a, b) => Number(!!b.item.pinned) - Number(!!a.item.pinned) || String(b.item.date || '').localeCompare(String(a.item.date || '')));
@@ -9187,7 +9301,15 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         existing.querySelector('[data-reduce-motion-toggle]')?.setAttribute('aria-checked',String(reduceMotionEnabled));
         const voice=existing.querySelector('[data-adhan-sound]');if(voice)voice.value=notificationPreferences.adhanSound;
         const preview=existing.querySelector('[data-adhan-preview]');
-        if(preview){preview.setAttribute('aria-label',previewLabel);preview.setAttribute('aria-pressed',String(selectedPreviewState==='playing'));preview.classList.toggle('is-loading',selectedPreviewState==='loading');preview.innerHTML=`<i data-lucide="${previewIcon}" aria-hidden="true"></i>`;}
+        if (preview) {
+          preview.setAttribute('aria-label', previewLabel);
+          preview.setAttribute('aria-pressed', String(selectedPreviewState === 'playing'));
+          preview.classList.toggle('is-loading', selectedPreviewState === 'loading');
+          if (preview.dataset.icon !== previewIcon) {
+            preview.dataset.icon = previewIcon;
+            preview.innerHTML = iconSvg(previewIcon);
+          }
+        }
         for (const [selector, value] of [["[data-prayer-lead]", notificationPreferences.prayerLeadMinutes], ["[data-jummah-lead]", notificationPreferences.jummahLeadMinutes]]) {
           const input = existing.querySelector(selector);
           if (!input) continue;
@@ -9232,7 +9354,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
                   <select class="settings-select" data-adhan-sound aria-label="Adhan voice">
                     ${ADHAN_OPTIONS.map((option) => `<option value="${option.id}" ${notificationPreferences.adhanSound === option.id ? "selected" : ""}>${option.label}</option>`).join("")}
                   </select>
-                  <button class="settings-preview ${selectedPreviewState === "loading" ? "is-loading" : ""}" type="button" data-adhan-preview aria-label="${previewLabel}" title="Preview Adhan recording. Expo Go notifications use the device alert sound." aria-pressed="${selectedPreviewState === "playing"}"><i data-lucide="${previewIcon}" aria-hidden="true"></i></button>
+                  <button class="settings-preview ${selectedPreviewState === "loading" ? "is-loading" : ""}" type="button" data-adhan-preview data-icon="${previewIcon}" aria-label="${previewLabel}" title="Preview Adhan recording. Expo Go notifications use the device alert sound." aria-pressed="${selectedPreviewState === "playing"}">${iconSvg(previewIcon)}</button>
                 </span>
               </div>
               ${[['prayer','Prayer warning time',notificationPreferences.prayerLeadMinutes],['jummah','Jumuah warning time',notificationPreferences.jummahLeadMinutes]].map(([kind,label,value]) => `<label class="settings-control-row compact minute-row"><span class="settings-control-copy"><strong>${label}</strong><small>Whole numbers 0–30 · 0 turns off advance warnings</small></span><span class="minute-input"><input type="text" inputmode="numeric" enterkeyhint="done" value="${value}" data-${kind}-lead aria-label="${label}"><span>min</span></span></label>`).join('')}
