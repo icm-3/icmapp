@@ -48,18 +48,40 @@ test('ICM notification copy covers advance, Shuruq, and Jummah reminders',()=>{
  const a=html.indexOf('    function buildNotificationSchedule('),b=html.indexOf('    async function syncNotificationSchedule(',a);
  const ctx=vm.createContext({Date,notificationPreferences:{enabled:true,selectedPrayers:['Fajr'],prayerLeadMinutes:30,jummahEnabled:true,jummahLeadMinutes:30,selectedJummahShifts:['1st Shift']},prayerMode:()=> 'notification',icmDate:()=>new Date('2099-01-02T12:00:00'),timetableRecordForDate:()=>({fajr:'5:30 AM',sunrise:'7:00 AM'}),parseTime:(_,d)=>new Date(d.getTime()+3600000),dateKey:d=>d.toISOString().slice(0,10),jummah:[['1st Shift','1:00 PM','Imam Example']]});
  vm.runInContext(html.slice(a,b),ctx);const items=vm.runInContext('buildNotificationSchedule()',ctx);
- assert.ok(items.every(i=>i.title==='ICM'));assert.ok(items.some(i=>i.body==='Fajr is in 30 minutes'));assert.ok(items.some(i=>i.body==='30 minutes remaining until Shuruq'));assert.ok(items.some(i=>i.body==='1st Shift Jummah in 30 minutes\nImam Example'));
- ctx.notificationPreferences.prayerLeadMinutes=1;assert.ok(vm.runInContext('buildNotificationSchedule()',ctx).some(i=>i.body==='Fajr is in 1 minute'));
+ assert.ok(items.every(i=>i.title==='ICM'));
+ const fajr=items.find(i=>i.body==='Fajr is approaching');
+ const shuruq=items.find(i=>i.body==='Shuruq is approaching');
+ assert.ok(fajr && shuruq && !shuruq.sound);
+ assert.equal(fajr.date,items.find(i=>i.body==='Fajr').date-30*60000);
+ assert.ok(items.some(i=>i.body==='1st Shift Jummah is approaching\nImam Example'));
+ ctx.notificationPreferences.prayerLeadMinutes=1;
+ const shorter=vm.runInContext('buildNotificationSchedule()',ctx).find(i=>i.body==='Fajr is approaching');
+ assert.equal(shorter.date-fajr.date,29*60000);
  ctx.notificationPreferences.enabled=false;assert.equal(vm.runInContext('buildNotificationSchedule().length',ctx),0);
 });
 
+test('warning fields accept only whole numbers from 0 to 30',()=>{
+ const source=html.slice(html.indexOf('    function updateWarningTime('),html.indexOf('    function renderSettings('));
+ const ctx=vm.createContext({notificationPreferences:{prayerLeadMinutes:10},showConfirmationBanner:()=>{},input:{value:'',hasAttribute:()=>true}});
+ vm.runInContext(source,ctx);
+ for(const value of ['-1','3.5','3e0','31','100',' 4','']) {
+  ctx.input.value=value;
+  assert.equal(vm.runInContext('updateWarningTime(input,true)',ctx),false);
+  assert.equal(ctx.notificationPreferences.prayerLeadMinutes,10);
+ }
+ for(const value of ['0','07','30']) {
+  ctx.input.value=value;
+  assert.equal(vm.runInContext('updateWarningTime(input,true)',ctx),true);
+  assert.equal(ctx.input.value,String(Number(value)));
+ }
+});
 
 test('Jumuah cards keep their layout when a bell changes',()=>{
  const start=html.indexOf('    function renderFrontJummah() {');
  const end=html.indexOf('    function newsImagePresentation(',start);
  let writes=0;
  const root={dataset:{},set innerHTML(value){writes++;assert.ok(value.includes('Speaker'));}};
- const ctx=vm.createContext({$:()=>root,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
+ const ctx=vm.createContext({$:()=>root,appContent:{jummah:{}},jummahLayoutTestEnabled:false,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
  vm.runInContext(html.slice(start,end),ctx);
  vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
  assert.equal(writes,1);

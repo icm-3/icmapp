@@ -2,6 +2,33 @@
 
 import { useEffect, useState } from 'react';
 
+const startupStyles = `
+  body { margin: 0; }
+  .icm-startup { --bg: #fbfdfc; --surface: #fff; --line: #dce8e1; --shape: #e6efe9; --nav: #ebf6f0;
+    min-height: 100dvh; background: var(--bg); color-scheme: light; }
+  .icm-startup[data-theme=dark] { --bg: #072b24; --surface: #15443a; --line: #386052; --shape: #28564b; --nav: #3e5b51; color-scheme: dark; }
+  .icm-startup * { box-sizing: border-box; }
+  .icm-startup-content { width: min(100%, 430px); margin: auto; }
+  .icm-startup-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .icm-startup-hero { height: 217px; margin-bottom: 14px; padding: 20px; }
+  .icm-startup-date { height: 52px; margin-bottom: 14px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+  .icm-startup-prayers { overflow: hidden; }
+  .icm-startup-row { height: 52px; border-top: 1px solid var(--line); padding: 0 14px; display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 32px; align-items: center; gap: 12px; }
+  .icm-startup-row:first-child { height: 44px; border-top: 0; }
+  .icm-startup-shape { height: 12px; border-radius: 4px; background: var(--shape); }
+  .icm-startup-hero .icm-startup-shape { margin-bottom: 14px; }
+  .icm-startup-nav { position: fixed; width: min(calc(100% - 24px), 406px); left: 50%; transform: translateX(-50%);
+    height: 66px; padding: 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); place-items: center;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--nav); }
+  @media (max-width: 350px) { .icm-startup-nav { width: calc(100% - 16px); } }
+`;
+
+function startupTheme() {
+  try { return typeof window !== 'undefined' && localStorage.getItem('icm-theme') === 'dark' ? 'dark' : 'light'; }
+  catch { return 'light'; }
+}
+
 function assetUrl(asset: unknown): string {
   if (typeof asset === 'string') return asset;
   if (asset && typeof asset === 'object') {
@@ -29,7 +56,7 @@ const ramadanUrl = assetUrl(require('@/assets/prototype/assets/news/ramadan.png'
 const eidUrl = assetUrl(require('@/assets/prototype/assets/news/eid.png'));
 const campUrl = assetUrl(require('@/assets/prototype/assets/news/camp.png'));
 const jummahMosqueUrl = assetUrl(require('@/assets/prototype/assets/jummah-mosque.webp'));
-const donateRosetteUrl = assetUrl(require('@/assets/prototype/assets/donate-rosette.webp'));
+const donateRosetteUrl = assetUrl(require('@/assets/prototype/assets/donate-rosette.svg'));
 
 type SafeArea = {
   top: number;
@@ -119,7 +146,7 @@ function injectNativeShell(
     .replaceAll('assets/news/eid.png', eidUrl)
     .replaceAll('assets/news/camp.png', campUrl)
     .replaceAll('assets/jummah-mosque.webp', jummahMosqueUrl)
-    .replaceAll('assets/donate-rosette.webp', donateRosetteUrl)
+    .replaceAll('assets/donate-rosette.svg', donateRosetteUrl)
     .replace('<script src="assets/content/fallback-timetable.js"></script>', bundledTimetable)
     .replace('<script src="assets/content/fallback-content.js"></script>', bundledContent)
     .replace('<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>', bundledLucide)
@@ -180,7 +207,7 @@ export default function IcmPrototype({
       fetchText(lucideUrl),
       fetchText(fallbackTimetableUrl),
       fetchText(fallbackContentUrl),
-      fetchText(demoContentUrl),
+      demoMode ? fetchText(demoContentUrl) : Promise.resolve(''),
     ])
       .then(([html, lucideSource, fallbackTimetableSource, fallbackContentSource, demoContentSource]) => {
         if (cancelled) return;
@@ -210,9 +237,31 @@ export default function IcmPrototype({
     return <main style={{ padding: 24, fontFamily: 'system-ui', color: '#121827' }}>{error}</main>;
   }
 
-  return <main aria-busy="true" aria-label="Loading ICM" style={{ minHeight: '100vh', background: '#fbfdfc', padding: '36px 20px', boxSizing: 'border-box' }}>
-    <div style={{maxWidth:440,margin:'auto'}}><div style={{height:180,background:'#e5eee8',borderRadius:20,marginBottom:24}} />
-    <div style={{height:48,background:'#e5eee8',borderRadius:12,marginBottom:24}} />
-    {Array.from({length:6},(_,index)=><div key={index} style={{height:50,display:'flex',alignItems:'center',gap:24,borderBottom:'1px solid #e5eee8'}}><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:2}}/><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:1}}/><span style={{height:14,background:'#e5eee8',borderRadius:4,flex:1}}/></div>)}</div>
+  return <main className="icm-startup" data-theme={startupTheme()} aria-busy="true" aria-label="Loading ICM">
+    <div className="icm-startup-content" style={{ padding: `${18 + safeAreaTop}px ${16 + safeAreaRight}px ${safeAreaBottom}px ${16 + safeAreaLeft}px` }} aria-hidden="true">
+      <div className="icm-startup-card icm-startup-hero">
+        <div className="icm-startup-shape" style={{ width: 104 }} />
+        <div className="icm-startup-shape" style={{ width: 145, height: 32 }} />
+        <div className="icm-startup-shape" style={{ width: '100%', height: 5, marginTop: 49 }} />
+        <div className="icm-startup-shape" style={{ width: '58%' }} />
+      </div>
+      <div className="icm-startup-card icm-startup-date">
+        <div className="icm-startup-shape" style={{ width: 12 }} />
+        <div className="icm-startup-shape" style={{ width: '46%' }} />
+        <div className="icm-startup-shape" style={{ width: 12 }} />
+      </div>
+      <div className="icm-startup-card icm-startup-prayers">
+        {Array.from({ length: 7 }, (_, index) => <div className="icm-startup-row" key={index}>
+          <div className="icm-startup-shape" style={{ width: '80%' }} />
+          <div className="icm-startup-shape" />
+          <div className="icm-startup-shape" />
+          {index > 0 && <div className="icm-startup-shape" style={{ height: 28, borderRadius: 10 }} />}
+        </div>)}
+      </div>
+      <div className="icm-startup-nav" style={{ bottom: 6 + safeAreaBottom }}>
+        {Array.from({ length: 5 }, (_, index) => <div className="icm-startup-shape" key={index} style={{ width: 26, height: 26, borderRadius: 10 }} />)}
+      </div>
+    </div>
+    <style>{startupStyles}</style>
   </main>;
 }
