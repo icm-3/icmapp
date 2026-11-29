@@ -28,6 +28,8 @@ const kaabaUrl = assetUrl(require('@/assets/prototype/assets/kaaba-compass-cente
 const ramadanUrl = assetUrl(require('@/assets/prototype/assets/news/ramadan.png'));
 const eidUrl = assetUrl(require('@/assets/prototype/assets/news/eid.png'));
 const campUrl = assetUrl(require('@/assets/prototype/assets/news/camp.png'));
+const jummahMosqueUrl = assetUrl(require('@/assets/prototype/assets/jummah-mosque.webp'));
+const donateRosetteUrl = assetUrl(require('@/assets/prototype/assets/donate-rosette.webp'));
 
 type SafeArea = {
   top: number;
@@ -116,6 +118,8 @@ function injectNativeShell(
     .replaceAll('assets/news/ramadan.png', ramadanUrl)
     .replaceAll('assets/news/eid.png', eidUrl)
     .replaceAll('assets/news/camp.png', campUrl)
+    .replaceAll('assets/jummah-mosque.webp', jummahMosqueUrl)
+    .replaceAll('assets/donate-rosette.webp', donateRosetteUrl)
     .replace('<script src="assets/content/fallback-timetable.js"></script>', bundledTimetable)
     .replace('<script src="assets/content/fallback-content.js"></script>', bundledContent)
     .replace('<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>', bundledLucide)
