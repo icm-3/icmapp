@@ -68,7 +68,7 @@ Prayer bells cycle off → silent notification → notification with sound → o
 Expo Go uses the system sound for the sounding mode; the selected adhan recording
 is a preview, not a claim that custom notification audio is installed.
 Warnings accept 0–30 whole minutes, with 0 disabling advance warning.
-The timer and reminders interpret mosque times in America/New_York.
+The timer and reminders interpret masjid times in America/New_York.
 
 Run `node --test tests/*.test.mjs`, `npx tsc --noEmit`, and
 `npx expo export --platform ios` to verify logic, types, and native bundling.

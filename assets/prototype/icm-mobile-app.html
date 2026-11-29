@@ -7214,34 +7214,33 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
 .phone .content:has(> .donate-page.active) {
   --donate-paper: var(--bg);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   padding-block: 0;
   background-color: var(--donate-paper);
 }
 .phone[data-theme="light"] .content:has(> .donate-page.active) { --donate-paper: #fff; }
 .phone .donate-page {
-  position: relative;
-  isolation: isolate;
   height: 100%;
   min-height: 0;
   padding: calc(12px + var(--safe-top)) 0 calc(65px + var(--safe-bottom));
-  background-color: var(--donate-paper);
 }
-.phone .donate-page::before {
+.phone .content:has(> .donate-page.active)::before {
   position: absolute;
   z-index: -1;
-  right: calc(-16px - var(--safe-right));
-  bottom: 0;
-  width: min(67%, 295px);
+  right: 0;
+  bottom: calc(64px + var(--safe-bottom));
+  width: min(66%, 305px);
   aspect-ratio: 286 / 330;
   content: "";
   background: url("assets/donate-rosette.webp") right bottom / contain no-repeat;
-  mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 98% 42% at right 59%, #000 30%, transparent 100%);
   mix-blend-mode: multiply;
-  opacity: .60;
+  opacity: .80;
   pointer-events: none;
 }
-.phone[data-theme="dark"] .donate-page::before { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .65; }
+.phone[data-theme="dark"] .content:has(> .donate-page.active)::before { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .83; }
 @media (max-height: 550px) {
   .phone .donate-message { gap: 10px; padding-block: 8px; }
   .phone .donate-message h2 { font-size: 27px; }
@@ -7249,6 +7248,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 }
 @media (max-height: 450px) and (min-width: 360px) {
   .phone .donate-page { padding-bottom: calc(78px + var(--safe-bottom)); }
+  .phone .content:has(> .donate-page.active)::before { width: min(54%, 200px); bottom: calc(50px + var(--safe-bottom)); }
   .phone .donate-message {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     grid-template-areas: "icon quote" "title quote" "button quote";
@@ -8421,21 +8421,24 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     }
 
     function previewPrayerState() {
-      const { startedAt, prayers: [maghrib, isha, fajr] } = prayerMotionPreview;
-      const elapsed = (performance.now() - startedAt) % 9000;
-      const now = startedAt + elapsed;
-      const transition = startedAt + 5000;
-      return elapsed < 5000
-        ? { now, previous: { ...maghrib, date: startedAt - 5000 }, next: { ...isha, date: transition } }
-        : { now, previous: { ...isha, date: transition }, next: { ...fajr, date: transition + 10000 } };
+      const { startedAt, prayers: previewPrayers } = prayerMotionPreview;
+      const advanceDuration = 5000;
+      const legDuration = advanceDuration + 250;
+      const elapsed = performance.now() - startedAt;
+      // Start at Isha so the overnight transition plays first.
+      const prayerIndex = (Math.floor(elapsed / legDuration) + previewPrayers.length - 1) % previewPrayers.length;
+      return {
+        now: Math.min(elapsed % legDuration, advanceDuration),
+        previous: { ...previewPrayers[prayerIndex], date: 0 },
+        next: { ...previewPrayers[(prayerIndex + 1) % previewPrayers.length], date: advanceDuration },
+      };
     }
 
     function startPrayerMotionPreview() {
       if (!previewAvailable) return;
-      const previewPrayers = ["Maghrib", "Isha", "Fajr"].map(name => prayers.find(prayer => prayer[0] === name));
-      if (previewPrayers.some(prayer => !prayer)) return;
+      if (prayers.length < 2) return;
       clearInterval(prayerPreviewTimer);
-      prayerMotionPreview = { startedAt: performance.now(), prayers: previewPrayers.map(([name, time, icon]) => ({ name, time, icon })) };
+      prayerMotionPreview = { startedAt: performance.now(), prayers: prayers.map(([name, time, icon]) => ({ name, time, icon })) };
       phone.dataset.prayerMotionPreview = "true";
       $("#prayerMotionTools").hidden = false;
       if (currentPageName !== "Prayer") setPage("Prayer", { direction: -1 });
@@ -9312,10 +9315,10 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           </div>
         </section>
         <section class="settings-section">
-          <h3 class="settings-section-title">Mosque</h3>
+          <h3 class="settings-section-title">Masjid</h3>
           <div class="settings-card"><button class="settings-row" data-open-about><span class="settings-copy"><strong>About ICM</strong><small>Our community, leadership, and contact details</small></span><i data-lucide="chevron-right"></i></button></div>
           <div class="settings-card">
-            ${site.address ? infoRow({ label: "Mosque address", icon: "map-pin", description: "Open this CMS-managed address in Maps.", meta: addressMeta, url: mapsUrl }) : ""}
+            ${site.address ? infoRow({ label: "Masjid address", icon: "map-pin", description: "Open the masjid address in Maps.", meta: addressMeta, url: mapsUrl }) : ""}
             ${site.email ? infoRow({ label: `Email ${escapeHtml(site.shortName)}`, icon: "mail", description: "Questions, programs, and community information.", meta: escapeHtml(site.email), url: `mailto:${site.email}` }) : ""}
             ${site.newsletterUrl ? infoRow({ label: "Weekly ICM newsletter", icon: "newspaper", description: "Sign up for official events and announcements by email.", meta: "Subscribe", url: site.newsletterUrl }) : ""}
           </div>
