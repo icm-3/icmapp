@@ -61,7 +61,8 @@ The app's News and About content comes from the sibling website working copy.
 Refresh the bundled snapshot with `node scripts/sync-website-presentation.mjs`.
 Refresh the namespaced News CSS from the website with `node scripts/sync-news-styles.mjs` (uses the PostCSS included in the Expo toolchain).
 Mobile timetable cards use the website’s responsive layout; scroll reveals run once per content key to avoid edge-triggered animation loops.
-The native app checks the public website calendar for updated events. Offline and in the default browser preview, it uses the bundled calendar. Set `EXPO_PUBLIC_CMS_URL` to use a different CMS for announcements, events, and Jumu’ah.
+To use a live CMS instead, configure `EXPO_PUBLIC_CMS_URL`; without that setting,
+the app keeps the bundled website content rather than replacing it with old WordPress posts.
 
 Prayer bells cycle off → silent notification → notification with sound → off.
 Expo Go uses the system sound for the sounding mode; the selected adhan recording

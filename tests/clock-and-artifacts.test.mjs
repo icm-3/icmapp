@@ -15,19 +15,6 @@ test('all inline scripts parse, including embedded website content',()=>{
  const source=fs.readFileSync(new URL('../assets/prototype/assets/content/fallback-content.txt',import.meta.url),'utf8');const ctx=vm.createContext({window:{}});vm.runInContext(source,ctx);
  assert.ok(ctx.window.ICM_FALLBACK_CONTENT.news.length>0);assert.ok(ctx.window.ICM_FALLBACK_CONTENT.news.some(n=>n.pinned));assert.ok(ctx.window.ICM_WEBSITE_ABOUT.includes('Our Community'));
  assert.equal(ctx.window.ICM_FALLBACK_CONTENT.donation.url,'https://icmwebsite.vercel.app/donate.html');
- assert.ok(ctx.window.ICM_FALLBACK_CONTENT.events.every(event => event.date && event.title));
- assert.ok(new Set(ctx.window.ICM_FALLBACK_CONTENT.events.map(event => event.date)).size > 1);
-});
-test('event archive uses the end time in Morrisville, and keeps undated events out of the archive', () => {
- const source = html.slice(html.indexOf('    function eventHasEnded('), html.indexOf('    function newsPosterMarkup('));
- const dateSource = html.slice(html.indexOf('    function dateKey('), html.indexOf('    function monthKey('));
- const ctx = vm.createContext({});
- vm.runInContext(helpers + dateSource + source, ctx);
- assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: '11:00 AM - 1:15 PM' }, new Date('2026-10-07T17:14:59Z'))`, ctx), false);
- assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: '11:00 AM - 1:15 PM' }, new Date('2026-10-07T17:15:00Z'))`, ctx), true);
- assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: 'After Maghrib' }, new Date('2026-10-08T03:59:59Z'))`, ctx), false);
- assert.equal(vm.runInContext(`eventHasEnded({ date: '2026-10-07', time: 'After Maghrib' }, new Date('2026-10-08T04:00:00Z'))`, ctx), true);
- assert.equal(vm.runInContext(`eventHasEnded({ date: '' }, new Date('2026-10-08T04:00:00Z'))`, ctx), false);
 });
 test('bell modes produce a silent start alert, sounding adhan alert, or no prayer alerts',()=>{
  const a=html.indexOf('    function buildNotificationSchedule('),b=html.indexOf('    async function syncNotificationSchedule(',a);
@@ -46,7 +33,7 @@ test('ICM notification copy covers advance, Shuruq, and Jummah reminders',()=>{
 });
 
 
-test('unchanged Jumuah content keeps existing cards; changed content and bell state refresh them',()=>{
+test('Jumuah cards keep their layout when a bell changes',()=>{
  const start=html.indexOf('    function renderFrontJummah() {');
  const end=html.indexOf('    function newsImagePresentation(',start);
  let writes=0;
@@ -56,7 +43,24 @@ test('unchanged Jumuah content keeps existing cards; changed content and bell st
  vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
  assert.equal(writes,1);
  ctx.jummah[0][3]='Updated topic';vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,2);
- ctx.notificationPreferences.selectedJummahShifts.push('1st Shift');vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,3);
+ ctx.notificationPreferences.selectedJummahShifts.push('1st Shift');vm.runInContext('renderFrontJummah()',ctx);assert.equal(writes,2);
+});
+
+test('notification scheduling follows the individual prayer and shift selections',()=>{
+ const start=html.indexOf('    function updateReminderSelection(');
+ const end=html.indexOf('    function refreshReminderControls(',start);
+ const ctx=vm.createContext({preferences:{prayerModes:{Fajr:'off',Isha:'notification'},selectedJummahShifts:[]}});
+ vm.runInContext(html.slice(start,end)+'updateReminderSelection(preferences)',ctx);
+ assert.deepEqual([...ctx.preferences.selectedPrayers],['Isha']);
+ assert.equal(ctx.preferences.enabled,true);
+ ctx.preferences.prayerModes.Isha='off';
+ ctx.preferences.selectedJummahShifts=['1st Shift'];
+ vm.runInContext('updateReminderSelection(preferences)',ctx);
+ assert.equal(ctx.preferences.jummahEnabled,true);
+ assert.equal(ctx.preferences.enabled,true);
+ ctx.preferences.selectedJummahShifts=[];
+ vm.runInContext('updateReminderSelection(preferences)',ctx);
+ assert.equal(ctx.preferences.enabled,false);
 });
 
 

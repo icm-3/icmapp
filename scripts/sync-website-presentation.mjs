@@ -5,12 +5,32 @@ const cms=JSON.parse(fs.readFileSync(path.join(website,'data/cms.json'),'utf8'))
 const mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 function localImage(value){if(!value||/^(https?:|data:)/.test(value))return value;const file=path.resolve(website,value.replace(/^\.\//,''));if(!file.startsWith(website+path.sep)||!fs.existsSync(file))return value;return `data:${mime[path.extname(file)]||'application/octet-stream'};base64,${fs.readFileSync(file).toString('base64')}`;}
 const content={schemaVersion:1,site:{address:'',email:'',newsletterUrl:'',facebook:'',instagram:'',youtube:'',...cms.site,shortName:'ICM',name:'Islamic Center of Morrisville'},donation:{title:'Give securely on the ICM website',description:'Support our community through the official ICM donation page.',buttonLabel:'Donate to ICM',url:'https://icmwebsite.vercel.app/donate.html'},prayerTimes:{ajaxUrl:'https://www.icmnc.org/wp-admin/admin-ajax.php'},news:(cms.news||[]).map(n=>({...n,image:localImage(n.image),date:n.issueDate||n.date})),jummah:{shifts:cms.jummah?.shifts||[]}};
-const bundledPosters = new Set(content.news.filter(item => item.sourceUrl && item.image).map(item => item.sourceUrl));
-content.events = (cms.events || []).map(event => ({
-  ...event,
-  // Shared flyers are already embedded in the news snapshot.
-  poster: bundledPosters.has(event.sourceUrl) ? '' : localImage(event.poster || event.image),
+// Publication dates are from ICM's WordPress media records; titles name the Friday edition.
+const bulletinMedia = 'https://www.icmnc.org/wp-content/uploads/2026/11/';
+const appBulletins = [
+  ['27', '26', 'Nov272026-FridayAnnouncements-website-768x432.png', 'Parking reminders, a Friday youth program update, and information about the Deen Circle.'],
+  ['20', '19', 'Nov20-2026-FridayAnnouncements-website-1-768x432.jpg', 'Updates on the weekly Fard Ayn classes, the Deen Circle, and the monthly Mawlid.'],
+  ['13', '12', 'Nov13-2026-FridayAnnouncements-website-768x432.jpg', 'The women’s quiz and fall celebration, plus new weekend classes at the masjid.'],
+  ['06', '05', 'Nov06-2026-FridayAnnouncements-website-1-768x432.png', 'New information on Thursday tafsir, community programs, and weekend classes.'],
+].map(([edition, published, filename, summary], index) => ({
+  id: `friday-announcements-2026-11-${edition}`,
+  title: index === 0 ? 'Friday Announcements' : `Friday Announcements · Nov ${Number(edition)}`,
+  date: `2026-11-${published}`,
+  category: 'Announcements',
+  pinned: index === 0,
+  summary,
+  image: bulletinMedia + filename,
+  imageAlt: `ICM Friday Announcements for November ${Number(edition)}, 2026`,
+  imageWidth: 768,
+  imageHeight: 432,
 }));
+content.news = content.news.filter(item => !item.sample);
+if (!content.news.some(item => item.pinned && item.date >= appBulletins[0].date)) {
+  const editionDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+  content.news = [...appBulletins, ...content.news.map(item => item.pinned && item.date ? {
+    ...item, pinned: false, title: `${item.title} · ${editionDate.format(new Date(item.date + 'T12:00:00'))}`,
+  } : item)];
+}
 // Keep source page structure and CSS, embedding local images so About also works offline.
 let about=fs.readFileSync(path.join(website,'about.html'),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*rel="stylesheet"[^>]*>/gi,'');
 about=about.replace(/src="([^"#]+)"/g,(all,url)=>`src="${localImage(url)}"`).replace(/\s+srcset="[^"]*"/g,'').replace(/data-load-state="pending"/g,'data-load-state="loaded"');

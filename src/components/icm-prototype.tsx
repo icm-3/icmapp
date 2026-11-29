@@ -81,7 +81,7 @@ type ContentFetchResult = {
 
 declare global {
   interface Window {
-    ICM_APP_CONFIG?: { cmsEndpoint?: string; allowInsecureLocal?: boolean; demoMode?: boolean; liveCalendar?: boolean };
+    ICM_APP_CONFIG?: { cmsEndpoint?: string; allowInsecureLocal?: boolean; demoMode?: boolean };
     icmNativeQibla?: {
       start: () => Promise<QiblaReading>;
       read: () => Promise<QiblaReading>;
@@ -169,7 +169,7 @@ export default function IcmPrototype({
     };
     window.icmNativeContent = { fetch: fetchContent };
     const demoMode = process.env.EXPO_PUBLIC_DEMO_MODE === '1';
-    window.ICM_APP_CONFIG = { cmsEndpoint, allowInsecureLocal, demoMode, liveCalendar: process.env.EXPO_OS !== 'web' };
+    window.ICM_APP_CONFIG = { cmsEndpoint, allowInsecureLocal, demoMode };
 
     Promise.all([
       fetchText(prototypeUrl),
