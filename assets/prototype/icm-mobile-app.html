@@ -7328,6 +7328,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   .phone .next-card .hero-time { font-size: clamp(28px, 9.5cqw, 34px) !important; }
   .phone .next-card .countdown { font-size: var(--compact-copy); }
   .phone .next-card .schedule-link { font-size: var(--compact-copy) !important; }
+  .phone .next-card .schedule-link svg { transform: translateY(-.5px) !important; }
   .phone .schedule-nav { grid-template-columns: 33px minmax(0, 1fr) 33px; padding: 5px 8px; }
   .phone .schedule-nav > [data-day-nav] { width: 33px; height: 34px; }
   .phone .schedule-nav > .schedule-date { height: 36px; grid-template-rows: auto auto; align-content: center; gap: 3px; }
@@ -7404,17 +7405,6 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   .phone .settings-list .adhan-choice-row { --voice-control-size: var(--compact-control); }
   .phone .settings-list .settings-control-actions { gap: 7px !important; }
   .phone .settings-list .settings-control-actions select { font-size: var(--compact-copy) !important; padding-inline-start: 9px; }
-  .phone[data-theme] .adhan-choice-row .settings-select {
-    appearance: none;
-    padding-inline-end: 29px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2300543d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-    background-position: right 12px center;
-    background-size: 12px;
-    background-repeat: no-repeat;
-  }
-  .phone[data-theme="dark"] .adhan-choice-row .settings-select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8d3bb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-  }
   .phone .settings-list .minute-input input { width: 47px; min-height: var(--compact-control); font-size: 16px; }
   .phone .settings-list .notification-status { font-size: var(--compact-copy); padding-inline: var(--compact-inset); }
   .phone .settings-list .theme-slider-option { font-size: var(--compact-copy); }
@@ -7426,6 +7416,21 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   .phone .donate-message h2 { font-size: clamp(24px, 8.5cqw, 29px); }
   .phone .donate-message .website-button { min-height: 44px; font-size: clamp(12px, 4.2cqw, 15px); }
   .phone .donate-message .donate-verse { font-size: clamp(13px, 4.5cqw, 15px); }
+}
+
+@container icm-phone (max-width: 375px) {
+  .phone .prayer-date-picker { max-height: min(365px, var(--prayer-picker-space, 62vh)); }
+  .phone[data-theme] .adhan-choice-row .settings-select {
+    appearance: none;
+    padding-inline-end: 29px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2300543d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-size: 12px;
+    background-repeat: no-repeat;
+  }
+  .phone[data-theme="dark"] .adhan-choice-row .settings-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8d3bb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  }
 }
 
 @container icm-phone (max-width: 340px) {
@@ -8306,6 +8311,24 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       }).join("");
     }
 
+    function positionPrayerDatePicker(panel, center = false) {
+      if (phone.clientWidth > 375) return;
+      const viewport = window.visualViewport;
+      const visibleTop = viewport?.offsetTop || 0;
+      const visibleBottom = visibleTop + (viewport?.height || window.innerHeight);
+      const safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0;
+      const top = Math.max(contentScroller.getBoundingClientRect().top, visibleTop + safeTop) + 8;
+      const bottom = Math.min(visibleBottom, $(".tabbar").getBoundingClientRect().top) - 8;
+      if (bottom <= top) return;
+      panel.style.setProperty("--prayer-picker-space", `${bottom - top}px`);
+      const panelTop = panel.offsetParent.getBoundingClientRect().top + panel.offsetTop;
+      const panelHeight = panel.offsetHeight;
+      if (center || panelTop < top || panelTop + panelHeight > bottom) {
+        const target = (top + bottom - panelHeight) / 2;
+        contentScroller.scrollBy({ top: panelTop - target, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+    }
+
     function setPrayerDatePicker(open, restoreFocus = false) {
       const button = $("[data-open-prayer-date]"), panel = $("#prayerDatePicker");
       button.setAttribute("aria-expanded", String(open));
@@ -8313,6 +8336,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (open) {
         prayerPickerMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1, 12);
         renderPrayerDatePicker();
+        positionPrayerDatePicker(panel, true);
       } else if (restoreFocus) {
         button.focus({ preventScroll: true });
       }
@@ -9630,6 +9654,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         const amount = Number(pickerMonth.dataset.pickerMonth);
         prayerPickerMonth.setMonth(prayerPickerMonth.getMonth() + amount);
         renderPrayerDatePicker();
+        positionPrayerDatePicker(datePicker);
         return;
       }
       const pickerDay = event.target.closest("[data-picker-day],[data-picker-today]");
@@ -9949,9 +9974,14 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           }
           html[data-theme=dark] :is(.eyebrow,#imam .imam-bio-panel h3) { color:#a8d3bb!important; }
         </style>` : "";
-        const aboutLayout = `<style>@media (max-width: 360px) {
-          #imam > .section-heading > h2 { font-size: clamp(25px, 8.1vw, 34px) !important; line-height: 1.12 !important; white-space: nowrap; }
-        }</style>`;
+        const aboutLayout = `<style>
+          @media (max-width: 360px) {
+            #imam > .section-heading > h2 { font-size: clamp(30px, 13vw, 42px) !important; line-height: 1.12 !important; white-space: nowrap; }
+          }
+          @media (max-width: 375px) {
+            #imam .imam-bio-panel h3 { font-size: clamp(15px, calc((100vw - 82px) / 15), 20px) !important; line-height: 1.25; }
+          }
+        </style>`;
         const aboutPage = window.ICM_WEBSITE_ABOUT || '<p>About content is unavailable.</p>';
         panel.querySelector('[data-close-about]').onclick=()=>{phone.querySelector('.screen').inert=false;panel.remove();document.querySelector('[data-open-about]').focus();};
         const frame = panel.querySelector('iframe');
