@@ -7193,8 +7193,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238bd0a8' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
 }
 @container icm-phone (max-width: 360px) {
-  .phone[data-theme] .mobile-schedule-site .prayer-date-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
+  .phone[data-theme] .mobile-schedule-site .prayer-date-controls { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; }
   .phone[data-theme] .mobile-schedule-site .prayer-date-controls select {
+    font-size: 12px;
     padding-inline: 7px 19px !important;
     background-position: right 5px center !important;
     background-size: 12px !important;
