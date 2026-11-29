@@ -2751,7 +2751,7 @@
     .settings-page.active { display: grid; }
 
     .settings-hero {
-      padding: 4px 4px 0;
+      padding: 4px 4px 6px;
       display: grid;
       gap: 5px;
     }
@@ -6916,6 +6916,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 .phone[data-theme=dark] .news-page-head { border-bottom-color: #ad8c4952 !important; }
 
 .demo-content-label{display:block;margin-bottom:12px;color:var(--iqamah-ink);font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.demo-content-label[hidden] { display: none; }
+.demo-shift-examples { display: grid; gap: 8px; margin-top: 16px; }
+.demo-shift-examples h3 { margin: 0; font-size: 13px; color: var(--adhan-ink); }
 .phone[data-demo=true] .w-news-feature:not(.w-news-feature--portrait)>img{aspect-ratio:auto!important;object-fit:contain!important;max-height:340px!important}
 .phone[data-reduce-motion=true],.phone[data-reduce-motion=true] *,.phone[data-reduce-motion=true] *::before,.phone[data-reduce-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .phone .w-news-schedule{display:block;margin:0 0 5px;color:var(--iqamah-ink);font-size:10px;font-weight:700;line-height:1.4;letter-spacing:.035em;text-transform:uppercase}
@@ -7212,6 +7215,11 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 }
 .phone[data-theme="dark"] .qibla-dial:is([data-state="live"], [data-state="aligned"], [data-state="idle"]) {
   --compass-glow: #e2b65d;
+}
+.phone[data-theme="dark"] .qibla-sensor-hint {
+  color: var(--adhan-ink);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 /* Same mobile schedule accents as the website. Today takes precedence. */
@@ -7530,6 +7538,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           <header class="news-page-head">
 
             <p class="eyebrow">Latest news</p><h2>Community Announcements</h2>
+            <p class="demo-content-label" id="demoNewsSource" hidden>Official ICM posts captured November 27, 2026</p>
             <a class="news-newsletter" id="newsletterSubscribe" href="https://lp.constantcontactpages.com/su/4AalmfK/ICMweekly" target="_blank" rel="noopener">
               Subscribe to the weekly newsletter <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
@@ -7701,9 +7710,11 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     window.ICMDispose?.();
     const activeIntervals=new Set();
     const setInterval=(callback,delay)=>{const id=window.setInterval(callback,delay);activeIntervals.add(id);return id;};
+    const demoMode = Boolean(window.ICM_APP_CONFIG?.demoMode);
+    const reminderPreferencesKey = demoMode ? "icm-demo-notification-preferences" : "icm-notification-preferences";
     const PUBLIC_ICM_CMS_URL = "https://icmwebsite.vercel.app/api/cms";
     let ICM_AJAX_URL = "https://www.icmnc.org/wp-admin/admin-ajax.php";
-    let ICM_PRAYER_API_URL = prayerApiForCms(contentEndpointCandidates()[0]);
+    let ICM_PRAYER_API_URL = prayerApiForCms(contentEndpointCandidates()[0] || PUBLIC_ICM_CMS_URL);
     const FALLBACK_TIMETABLE = window.ICM_FALLBACK_TIMETABLE || {};
     let selectedDate = new Date();
     selectedDate.setHours(12, 0, 0, 0);
@@ -7717,8 +7728,16 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     let appContent = JSON.parse(JSON.stringify(APP_CONTENT_DEFAULTS));
     let prayers = [];
     let jummah = appContent.jummah.shifts.map((shift, index) => [shiftLabel(shift.shift, index), shift.time, shift.speaker, shift.topic]);
-    let news = withLayoutPreviewDate(appContent.news);
+    const demoStory = {
+      id: "demo-long-copy",
+      category: "Demo layout sample",
+      title: "How community education, youth programs, and volunteer teams can work together throughout the year and help new families get involved",
+      summary: "A community program can bring together families, students, and volunteers with different schedules and interests. The announcement preview gives readers the highlights while the article has room for the full explanation and practical details.",
+      body: "A community program can bring together families, students, and volunteers with different schedules and interests. The announcement preview gives readers the highlights while the article has room for the full explanation and practical details.\n\nFor example, a single announcement can describe who the program is for, what people can expect, and how to ask questions about accessibility, registration, or volunteering. Families should be able to read the whole update even when the title and introduction are longer than usual.",
+    };
+    let news = demoMode ? [...appContent.news, demoStory] : appContent.news;
     let renderedPrayerName = "";
+    let clockDateKey = "";
     let previousProgress = null;
     let prayerListAnimationTimer = 0;
     let lastCurrentPrayerVisualName = "";
@@ -7752,7 +7771,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
     let notificationPreferences = (() => {
       try {
-        const stored = { ...DEFAULT_NOTIFICATION_PREFERENCES, ...JSON.parse(localStorage.getItem("icm-notification-preferences") || "{}") };
+        const stored = { ...DEFAULT_NOTIFICATION_PREFERENCES, ...JSON.parse(localStorage.getItem(reminderPreferencesKey) || "{}") };
         stored.selectedPrayers = Array.isArray(stored.selectedPrayers) ? stored.selectedPrayers : [...DEFAULT_NOTIFICATION_PREFERENCES.selectedPrayers];
         stored.selectedJummahShifts = Array.isArray(stored.selectedJummahShifts) ? stored.selectedJummahShifts : [...DEFAULT_NOTIFICATION_PREFERENCES.selectedJummahShifts];
         stored.prayerModes = stored.prayerModes && typeof stored.prayerModes === "object" ? stored.prayerModes : {};
@@ -8125,6 +8144,11 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
           applyNativeQiblaReading(await window.icmNativeQibla.read());
         } catch {
           clearInterval(qiblaState.nativePollTimer);
+          qiblaState.nativePollTimer = 0;
+          qiblaState.sensorState = "unavailable";
+          qiblaState.compassReady = false;
+          qiblaState.sensorMessage = "Compass updates stopped. Tap the compass to reconnect.";
+          renderQibla();
         } finally {
           qiblaState.nativePollBusy = false;
         }
@@ -8283,7 +8307,8 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const record = dayCache.get(dateKey(selectedDate));
       prayers = record ? scheduleToPrayers(record) : [];
       renderScheduleNav();
-      renderPrayerList(currentPrayerState().previous?.name || "");
+      const clock = currentPrayerState();
+      renderPrayerList(isSameDay(selectedDate, clock.today) ? clock.previous?.name || "" : "");
       refreshIcons();
       tick();
       if (direction) {
@@ -8473,6 +8498,14 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
     function tick() {
       const state = currentPrayerState();
+      const todayKey = dateKey(state.today);
+      if (clockDateKey && clockDateKey !== todayKey) {
+        if (dateKey(selectedDate) === clockDateKey) applyScheduleForDate(state.today);
+        else renderScheduleNav();
+        document.querySelector("[data-schedule-day].is-today")?.classList.remove("is-today");
+        document.querySelector(`[data-schedule-day="${todayKey}"]`)?.classList.add("is-today");
+      }
+      clockDateKey = todayKey;
       const next = state.next;
       const current = state.previous;
       const name = current?.name || "";
@@ -8508,9 +8541,10 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       }
       line.style.setProperty("--day-progress", String(progress));
       previousProgress = progress;
-      if (renderedPrayerName !== name) {
-        document.querySelectorAll(".prayer-row").forEach(row=>row.classList.toggle("selected", row.querySelector(".prayer-name")?.textContent === name));
-        renderedPrayerName = name;
+      const highlightName = isSameDay(selectedDate, state.today) ? name : "";
+      if (renderedPrayerName !== highlightName) {
+        document.querySelectorAll(".prayer-row").forEach(row => row.classList.toggle("selected", row.querySelector(".prayer-name")?.textContent === highlightName));
+        renderedPrayerName = highlightName;
         updatePrayerHighlight();
       }
       if (currentPrayerChanged) animateCurrentPrayerChange();
@@ -8541,13 +8575,13 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const renderKey = JSON.stringify([jummah, dateLabel]);
       if (root.dataset.renderKey === renderKey) return;
       root.dataset.renderKey = renderKey;
-      root.innerHTML = `
-        <div class="front-jummah-title"><span class="site-icon" data-site-icon="calendar" aria-hidden="true"></span><span>Jumuah<small>${escapeHtml(dateLabel)}</small></span></div>
-        ${jummah.map(([label, time, speaker, topic]) => `
+      const card = ([label, time, speaker, topic], example = false) => `
           <article class="front-shift-card">
             <div class="front-shift-head">
               <span class="front-shift-badge">${escapeHtml(label)}</span>
-              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span><button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${jummahReminderEnabled(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${jummahReminderEnabled(label)}"><i data-lucide="${jummahReminderEnabled(label) ? "bell" : "bell-off"}"></i></button></span>
+              <span class="front-shift-actions"><span class="front-shift-time">${escapeHtml(time)}</span>${example
+                ? '<span class="notification-pick" aria-hidden="true"><i data-lucide="bell-off"></i></span>'
+                : `<button class="notification-pick" type="button" data-jummah-notification="${escapeHtml(label)}" aria-label="${jummahReminderEnabled(label) ? "Turn off" : "Turn on"} ${escapeHtml(label)} Jummah notification" aria-pressed="${jummahReminderEnabled(label)}"><i data-lucide="${jummahReminderEnabled(label) ? "bell" : "bell-off"}"></i></button>`}</span>
             </div>
             <div class="front-shift-body">
               <div class="front-shift-row">
@@ -8559,9 +8593,15 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
                 <div class="front-shift-meta"><span>Topic</span><strong>${escapeHtml(topic)}</strong></div>
               </div>
             </div>
-          </article>
-        `).join("")}
-      `;
+          </article>`;
+      const examples = demoMode ? [
+        ["Example 1", "1:00 PM", "Guest speaker", "Making Time for Prayer, Family, and Community Service When Everyday Responsibilities Compete for Our Attention"],
+        ["Example 2", "2:00 PM", "Visiting community educator and coordinator for family learning and volunteer outreach", "How Everyday Acts of Kindness Help Build a Community Where More People Feel Welcome"],
+      ] : [];
+      root.innerHTML = `
+        <div class="front-jummah-title"><span class="site-icon" data-site-icon="calendar" aria-hidden="true"></span><span>Jumuah<small>${escapeHtml(dateLabel)}</small></span></div>
+        ${jummah.map(shift => card(shift)).join("")}
+        ${examples.length ? `<section class="demo-shift-examples" aria-label="Jumuah layout examples"><h3>Long-text examples</h3>${examples.map(shift => card(shift, true)).join("")}</section>` : ""}`;
       renderStaticSiteIcons($("#frontJummah"));
     }
 
@@ -8614,7 +8654,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       if (newsletterUrl) newsletter.href = newsletterUrl;
       const announcements = news.map((item, sourceIndex) => ({ item, sourceIndex }))
         .filter(({ item }) => !item.sample && !String(item.id).startsWith("event-"))
-        .sort((a, b) => Number(!!b.item.pinned) - Number(!!a.item.pinned) || String(b.item.date || '').localeCompare(String(a.item.date || '')));
+        .sort((a, b) => Number(!!b.item.pinned) - Number(!!a.item.pinned)
+          || Number(b.item === demoStory) - Number(a.item === demoStory)
+          || String(b.item.date || '').localeCompare(String(a.item.date || '')));
       if (!announcements.length) {
         feed.innerHTML = `
           <div class="news-empty" role="status">
@@ -8962,11 +9004,6 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       return Object.fromEntries(Object.entries({ ...defaults, ...incoming }).map(([key, value]) => [key, value === "" || value == null ? defaults[key] : value]));
     }
 
-    function withLayoutPreviewDate(items) {
-      if (!window.ICM_APP_CONFIG?.demoMode) return items;
-      return items.map(item => /^Sisters Sewing Classes$/i.test(item.title) ? { ...item, date: "" } : item);
-    }
-
     function withPublishedSnapshotFallbacks(content) {
       const bulletinTitle = /^Friday Announcements\b/i;
       const bundledBulletin = APP_CONTENT_DEFAULTS.news.find(item => bulletinTitle.test(item.title));
@@ -8991,7 +9028,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       appContent.prayerTimes = mergeDefined(appContent.prayerTimes, content.prayerTimes || {});
       if (Array.isArray(content.news)) {
         appContent.news = content.news;
-        news = withLayoutPreviewDate(content.news);
+        news = content.news;
       }
       if (content.jummah?.shifts?.length) {
         appContent.jummah = content.jummah;
@@ -9106,7 +9143,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
 
     function saveNotificationPreferences() {
       try {
-        localStorage.setItem("icm-notification-preferences", JSON.stringify(notificationPreferences));
+        localStorage.setItem(reminderPreferencesKey, JSON.stringify(notificationPreferences));
       } catch {}
     }
 
@@ -9676,8 +9713,7 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       }
 
       if (event.target.closest("[data-prayer-today]")) {
-        const today = new Date();
-        today.setHours(12, 0, 0, 0);
+        const today = icmDate();
         const direction = Math.sign(today.getTime() - selectedDate.getTime());
         applyScheduleForDate(today, direction);
         return;
@@ -9849,8 +9885,12 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
         if(digit.textContent===parts[index])return;digit.textContent=parts[index];
       });
     }
+    const easternDateFormatter = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric" });
+    const easternTimeFormatter = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+    const prayerInstants = new WeakMap();
+
     function icmDate(now=new Date()) {
-      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).map(p=>[p.type,p.value]));
+      const parts = Object.fromEntries(easternDateFormatter.formatToParts(now).map(p=>[p.type,p.value]));
       return new Date(+parts.year,+parts.month-1,+parts.day,12);
     }
     function easternInstant(value,day) {
@@ -9858,8 +9898,10 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
       const hour=+match[1]%12+(match[3].toUpperCase()==='PM'?12:0);
       const wall=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),hour,+match[2]);let instant=wall;
       for(let i=0;i<3;i++){
-        const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date(instant)).map(p=>[p.type,p.value]));
-        const displayed=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);instant+=wall-displayed;
+        const parts=Object.fromEntries(easternTimeFormatter.formatToParts(new Date(instant)).map(p=>[p.type,p.value]));
+        const displayed=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);
+        if (displayed === wall) break;
+        instant += wall - displayed;
       }return new Date(instant);
     }
     const parseTime = easternInstant;
@@ -9867,22 +9909,25 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     function currentPrayerState(now = new Date()) {
       const today = icmDate(now), entries = [];
       const todayRecord = timetableRecordForDate(today);
-      if (!todayRecord) return { now, previous: undefined, next: undefined };
+      if (!todayRecord) return { now, today, previous: undefined, next: undefined };
       for (const offset of [-1, 0, 1]) {
         const day = new Date(today);
         day.setDate(day.getDate() + offset);
         const row = offset === 0 ? todayRecord : timetableRecordForDate(day);
         if (!row) continue;
-        for (const [name, time, icon] of scheduleToPrayers(row)) {
-          const date = parseTime(time, day);
-          if (Number.isFinite(date.getTime())) entries.push({ name, time, icon, date });
+        let cached = prayerInstants.get(row);
+        if (cached?.day !== day.getTime()) {
+          const times = scheduleToPrayers(row).map(([name, time, icon]) => ({ name, time, icon, date: parseTime(time, day) }));
+          cached = { day: day.getTime(), times: times.filter(entry => Number.isFinite(entry.date.getTime())) };
+          prayerInstants.set(row, cached);
         }
+        entries.push(...cached.times);
       }
       entries.sort((a, b) => a.date - b.date);
       const nextIndex = entries.findIndex(entry => entry.date > now);
       const previous = nextIndex < 0 ? entries.at(-1) : entries[nextIndex - 1];
       const next = entries[nextIndex];
-      return { now, previous, next };
+      return { now, today, previous, next };
     }
     // Only observe actual content; settled pages never flash an artificial loading state.
     let revealed = new WeakSet(); const revealKeys=new Set();
@@ -10012,9 +10057,9 @@ html,body,.phone,.content,.about-overlay{touch-action:pan-x pan-y pinch-zoom}
     renderQibla();
     refreshIcons();
     applyScheduleForDate(selectedDate);
-    if (window.ICM_APP_CONFIG?.demoMode) {
+    if (demoMode) {
       phone.dataset.demo = 'true';
-      document.querySelector('.front-jummah-title small').textContent = 'FRIDAY, NOVEMBER 27 · ICM MULTIPURPOSE HALL';
+      $("#demoNewsSource").hidden = false;
     }
     loadWebsiteCms();
     setInterval(() => { if (!document.hidden) loadWebsiteCms(); }, 15000);

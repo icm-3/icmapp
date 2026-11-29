@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 const html=fs.readFileSync(new URL('../assets/prototype/icm-mobile-app.html',import.meta.url),'utf8');
-const helpers=html.slice(html.indexOf('    function icmDate('),html.indexOf('    function currentPrayerState('));
+const helpers=html.slice(html.indexOf('    const easternDateFormatter'),html.indexOf('    function currentPrayerState('));
 test('Eastern prayer instants stay the same in every phone timezone and across DST',()=>{
  const script=helpers+`;console.log(JSON.stringify(['2026-10-07','2026-11-01','2026-03-08'].map(key=>{const d=new Date(key+'T12:00:00');return easternInstant('5:30 AM',d).toISOString()})));`;
  for(const TZ of ['America/New_York','UTC','Asia/Tokyo','Pacific/Honolulu'])assert.deepEqual(JSON.parse(execFileSync(process.execPath,['-e',script],{env:{...process.env,TZ},encoding:'utf8'})),['2026-10-07T09:30:00.000Z','2026-11-01T10:30:00.000Z','2026-03-08T09:30:00.000Z']);
@@ -81,7 +81,7 @@ test('Jumuah cards keep their layout when a bell changes',()=>{
  const end=html.indexOf('    function newsImagePresentation(',start);
  let writes=0;
  const root={dataset:{},set innerHTML(value){writes++;assert.ok(value.includes('Speaker'));}};
- const ctx=vm.createContext({$:()=>root,appContent:{jummah:{}},jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
+ const ctx=vm.createContext({$:()=>root,appContent:{jummah:{}},demoMode:false,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
  vm.runInContext(html.slice(start,end),ctx);
  vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
  assert.equal(writes,1);

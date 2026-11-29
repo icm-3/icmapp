@@ -176,7 +176,8 @@ export default function IcmPrototype({
       status: getNotificationStatus,
     };
     window.icmNativeContent = { fetch: fetchContent };
-    const demoMode = process.env.EXPO_PUBLIC_DEMO_MODE === '1';
+    const demoMode = process.env.EXPO_PUBLIC_DEMO_MODE === '1'
+      || (process.env.EXPO_OS === 'web' && new URLSearchParams(window.location.search).get('demo') === '1');
     window.ICM_APP_CONFIG = { cmsEndpoint, allowInsecureLocal, demoMode };
 
     // Start fetching the data immediately, but render the actual HTML layout as soon as it arrives.

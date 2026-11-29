@@ -60,6 +60,7 @@
     const preview = document.querySelector('.preview');
     const box = document.querySelector('.preview-box');
     const frame = document.querySelector('iframe');
+    if (new URLSearchParams(location.search).get('demo') === '1') frame.src = '/?demo=1';
     let width = 320;
     let height = 568;
 

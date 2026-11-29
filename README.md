@@ -77,4 +77,4 @@ Motion respects reduced-motion preferences on the app and website.
 
 ## Demo recording
 
-Set `EXPO_PUBLIC_DEMO_MODE=1` in `.env.local` and restart Expo. This loads eight official ICM announcement posters and the four published Jumuah shifts, captured from https://www.icmnc.org/ on November 27, 2026. The app marks the capture date, skips CMS refreshes, and does not schedule demo reminders. Normal content returns when the flag is `0`. Photo credits are in `docs/demo-photo-credits.txt`.
+Open `/?demo=1` in the web app or `/phone-preview.html?demo=1` in the screen-size preview. In Expo Go, set `EXPO_PUBLIC_DEMO_MODE=1` in `.env.local` and restart Expo. The demo includes ICM’s eight announcement posters and four published Jumuah shifts captured on November 27, 2026, plus labeled long-text examples. Prayer times still use ICM’s timetable. Demo reminder choices are stored separately and never scheduled on the device. Photo credits are in `docs/demo-photo-credits.txt`.
