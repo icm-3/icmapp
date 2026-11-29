@@ -81,7 +81,7 @@ test('Jumuah cards keep their layout when a bell changes',()=>{
  const end=html.indexOf('    function newsImagePresentation(',start);
  let writes=0;
  const root={dataset:{},set innerHTML(value){writes++;assert.ok(value.includes('Speaker'));}};
- const ctx=vm.createContext({$:()=>root,appContent:{jummah:{}},jummahLayoutTestEnabled:false,jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
+ const ctx=vm.createContext({$:()=>root,appContent:{jummah:{}},jummah:[['1st Shift','1:00 PM','Imam Example','Topic']],notificationPreferences:{enabled:true,selectedJummahShifts:[]},jummahReminderEnabled:label=>ctx.notificationPreferences.enabled&&ctx.notificationPreferences.selectedJummahShifts.includes(label),nextFridayLabel:()=> 'FRI, NOV 27',escapeHtml:value=>String(value),renderStaticSiteIcons:()=>{}});
  vm.runInContext(html.slice(start,end),ctx);
  vm.runInContext('renderFrontJummah();renderFrontJummah()',ctx);
  assert.equal(writes,1);
